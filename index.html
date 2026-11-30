@@ -13,13 +13,23 @@
   --gold: #f5c542;
   --cream: #faf8f1;
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
 body {
   background:var(--cream);
   color:var(--green);
   font-family:'Poppins',sans-serif;
 }
+
 header {
   background:var(--green);
   padding:22px 7%;
@@ -29,20 +39,34 @@ header {
   flex-wrap:wrap;
   gap:20px;
 }
+
 .logo {
   color:white;
   font-family:'Playfair Display',serif;
   font-size:27px;
   letter-spacing:2px;
 }
-.logo span { color:var(--gold); }
-nav { display:flex; gap:25px; flex-wrap:wrap; }
+
+.logo span,
+footer span {
+  color:var(--gold);
+}
+
+nav {
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
 nav a {
   color:white;
   text-decoration:none;
-  font-size:13px;
+  font-size:12px;
 }
-nav a:hover { color:var(--gold); }
+
+nav a:hover {
+  color:var(--gold);
+}
 
 .hero {
   min-height:590px;
@@ -51,27 +75,34 @@ nav a:hover { color:var(--gold); }
   padding:70px 9%;
   color:white;
   background:
-  linear-gradient(90deg,rgba(3,31,24,.93),rgba(3,31,24,.25)),
-  url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85') center/cover;
+    linear-gradient(90deg,rgba(3,31,24,.93),rgba(3,31,24,.25)),
+    url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85') center/cover;
 }
-.hero-content { max-width:650px; }
+
+.hero-content {
+  max-width:650px;
+}
+
 .eyebrow {
   color:var(--gold);
   letter-spacing:5px;
   font-size:12px;
 }
+
 .hero h1 {
   font-family:'Playfair Display',serif;
   font-size:clamp(45px,7vw,78px);
   line-height:1.12;
   margin:22px 0;
 }
+
 .hero p {
   font-size:16px;
   line-height:1.9;
   max-width:520px;
   margin-bottom:30px;
 }
+
 .btn {
   display:inline-block;
   background:var(--gold);
@@ -82,21 +113,40 @@ nav a:hover { color:var(--gold); }
   font-size:12px;
   letter-spacing:1px;
 }
-.btn:hover { background:white; }
 
-section { padding:85px 8%; }
-.heading { text-align:center; margin-bottom:45px; }
-.heading small {
+.btn:hover {
+  background:white;
+}
+
+section {
+  padding:85px 8%;
+}
+
+.heading,
+.section-heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.heading small,
+.section-heading > span {
   color:#ad841b;
   letter-spacing:4px;
   font-size:11px;
 }
-.heading h2 {
+
+.heading h2,
+.section-heading h2 {
   font-family:'Playfair Display',serif;
   font-size:clamp(30px,4vw,43px);
   margin-top:12px;
 }
-.heading p { color:#777; margin-top:12px; }
+
+.heading p,
+.section-heading p {
+  color:#777;
+  margin-top:12px;
+}
 
 .search {
   max-width:550px;
@@ -105,6 +155,7 @@ section { padding:85px 8%; }
   background:white;
   border:1px solid #e8e4d9;
 }
+
 .search input {
   flex:1;
   min-width:0;
@@ -113,6 +164,7 @@ section { padding:85px 8%; }
   outline:0;
   font-family:inherit;
 }
+
 .search button {
   border:0;
   background:var(--green);
@@ -121,60 +173,115 @@ section { padding:85px 8%; }
   cursor:pointer;
 }
 
-.grid {
+.grid,
+.food-grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
   gap:27px;
 }
-.card {
+
+.card,
+.food-card {
   background:white;
   box-shadow:0 5px 25px rgba(0,0,0,.06);
   transition:.3s;
+  overflow:hidden;
 }
-.card:hover { transform:translateY(-7px); }
-.card img {
+
+.card:hover,
+.food-card:hover {
+  transform:translateY(-7px);
+}
+
+.card img,
+.food-card img {
   width:100%;
   height:220px;
   object-fit:cover;
   display:block;
 }
-.card-content { padding:23px; }
-.card-content small {
+
+.card-content,
+.food-info {
+  padding:23px;
+}
+
+.card-content small,
+.food-info span {
   color:#ad841b;
   letter-spacing:2px;
   font-size:10px;
 }
-.card-content h3 {
+
+.card-content h3,
+.food-info h3 {
   font-family:'Playfair Display',serif;
-  font-size:23px;
+  font-size:22px;
   margin:10px 0;
 }
-.card-content p {
+
+.card-content p,
+.food-info p {
   color:#777;
   font-size:13px;
   line-height:1.8;
 }
 
-.categories { background:#f0eee5; }
+.card-content a,
+.food-info a {
+  display:inline-block;
+  margin-top:14px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.card-content a:hover,
+.food-info a:hover {
+  color:#ad841b;
+}
+
+.categories {
+  background:#f0eee5;
+}
+
 .category {
   text-align:center;
   padding:30px 15px;
   background:white;
   border-bottom:3px solid var(--gold);
 }
+
 .category h3 {
   font-family:'Playfair Display',serif;
   font-size:23px;
   margin-bottom:8px;
 }
-.category p { color:#777; font-size:12px; }
+
+.category p {
+  color:#777;
+  font-size:12px;
+}
+
+.top-foods {
+  background:var(--cream);
+}
+
+.breakfast {
+  background:#f0eee5;
+}
 
 .about {
   background:var(--green);
   color:white;
   text-align:center;
 }
-.about .heading h2 { color:white; }
+
+.about .heading h2 {
+  color:white;
+}
+
 .about p {
   max-width:720px;
   margin:auto;
@@ -183,14 +290,22 @@ section { padding:85px 8%; }
   font-size:14px;
 }
 
-.newsletter { text-align:center; }
-.newsletter p { color:#777; margin:15px 0 25px; }
+.newsletter {
+  text-align:center;
+}
+
+.newsletter p {
+  color:#777;
+  margin:15px 0 25px;
+}
+
 .newsletter input {
   padding:15px;
   width:min(300px,60%);
   border:1px solid #ddd;
   font-family:inherit;
 }
+
 .newsletter button {
   padding:16px 22px;
   border:0;
@@ -207,31 +322,56 @@ footer {
   line-height:2;
   font-size:12px;
 }
-footer span { color:var(--gold); }
 
-@media(max-width:650px) {
-  header { justify-content:center; }
-  nav { justify-content:center; gap:15px; }
-  .hero { min-height:500px; padding:55px 7%; }
-  section { padding:60px 6%; }
-  .newsletter button { margin-top:10px; }
+footer h2 {
+  font-family:'Playfair Display',serif;
+}
+
+@media(max-width:700px) {
+  header {
+    justify-content:center;
+  }
+
+  nav {
+    justify-content:center;
+    gap:14px;
+  }
+
+  .hero {
+    min-height:500px;
+    padding:55px 7%;
+  }
+
+  section {
+    padding:60px 6%;
+  }
+
+  .newsletter button {
+    margin-top:10px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="logo">WILD <span>SAPORIA</span></div>
+
   <nav>
     <a href="#home">HOME</a>
     <a href="#recipes">RECIPES</a>
     <a href="#categories">CATEGORIES</a>
+    <a href="#top-foods">TOP 10 FOODS</a>
+    <a href="#breakfast">BREAKFAST</a>
     <a href="#about">ABOUT</a>
     <a href="#contact">CONTACT</a>
   </nav>
 </header>
 
 <main>
+
+<!-- 1. HOME / HERO -->
 <div class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">A WORLD OF FLAVORS</div>
@@ -241,6 +381,110 @@ footer span { color:var(--gold); }
   </div>
 </div>
 
+<!-- 2. TOP 10 FAMOUS FOODS -->
+<section class="top-foods" id="top-foods">
+  <div class="heading">
+    <small>EXPLORE GLOBAL CUISINE</small>
+    <h2>Top 10 Famous Foods Around the World</h2>
+    <p>Discover iconic dishes and delicious traditions from around the globe.</p>
+  </div>
+
+  <div class="food-grid">
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=85" alt="Italian Pizza">
+      <div class="food-info">
+        <span>ITALY</span>
+        <h3>01. Italian Pizza</h3>
+        <p>A classic favourite with a delicious crust, tomato and cheese.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=85" alt="Japanese Sushi">
+      <div class="food-info">
+        <span>JAPAN</span>
+        <h3>02. Japanese Sushi</h3>
+        <p>Beautifully prepared rice and fresh ingredients.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=700&q=85" alt="Biryani">
+      <div class="food-info">
+        <span>SOUTH ASIA</span>
+        <h3>03. Biryani</h3>
+        <p>Fragrant rice cooked with aromatic spices.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=700&q=85" alt="Mexican Tacos">
+      <div class="food-info">
+        <span>MEXICO</span>
+        <h3>04. Mexican Tacos</h3>
+        <p>Colourful tortillas filled with delicious ingredients.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=85" alt="Chinese Dim Sum">
+      <div class="food-info">
+        <span>CHINA</span>
+        <h3>05. Chinese Dim Sum</h3>
+        <p>Delicate dumplings and traditional small bites.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=700&q=85" alt="Pad Thai">
+      <div class="food-info">
+        <span>THAILAND</span>
+        <h3>06. Pad Thai</h3>
+        <p>Popular stir-fried noodles with a balance of flavours.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85" alt="French Croissant">
+      <div class="food-info">
+        <span>FRANCE</span>
+        <h3>07. French Croissant</h3>
+        <p>Buttery, flaky pastry with a golden finish.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Sri Lankan Rice and Curry">
+      <div class="food-info">
+        <span>SRI LANKA</span>
+        <h3>08. Rice &amp; Curry</h3>
+        <p>A wonderful combination of rice and flavourful curries.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=700&q=85" alt="Korean Bibimbap">
+      <div class="food-info">
+        <span>SOUTH KOREA</span>
+        <h3>09. Korean Bibimbap</h3>
+        <p>A colourful rice bowl with vegetables and toppings.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="American Cheeseburger">
+      <div class="food-info">
+        <span>USA</span>
+        <h3>10. Cheeseburger</h3>
+        <p>A classic burger with cheese and delicious toppings.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- 3. DISCOVER RECIPES -->
 <section id="recipes">
   <div class="heading">
     <small>FRESH FROM OUR KITCHEN</small>
@@ -250,27 +494,26 @@ footer span { color:var(--gold); }
 
   <div class="search">
     <input id="recipeSearch" type="search" placeholder="Search delicious recipes...">
-    <button onclick="searchRecipes()">SEARCH</button>
+    <button type="button" onclick="searchRecipes()">SEARCH</button>
   </div>
 
-    <div class="grid" id="recipeGrid">
+  <div class="grid" id="recipeGrid">
+
     <article class="card">
       <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=700&q=80" alt="Pancakes">
       <div class="card-content">
         <small>BREAKFAST</small>
         <h3>Beautiful Morning Pancakes</h3>
         <p>A delicious breakfast idea to start your day.</p>
-        <a href="recipe.html">
-  <div class="card">
+        <a href="recipe.html">VIEW RECIPE →</a>
       </div>
-          </a>
     </article>
 
     <article class="card">
       <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Fresh meal">
       <div class="card-content">
-        <small>LUNCH & DINNER</small>
-        <h3>Fresh & Flavorful Meals</h3>
+        <small>LUNCH &amp; DINNER</small>
+        <h3>Fresh &amp; Flavorful Meals</h3>
         <p>Explore satisfying meals for every occasion.</p>
       </div>
     </article>
@@ -283,145 +526,67 @@ footer span { color:var(--gold); }
         <p>Discover delightful treats for sweet moments.</p>
       </div>
     </article>
+
   </div>
 </section>
 
+<!-- 4. CATEGORIES -->
 <section class="categories" id="categories">
   <div class="heading">
     <small>EXPLORE OUR WORLD</small>
     <h2>Browse By Category</h2>
   </div>
+
   <div class="grid">
-    <div class="category"><h3>Breakfast</h3><p>Start your day beautifully</p></div>
-    <div class="category"><h3>Lunch & Dinner</h3><p>Wonderful everyday meals</p></div>
-    <div class="category"><h3>Desserts</h3><p>Something sweet for everyone</p></div>
-    <div class="category"><h3>Drinks</h3><p>Refresh and enjoy</p></div>
-    <div class="category"><h3>World Cuisine</h3><p>Flavors from around the globe</p></div>
-    <div class="category"><h3>Food Stories</h3><p>Discover food and culture</p></div>
+    <div class="category">
+      <h3>Breakfast</h3>
+      <p>Start your day beautifully</p>
+    </div>
+
+    <div class="category">
+      <h3>Lunch &amp; Dinner</h3>
+      <p>Wonderful everyday meals</p>
+    </div>
+
+    <div class="category">
+      <h3>Desserts</h3>
+      <p>Something sweet for everyone</p>
+    </div>
+
+    <div class="category">
+      <h3>Drinks</h3>
+      <p>Refresh and enjoy</p>
+    </div>
+
+    <div class="category">
+      <h3>World Cuisine</h3>
+      <p>Flavors from around the globe</p>
+    </div>
+
+    <div class="category">
+      <h3>Food Stories</h3>
+      <p>Discover food and culture</p>
+    </div>
   </div>
 </section>
 
-<section class="top-foods" id="top-foods">
-  <div class="heading">
-    <small>EXPLORE GLOBAL CUISINE</small>
-    <h2>Top 10 Famous Foods Around the World</h2>
-    <p>Discover iconic dishes and delicious traditions from around the globe.</p>
-  </div>
-
-  <div class="food-grid">
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=85" alt="Italian Pizza">
-      <div class="food-info"><span>ITALY</span><h3>01. Italian Pizza</h3><p>A classic favourite with a delicious crust, tomato and cheese.</p></div>
-    </article>
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=85" alt="Japanese Sushi">
-      <div class="food-info"><span>JAPAN</span><h3>02. Japanese Sushi</h3><p>Beautifully prepared rice and fresh ingredients.</p></div>
-    </article>
-
-    <article class="food-card">
-  <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=700&q=85" alt="Biryani">
-  <div class="food-info"><span>SOUTH ASIA</span><h3>03. Biryani</h3><p>Fragrant rice cooked with aromatic spices.</p></div>
-</article>
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=700&q=85" alt="Mexican Tacos">
-      <div class="food-info"><span>MEXICO</span><h3>04. Mexican Tacos</h3><p>Colourful tortillas filled with delicious ingredients.</p></div>
-    </article>
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=85" alt="Chinese Dumplings">
-      <div class="food-info"><span>CHINA</span><h3>05. Chinese Dim Sum</h3><p>Delicate dumplings and traditional small bites.</p></div>
-    </article>
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=700&q=85" alt="Pad Thai">
-      <div class="food-info"><span>THAILAND</span><h3>06. Pad Thai</h3><p>Popular stir-fried noodles with a balance of flavours.</p></div>
-    </article>
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85" alt="French Croissant">
-      <div class="food-info"><span>FRANCE</span><h3>07. French Croissant</h3><p>Buttery, flaky pastry with a golden finish.</p></div>
-    </article>
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Sri Lankan Rice and Curry">
-      <div class="food-info"><span>SRI LANKA</span><h3>08. Rice & Curry</h3><p>A wonderful combination of rice and flavourful curries.</p></div>
-    </article>
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=700&q=85" alt="Korean Bibimbap">
-      <div class="food-info"><span>SOUTH KOREA</span><h3>09. Korean Bibimbap</h3><p>A colourful rice bowl with vegetables and toppings.</p></div>
-    </article>
-
-    <article class="food-card">
-      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="American Cheeseburger">
-      <div class="food-info"><span>USA</span><h3>10. Cheeseburger</h3><p>A classic burger with cheese and delicious toppings.</p></div>
-    </article>
-
-  </div>
-</section>
-<style>
-.top-foods {
-  background: #faf8f1;
-  padding: 85px 8%;
-}
-.food-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 25px;
-}
-.food-card {
-  background: white;
-  overflow: hidden;
-  box-shadow: 0 5px 25px rgba(0,0,0,.07);
-  transition: .3s;
-}
-.food-card:hover {
-  transform: translateY(-7px);
-}
-.food-card img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-}
-.food-info {
-  padding: 20px;
-}
-.food-info span {
-  color: #ad841b;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-.food-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  margin: 10px 0;
-}
-.food-info p {
-  color: #777;
-  font-size: 13px;
-  line-height: 1.8;
-}
-</style>
-  
+<!-- 5. BREAKFAST RECIPES -->
 <section class="breakfast" id="breakfast">
   <div class="section-heading">
-    <span class="eyebrow">START YOUR DAY RIGHT</span>
+    <span>START YOUR DAY RIGHT</span>
     <h2>Breakfast Favorites</h2>
     <p>Delicious ideas to make every morning special.</p>
   </div>
 
   <div class="food-grid">
+
     <article class="food-card">
       <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=700&q=85" alt="Pancakes">
       <div class="food-info">
         <span>BREAKFAST</span>
         <h3>Fluffy Pancakes</h3>
         <p>Soft, golden pancakes for a perfect morning.</p>
-        <a href="recipe.html">View Recipe →</a>
+        <a href="recipe.html">VIEW RECIPE →</a>
       </div>
     </article>
 
@@ -442,30 +607,38 @@ footer span { color:var(--gold); }
         <p>A fresh and nourishing start to your day.</p>
       </div>
     </article>
+
   </div>
 </section>
 
+<!-- 6. ABOUT -->
 <section class="about" id="about">
   <div class="heading">
     <small>OUR STORY</small>
     <h2>Welcome to WILD SAPORIA</h2>
   </div>
+
   <p>We believe food brings people together. WILD SAPORIA celebrates delicious recipes, culinary traditions and the joy of discovering flavors from around the world. Join us on a journey of taste and inspiration.</p>
 </section>
 
+<!-- 7. NEWSLETTER & CONTACT -->
 <section class="newsletter" id="contact">
   <div class="heading">
     <small>STAY INSPIRED</small>
     <h2>A Little Flavor in Your Inbox</h2>
   </div>
+
   <p>Discover new recipes and food inspiration.</p>
+
   <form onsubmit="event.preventDefault(); alert('Thank you for your interest! Newsletter signup will be available soon.');">
     <input type="email" placeholder="Your email address" required>
     <button type="submit">SUBSCRIBE</button>
   </form>
 </section>
+
 </main>
 
+<!-- 8. FOOTER -->
 <footer>
   <h2>WILD <span>SAPORIA</span></h2>
   <p>A WORLD OF FLAVORS</p>
@@ -475,11 +648,15 @@ footer span { color:var(--gold); }
 <script>
 function searchRecipes() {
   const query = document.getElementById('recipeSearch').value.toLowerCase();
+
   document.querySelectorAll('#recipeGrid .card').forEach(card => {
     card.style.display = card.innerText.toLowerCase().includes(query) ? '' : 'none';
   });
 }
+
 document.getElementById('recipeSearch').addEventListener('input', searchRecipes);
 </script>
+
 </body>
 </html>
+
