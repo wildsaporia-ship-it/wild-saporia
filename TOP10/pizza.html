@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Italian Pizza Recipe | WILD SAPORIA</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      color: #f5c542;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    h1 {
+      color: #031f18;
+      font-size: 38px;
+      margin: 25px 0 10px;
+    }
+
+    .intro {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .detail {
+      background: #fff;
+      padding: 18px 10px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 3px solid #f5c542;
+    }
+
+    .detail strong {
+      display: block;
+      color: #031f18;
+    }
+
+    h2 {
+      margin: 30px 0 15px;
+      color: #031f18;
+      border-bottom: 2px solid #f5c542;
+      padding-bottom: 7px;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .recipe-section {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    .nutrition {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nutrition div {
+      background: #f5f1e6;
+      padding: 15px 5px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #031f18;
+      color: #f5c542;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #164b38;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 29px; }
+      .details, .nutrition {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      header, footer, .buttons {
+        display: none;
+      }
+      body {
+        background: white;
+      }
+      .container {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>WILD SAPORIA</h2>
+  <a href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1200&q=85"
+      alt="Italian homemade pizza">
+  </div>
+
+  <h1>Authentic Italian Pizza</h1>
+
+  <p class="intro">
+    Discover the delicious taste of Italian pizza with a crispy base,
+    rich tomato sauce, melted mozzarella cheese and fresh basil.
+    A classic recipe to enjoy with family and friends.
+  </p>
+
+  <div class="details">
+    <div class="detail">
+      <strong>20 Minutes</strong>
+      Prep Time
+    </div>
+    <div class="detail">
+      <strong>15 Minutes</strong>
+      Cook Time
+    </div>
+    <div class="detail">
+      <strong>35 Minutes</strong>
+      Total Time
+    </div>
+    <div class="detail">
+      <strong>2–3</strong>
+      Servings
+    </div>
+  </div>
+
+  <section class="recipe-section">
+    <h2>Ingredients</h2>
+    <ul>
+      <li>2 cups all-purpose flour</li>
+      <li>1 teaspoon instant yeast</li>
+      <li>¾ cup warm water</li>
+      <li>1 tablespoon olive oil</li>
+      <li>½ teaspoon salt</li>
+      <li>½ cup pizza sauce</li>
+      <li>1½ cups mozzarella cheese</li>
+      <li>1 tomato, sliced</li>
+      <li>Fresh basil leaves</li>
+      <li>½ teaspoon dried oregano</li>
+    </ul>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Instructions</h2>
+    <ol>
+      <li>
+        Mix flour, yeast and salt in a large bowl.
+        Add warm water and olive oil.
+      </li>
+      <li>
+        Knead the mixture until a soft dough forms.
+        Cover and let it rest for about 15 minutes.
+      </li>
+      <li>
+        Preheat your oven to 220°C (425°F).
+      </li>
+      <li>
+        Roll the dough into a round pizza base.
+        Place it on a baking tray.
+      </li>
+      <li>
+        Spread pizza sauce evenly over the base.
+        Add mozzarella cheese and tomato slices.
+      </li>
+      <li>
+        Sprinkle dried oregano over the pizza.
+      </li>
+      <li>
+        Bake for approximately 12–15 minutes,
+        until the crust is golden and the cheese melts.
+      </li>
+      <li>
+        Add fresh basil leaves, slice and serve hot.
+      </li>
+    </ol>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Nutrition Information</h2>
+    <p>Approximate values per serving:</p>
+    <div class="nutrition">
+      <div><strong>320</strong><br>Calories</div>
+      <div><strong>14g</strong><br>Protein</div>
+      <div><strong>38g</strong><br>Carbs</div>
+      <div><strong>12g</strong><br>Fat</div>
+    </div>
+  </section>
+
+  <div class="buttons">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button onclick="window.location.href='index.html'">
+      Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WILD SAPORIA | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
