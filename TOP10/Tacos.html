@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mexican Tacos Recipe | WILD SAPORIA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      color: #f5c542;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin: 25px 0 10px;
+    }
+
+    .intro {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .detail {
+      background: white;
+      padding: 18px 10px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 3px solid #f5c542;
+    }
+
+    .detail strong {
+      display: block;
+    }
+
+    .recipe-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f5c542;
+      padding-bottom: 7px;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .nutrition {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nutrition div {
+      background: #f5f1e6;
+      padding: 15px 5px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #031f18;
+      color: #f5c542;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #164b38;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 29px; }
+
+      .details, .nutrition {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      header, footer, .buttons {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>WILD SAPORIA</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1200&q=85"
+      alt="Mexican tacos with fresh toppings">
+  </div>
+
+  <h1>Authentic Mexican Tacos</h1>
+
+  <p class="intro">
+    Enjoy the vibrant flavours of Mexico with these
+    delicious homemade tacos. Filled with seasoned
+    beef, fresh vegetables, salsa and lime, tacos are
+    a perfect meal for sharing with family and friends.
+  </p>
+
+  <div class="details">
+    <div class="detail">
+      <strong>15 Minutes</strong>
+      Prep Time
+    </div>
+
+    <div class="detail">
+      <strong>20 Minutes</strong>
+      Cook Time
+    </div>
+
+    <div class="detail">
+      <strong>35 Minutes</strong>
+      Total Time
+    </div>
+
+    <div class="detail">
+      <strong>4</strong>
+      Servings
+    </div>
+  </div>
+
+  <section class="recipe-section">
+    <h2>Ingredients</h2>
+
+    <ul>
+      <li>500 g ground beef</li>
+      <li>8 small corn or flour tortillas</li>
+      <li>1 tablespoon cooking oil</li>
+      <li>1 small onion, finely chopped</li>
+      <li>2 garlic cloves, minced</li>
+      <li>1 teaspoon chilli powder</li>
+      <li>1 teaspoon ground cumin</li>
+      <li>½ teaspoon paprika</li>
+      <li>½ teaspoon dried oregano</li>
+      <li>Salt and black pepper to taste</li>
+      <li>1 cup shredded lettuce</li>
+      <li>1 tomato, diced</li>
+      <li>½ cup shredded cheese</li>
+      <li>Fresh coriander leaves</li>
+      <li>1 lime, cut into wedges</li>
+      <li>Salsa and sour cream (optional)</li>
+    </ul>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Step-by-Step Instructions</h2>
+
+    <ol>
+      <li>
+        Heat cooking oil in a large frying pan
+        over medium heat.
+      </li>
+
+      <li>
+        Add chopped onion and garlic.
+        Cook until soft and fragrant.
+      </li>
+
+      <li>
+        Add ground beef and cook until browned
+        and fully cooked.
+      </li>
+
+      <li>
+        Add chilli powder, cumin, paprika,
+        oregano, salt and black pepper.
+        Mix everything well.
+      </li>
+
+      <li>
+        Add a little water if needed and simmer
+        for a few minutes until the flavours combine.
+      </li>
+
+      <li>
+        Warm the tortillas in a dry frying pan
+        for a few seconds on each side.
+      </li>
+
+      <li>
+        Fill each tortilla with the cooked beef mixture.
+      </li>
+
+      <li>
+        Add lettuce, tomato, shredded cheese
+        and fresh coriander.
+      </li>
+
+      <li>
+        Serve with salsa, sour cream and fresh
+        lime wedges.
+      </li>
+    </ol>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Nutrition Information</h2>
+
+    <p>Approximate values per serving:</p>
+
+    <div class="nutrition">
+      <div><strong>420</strong><br>Calories</div>
+      <div><strong>25g</strong><br>Protein</div>
+      <div><strong>35g</strong><br>Carbs</div>
+      <div><strong>20g</strong><br>Fat</div>
+    </div>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Serving Suggestions</h2>
+
+    <p>
+      Serve your tacos with Mexican rice, fresh
+      guacamole, salsa and lime wedges.
+      Add extra chilli for a spicier flavour.
+    </p>
+  </section>
+
+  <div class="buttons">
+    <button onclick="window.print()">
+      Print / Save as PDF
+    </button>
+
+    <button onclick="window.location.href='../index.html'">
+      Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WILD SAPORIA | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
