@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classic American Cheeseburger Recipe | WILD SAPORIA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      color: #f5c542;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin: 25px 0 10px;
+    }
+
+    .intro {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .detail {
+      background: white;
+      padding: 18px 10px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 3px solid #f5c542;
+    }
+
+    .detail strong {
+      display: block;
+    }
+
+    .recipe-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f5c542;
+      padding-bottom: 7px;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .nutrition {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nutrition div {
+      background: #f5f1e6;
+      padding: 15px 5px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #031f18;
+      color: #f5c542;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #164b38;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 29px; }
+
+      .details, .nutrition {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      header, footer, .buttons {
+        display: none;
+      }
+
+      body { background: white; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>WILD SAPORIA</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85"
+      alt="Classic American cheeseburger with melted cheese">
+  </div>
+
+  <h1>Classic American Cheeseburger</h1>
+
+  <p class="intro">
+    Enjoy a classic American favourite!
+    This homemade cheeseburger combines a juicy
+    beef patty, melted cheese, fresh vegetables
+    and a delicious sauce inside a soft toasted bun.
+    Perfect for lunch, dinner or a weekend treat.
+  </p>
+
+  <div class="details">
+    <div class="detail">
+      <strong>15 Minutes</strong>
+      Prep Time
+    </div>
+
+    <div class="detail">
+      <strong>15 Minutes</strong>
+      Cook Time
+    </div>
+
+    <div class="detail">
+      <strong>30 Minutes</strong>
+      Total Time
+    </div>
+
+    <div class="detail">
+      <strong>2</strong>
+      Servings
+    </div>
+  </div>
+
+  <section class="recipe-section">
+    <h2>Ingredients</h2>
+
+    <h3>For the Beef Patties</h3>
+    <ul>
+      <li>300 g ground beef</li>
+      <li>½ teaspoon salt</li>
+      <li>½ teaspoon black pepper</li>
+      <li>½ teaspoon garlic powder</li>
+      <li>1 teaspoon vegetable oil</li>
+      <li>2 slices cheddar cheese</li>
+    </ul>
+
+    <h3>For the Burger</h3>
+    <ul>
+      <li>2 burger buns</li>
+      <li>2 lettuce leaves</li>
+      <li>1 tomato, sliced</li>
+      <li>½ onion, sliced</li>
+      <li>2 tablespoons mayonnaise</li>
+      <li>1 tablespoon tomato ketchup</li>
+      <li>1 teaspoon mustard (optional)</li>
+      <li>Pickle slices (optional)</li>
+    </ul>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Step-by-Step Instructions</h2>
+
+    <h3>1. Prepare the Patties</h3>
+    <ol>
+      <li>Place the ground beef in a mixing bowl.</li>
+      <li>Add salt, black pepper and garlic powder.</li>
+      <li>Mix gently and divide into two equal portions.</li>
+      <li>Shape each portion into a round patty slightly wider than the buns.</li>
+    </ol>
+
+    <h3>2. Cook the Beef Patties</h3>
+    <ol>
+      <li>Heat vegetable oil in a frying pan over medium-high heat.</li>
+      <li>Place the patties in the pan and cook until browned.</li>
+      <li>Turn the patties and continue cooking until the centre reaches 71°C (160°F).</li>
+      <li>Place a slice of cheddar cheese on each patty and allow it to melt.</li>
+    </ol>
+
+    <h3>3. Prepare the Burger Sauce</h3>
+    <ol>
+      <li>Mix mayonnaise, ketchup and mustard in a small bowl.</li>
+      <li>Stir until smooth and creamy.</li>
+    </ol>
+
+    <h3>4. Toast the Buns</h3>
+    <ol>
+      <li>Cut the burger buns in half.</li>
+      <li>Lightly toast the cut sides in a pan until golden.</li>
+    </ol>
+
+    <h3>5. Assemble the Cheeseburger</h3>
+    <ol>
+      <li>Spread burger sauce over the bottom half of each bun.</li>
+      <li>Add lettuce, tomato and onion slices.</li>
+      <li>Place the cooked cheeseburger patty on top.</li>
+      <li>Add pickle slices if desired.</li>
+      <li>Cover with the top half of the bun and serve immediately.</li>
+    </ol>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Nutrition Information</h2>
+
+    <p>Approximate values per cheeseburger:</p>
+
+    <div class="nutrition">
+      <div><strong>550</strong><br>Calories</div>
+      <div><strong>32g</strong><br>Protein</div>
+      <div><strong>38g</strong><br>Carbs</div>
+      <div><strong>30g</strong><br>Fat</div>
+    </div>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Serving Suggestions</h2>
+
+    <p>
+      Serve your cheeseburger with crispy French fries,
+      coleslaw, onion rings or a fresh garden salad.
+      Add your favourite sauce for extra flavour.
+    </p>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Cooking Tips</h2>
+
+    <ul>
+      <li>Choose ground beef with some fat for a juicy patty.</li>
+      <li>Avoid pressing the patties while cooking, as this releases their juices.</li>
+      <li>Use a food thermometer to check that ground beef reaches 71°C (160°F).</li>
+      <li>Toast the buns just before serving to keep them from becoming soggy.</li>
+      <li>Wash fresh vegetables before assembling the burgers.</li>
+    </ul>
+  </section>
+
+  <div class="buttons">
+    <button onclick="window.print()">
+      Print / Save as PDF
+    </button>
+
+    <button onclick="window.location.href='../index.html'">
+      Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WILD SAPORIA | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
