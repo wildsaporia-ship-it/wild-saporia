@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipe | WILD SAPORIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#031f18;
+  --gold:#f5c542;
+  --cream:#faf8f1;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--cream);
+  color:var(--green);
+  font-family:'Poppins',sans-serif;
+}
+header {
+  background:var(--green);
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {
+  color:white;
+  font:700 27px 'Playfair Display',serif;
+  letter-spacing:2px;
+}
+.logo span {color:var(--gold)}
+nav {display:flex;gap:22px}
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+}
+nav a:hover {color:var(--gold)}
+.back {
+  display:inline-block;
+  margin:30px 8%;
+  color:var(--green);
+  text-decoration:none;
+  font-size:14px;
+}
+.container {max-width:1050px;margin:auto;padding:0 25px 70px}
+.intro {text-align:center;margin-bottom:35px}
+.intro small {color:#a17b19;letter-spacing:4px}
+h1 {
+  font:700 clamp(36px,6vw,55px) 'Playfair Display',serif;
+  margin:15px 0;
+}
+.intro p {color:#777;line-height:1.8}
+.hero-image {
+  width:100%;
+  height:440px;
+  object-fit:cover;
+  display:block;
+}
+.info {
+  background:white;
+  padding:25px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  text-align:center;
+  margin:20px 0 40px;
+  box-shadow:0 5px 20px #0000000b;
+}
+.info strong {display:block;font-size:17px}
+.info span {font-size:11px;color:#888}
+.columns {
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:45px;
+}
+h2 {
+  font:600 30px 'Playfair Display',serif;
+  margin-bottom:25px;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:12px;
+}
+ul {list-style:none}
+li {margin-bottom:17px;line-height:1.7;color:#555}
+.ingredients li:before {
+  content:"✓";
+  color:#b58b16;
+  font-weight:bold;
+  margin-right:12px;
+}
+.step {
+  display:flex;
+  gap:17px;
+  margin-bottom:25px;
+}
+.number {
+  background:var(--green);
+  color:white;
+  width:35px;
+  height:35px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+}
+.step p {color:#555;line-height:1.8}
+.buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:35px 0;
+}
+button {
+  padding:14px 22px;
+  border:0;
+  background:var(--green);
+  color:white;
+  font-family:inherit;
+  cursor:pointer;
+}
+button:hover {background:#164b38}
+.note {
+  background:#f0eee5;
+  padding:25px;
+  line-height:1.8;
+  color:#555;
+}
+footer {
+  background:#02150f;
+  color:white;
+  text-align:center;
+  padding:30px;
+  font-size:12px;
+  line-height:2;
+}
+footer span {color:var(--gold)}
+@media(max-width:700px) {
+  header {justify-content:center}
+  nav {flex-wrap:wrap;justify-content:center}
+  .columns {grid-template-columns:1fr;gap:35px}
+  .info {grid-template-columns:repeat(2,1fr)}
+  .hero-image {height:280px}
+}
+@media print {
+  header, .back, .buttons, footer {display:none}
+  body {background:white}
+  .container {padding:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">WILD <span>SAPORIA</span></div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="index.html#recipes">RECIPES</a>
+    <a href="index.html#categories">CATEGORIES</a>
+  </nav>
+</header>
+
+<a class="back" href="index.html">← Back to Home</a>
+
+<main class="container">
+  <div class="intro">
+    <small>WILD SAPORIA • FEATURED RECIPE</small>
+    <h1>Fluffy Morning Pancakes</h1>
+    <p>Soft, golden and delicious pancakes for a beautiful breakfast.</p>
+  </div>
+
+  <img class="hero-image"
+  src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1400&q=85"
+  alt="Fluffy pancakes">
+
+  <div class="info">
+    <div><strong>10 min</strong><span>PREP TIME</span></div>
+    <div><strong>15 min</strong><span>COOK TIME</span></div>
+    <div><strong>25 min</strong><span>TOTAL TIME</span></div>
+    <div><strong>4</strong><span>SERVINGS</span></div>
+  </div>
+
+  <div class="columns">
+    <div class="ingredients">
+      <h2>Ingredients</h2>
+      <ul>
+        <li>1 cup all-purpose flour</li>
+        <li>2 tablespoons sugar</li>
+        <li>1 teaspoon baking powder</li>
+        <li>1 cup milk</li>
+        <li>1 large egg</li>
+        <li>2 tablespoons melted butter</li>
+        <li>½ teaspoon vanilla extract</li>
+        <li>A pinch of salt</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Instructions</h2>
+      <div class="step">
+        <div class="number">1</div>
+        <p>Mix flour, sugar, baking powder and salt in a large bowl.</p>
+      </div>
+      <div class="step">
+        <div class="number">2</div>
+        <p>In another bowl, whisk milk, egg, melted butter and vanilla.</p>
+      </div>
+      <div class="step">
+        <div class="number">3</div>
+        <p>Combine wet and dry ingredients. Mix gently until combined.</p>
+      </div>
+      <div class="step">
+        <div class="number">4</div>
+        <p>Heat a lightly buttered pan over medium heat. Pour in a small amount of batter.</p>
+      </div>
+      <div class="step">
+        <div class="number">5</div>
+        <p>Cook until bubbles appear, flip and cook until golden on both sides.</p>
+      </div>
+      <div class="step">
+        <div class="number">6</div>
+        <p>Serve warm with fresh fruit, honey or your favourite toppings.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="window.print()">PRINT / SAVE AS PDF</button>
+    <button onclick="window.location.href='index.html'">BACK TO RECIPES</button>
+  </div>
+
+  <div class="note">
+    <strong>WILD SAPORIA TIP</strong><br>
+    Avoid overmixing the pancake batter. A few small lumps help keep pancakes soft and fluffy.
+  </div>
+</main>
+
+<footer>
+  <h2>WILD <span>SAPORIA</span></h2>
+  <p>A WORLD OF FLAVORS</p>
+  <p>© 2026 WILD SAPORIA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
