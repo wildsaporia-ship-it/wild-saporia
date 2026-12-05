@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>East Asian Cuisine | WILD SAPORIA</title>
+  <meta name="description" content="Explore the traditional foods, recipes and culinary cultures of East Asia.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #f5c542;
+      font-size: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    header a.back {
+      color: #faf8f1;
+      text-decoration: none;
+      border: 1px solid #f5c542;
+      padding: 9px 18px;
+      border-radius: 25px;
+    }
+
+    .hero {
+      min-height: 390px;
+      background:
+        linear-gradient(rgba(3,31,24,.65), rgba(3,31,24,.65)),
+        url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1600&q=85");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px 20px;
+      color: white;
+    }
+
+    .hero span {
+      color: #f5c542;
+      letter-spacing: 4px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      margin: 12px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .section {
+      padding: 65px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-heading span {
+      color: #b38a12;
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: #666;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .food-card {
+      display: block;
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      text-decoration: none;
+      color: #031f18;
+      box-shadow: 0 5px 20px rgba(0,0,0,.07);
+      transition: .3s;
+    }
+
+    .food-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.13);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .food-info {
+      padding: 22px;
+    }
+
+    .food-info span {
+      color: #b38a12;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .food-info h3 {
+      font-size: 23px;
+      margin: 7px 0;
+    }
+
+    .food-info p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .explore {
+      text-align: center;
+      margin-top: 45px;
+    }
+
+    .explore a {
+      display: inline-block;
+      background: #031f18;
+      color: #f5c542;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    footer span {
+      color: #f5c542;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="../../index.html" class="logo">WILD SAPORIA</a>
+  <a href="../asia.html" class="back">← Back to Asia</a>
+</header>
+
+<section class="hero">
+  <div>
+    <span>EXPLORE ASIAN CUISINE</span>
+    <h1>East Asia</h1>
+    <p>Discover the beautiful food traditions of Japan, China, Korea and other East Asian cultures.</p>
+  </div>
+</section>
+
+<section class="section">
+
+  <div class="section-heading">
+    <span>DISCOVER THE COUNTRIES</span>
+    <h2>Explore East Asian Food</h2>
+    <p>Explore traditional dishes and culinary cultures from across East Asia.</p>
+  </div>
+
+  <div class="food-grid">
+
+    <a href="#" class="food-card">
+      <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=85" alt="Japanese sushi">
+      <div class="food-info">
+        <span>COUNTRY 01</span>
+        <h3>Japan</h3>
+        <p>Discover sushi, ramen, tempura and the art of Japanese cooking.</p>
+      </div>
+    </a>
+
+    <a href="#" class="food-card">
+      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=85" alt="Chinese dumplings">
+      <div class="food-info">
+        <span>COUNTRY 02</span>
+        <h3>China</h3>
+        <p>Explore dumplings, noodles, stir-fries and regional Chinese cuisine.</p>
+      </div>
+    </a>
+
+    <a href="#" class="food-card">
+      <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=700&q=85" alt="Korean food">
+      <div class="food-info">
+        <span>COUNTRY 03</span>
+        <h3>South Korea</h3>
+        <p>Enjoy kimchi, bibimbap, Korean barbecue and delicious street food.</p>
+      </div>
+    </a>
+
+    <a href="#" class="food-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Traditional food">
+      <div class="food-info">
+        <span>COUNTRY 04</span>
+        <h3>North Korea</h3>
+        <p>Learn about traditional Korean dishes and regional food culture.</p>
+      </div>
+    </a>
+
+    <a href="#" class="food-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Mongolian food">
+      <div class="food-info">
+        <span>COUNTRY 05</span>
+        <h3>Mongolia</h3>
+        <p>Discover hearty meat dishes, dumplings and traditional Mongolian meals.</p>
+      </div>
+    </a>
+
+    <a href="#" class="food-card">
+      <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&q=85" alt="Taiwanese food">
+      <div class="food-info">
+        <span>COUNTRY 06</span>
+        <h3>Taiwan</h3>
+        <p>Explore bubble tea, beef noodles and famous Taiwanese night-market food.</p>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="explore">
+    <a href="../asia.html">← Return to Asia</a>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 <span>WILD SAPORIA</span> | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
