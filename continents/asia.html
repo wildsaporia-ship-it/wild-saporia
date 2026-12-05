@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Asia | WILD SAPORIA</title>
+  <meta name="description" content="Explore the wonderful food cultures and traditional cuisines of Asia with WILD SAPORIA.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #031f18;
+      color: #faf8f1;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #f5c542;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .hero {
+      min-height: 430px;
+      background:
+        linear-gradient(rgba(3,31,24,.68), rgba(3,31,24,.72)),
+        url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85");
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+      color: white;
+    }
+
+    .hero span {
+      color: #f5c542;
+      letter-spacing: 4px;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 70px);
+      margin: 15px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 65px 6%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading span {
+      color: #a77b0a;
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: 36px;
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: #666;
+    }
+
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .region-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,.08);
+      transition: transform .3s;
+    }
+
+    .region-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .region-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .region-info {
+      padding: 23px;
+    }
+
+    .region-info span {
+      color: #a77b0a;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .region-info h3 {
+      font-size: 23px;
+      margin: 8px 0;
+    }
+
+    .region-info p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .region-info a {
+      display: inline-block;
+      background: #031f18;
+      color: #f5c542;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .region-info a:hover {
+      background: #f5c542;
+      color: #031f18;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #031f18;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    footer span {
+      color: #f5c542;
+    }
+
+    @media(max-width:600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        font-size: 28px;
+      }
+
+      .container {
+        padding: 45px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="../index.html" class="logo">WILD SAPORIA</a>
+    <a href="../index.html">← Back to Home</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span>EXPLORE THE WORLD</span>
+      <h1>Discover Asia</h1>
+      <p>Journey through the incredible flavours, traditional recipes and rich food cultures of Asia.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <a href="../index.html" class="back-link">← Back to Home</a>
+
+    <div class="section-heading">
+      <span>THE WORLD OF ASIAN FOOD</span>
+      <h2>Explore Asian Regions</h2>
+      <p>Choose a region and discover its countries, traditional dishes and delicious recipes.</p>
+    </div>
+
+    <div class="region-grid">
+
+      <article class="region-card">
+        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=85" alt="East Asian food">
+        <div class="region-info">
+          <span>REGION 01</span>
+          <h3>East Asia</h3>
+          <p>Discover the food cultures of Japan, China, South Korea and neighbouring countries.</p>
+          <a href="#east-asia">EXPLORE REGION →</a>
+        </div>
+      </article>
+
+      <article class="region-card">
+        <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=700&q=85" alt="South Asian Biryani">
+        <div class="region-info">
+          <span>REGION 02</span>
+          <h3>South Asia</h3>
+          <p>Explore Sri Lankan, Indian, Pakistani, Bangladeshi and Nepalese cuisine.</p>
+          <a href="#south-asia">EXPLORE REGION →</a>
+        </div>
+      </article>
+
+      <article class="region-card">
+        <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=700&q=85" alt="Southeast Asian noodles">
+        <div class="region-info">
+          <span>REGION 03</span>
+          <h3>Southeast Asia</h3>
+          <p>Enjoy the vibrant cuisines of Thailand, Vietnam, Malaysia, Indonesia and more.</p>
+          <a href="#southeast-asia">EXPLORE REGION →</a>
+        </div>
+      </article>
+
+      <article class="region-card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Central Asian cuisine">
+        <div class="region-info">
+          <span>REGION 04</span>
+          <h3>Central Asia</h3>
+          <p>Discover traditional rice dishes, breads and flavours from Central Asia.</p>
+          <a href="#central-asia">EXPLORE REGION →</a>
+        </div>
+      </article>
+
+      <article class="region-card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="West Asian cuisine">
+        <div class="region-info">
+          <span>REGION 05</span>
+          <h3>West Asia</h3>
+          <p>Explore Middle Eastern dishes, grilled foods, breads and aromatic spices.</p>
+          <a href="#west-asia">EXPLORE REGION →</a>
+        </div>
+      </article>
+
+      <article class="region-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="North Asian food">
+        <div class="region-info">
+          <span>REGION 06</span>
+          <h3>North Asia</h3>
+          <p>Learn about the food traditions and everyday cuisine of northern Asia.</p>
+          <a href="#north-asia">EXPLORE REGION →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="margin-top:55px; text-align:center;">
+      <h2>More Asian Flavours Coming Soon</h2>
+      <p style="color:#666; margin-top:10px;">
+        Country guides, traditional food stories and delicious recipes are on the way.
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 <span>WILD SAPORIA</span> | A WORLD OF FLAVORS</p>
+  </footer>
+
+</body>
+</html>
