@@ -4,314 +4,421 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Oceania Food & Recipes | WILD SAPORIA</title>
+
 <meta name="description" content="Discover traditional foods and delicious recipes from Australia, New Zealand and the Pacific Islands.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
 body{
-font-family:Arial,sans-serif;
-background:#faf8f1;
-color:#031f18;
-line-height:1.6;
+    font-family:Arial,sans-serif;
+    background:#faf8f1;
+    color:#031f18;
+    line-height:1.6;
 }
 
 header{
-background:#031f18;
-color:#faf8f1;
-padding:22px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
+    background:#031f18;
+    color:#faf8f1;
+    padding:22px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
 }
 
 .logo{
-color:#f5c542;
-font-size:25px;
-font-weight:bold;
-letter-spacing:2px;
+    color:#f5c542;
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-decoration:none;
 }
 
 header a{
-color:#faf8f1;
-text-decoration:none;
+    color:#faf8f1;
+    text-decoration:none;
 }
 
 .hero{
-min-height:450px;
-background:
-linear-gradient(rgba(3,31,24,.65),rgba(3,31,24,.75)),
-url(https://cdn.shopify.com/s/files/1/1346/1927/files/poke.jpg?v=1696636629)
-center/cover;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:50px 20px;
-color:white;
+    min-height:450px;
+    background:
+    linear-gradient(rgba(3,31,24,.65),rgba(3,31,24,.75)),
+    url("https://www.fisheries.noaa.gov/s3/styles/original/s3/dam-migration/750x500-ahi-poke-bowl-pifsc.jpg?itok=mS57y4Kh")
+    center/cover;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:50px 20px;
+    color:white;
 }
 
 .hero span{
-color:#f5c542;
-letter-spacing:4px;
-font-size:13px;
-font-weight:bold;
+    color:#f5c542;
+    letter-spacing:4px;
+    font-size:13px;
+    font-weight:bold;
 }
 
 .hero h1{
-font-size:clamp(42px,7vw,70px);
-margin:15px 0;
+    font-size:clamp(42px,7vw,70px);
+    margin:15px 0;
 }
 
 .hero p{
-max-width:650px;
-margin:auto;
-font-size:17px;
+    max-width:650px;
+    margin:auto;
+    font-size:17px;
 }
 
 .container{
-max-width:1200px;
-margin:auto;
-padding:65px 6%;
-}
-
-.section-heading{
-text-align:center;
-margin-bottom:40px;
-}
-
-.section-heading span{
-color:#a77b0a;
-font-weight:bold;
-letter-spacing:3px;
-font-size:12px;
-}
-
-.section-heading h2{
-font-size:36px;
-margin:10px 0;
-}
-
-.section-heading p{
-color:#666;
-}
-
-.region-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:25px;
-}
-
-.region-card{
-background:white;
-border-radius:12px;
-overflow:hidden;
-box-shadow:0 5px 20px rgba(0,0,0,.08);
-transition:transform .3s;
-}
-
-.region-card:hover{
-transform:translateY(-7px);
-}
-
-.region-card img{
-width:100%;
-height:230px;
-object-fit:cover;
-display:block;
-}
-
-.region-info{
-padding:23px;
-}
-
-.region-info span{
-color:#a77b0a;
-font-size:12px;
-font-weight:bold;
-letter-spacing:2px;
-}
-
-.region-info h3{
-font-size:23px;
-margin:8px 0;
-}
-
-.region-info p{
-color:#666;
-font-size:14px;
-margin-bottom:18px;
-}
-
-.region-info a{
-display:inline-block;
-background:#031f18;
-color:#f5c542;
-text-decoration:none;
-padding:10px 18px;
-border-radius:5px;
-font-size:13px;
-font-weight:bold;
-}
-
-.region-info a:hover{
-background:#f5c542;
-color:#031f18;
+    max-width:1200px;
+    margin:auto;
+    padding:65px 6%;
 }
 
 .back-link{
-display:inline-block;
-color:#031f18;
-text-decoration:none;
-font-weight:bold;
-margin-bottom:25px;
+    display:inline-block;
+    color:#031f18;
+    text-decoration:none;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-heading span{
+    color:#a77b0a;
+    font-weight:bold;
+    letter-spacing:3px;
+    font-size:12px;
+}
+
+.section-heading h2{
+    font-size:36px;
+    margin:10px 0;
+}
+
+.section-heading p{
+    color:#666;
+}
+
+.region-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.region-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:transform .3s;
+}
+
+.region-card:hover{
+    transform:translateY(-7px);
+}
+
+.region-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+}
+
+.region-info{
+    padding:23px;
+}
+
+.region-info span{
+    color:#a77b0a;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.region-info h3{
+    font-size:23px;
+    margin:8px 0;
+}
+
+.region-info p{
+    color:#666;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.region-info a{
+    display:inline-block;
+    background:#031f18;
+    color:#f5c542;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:5px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.region-info a:hover{
+    background:#f5c542;
+    color:#031f18;
 }
 
 .food-note{
-margin-top:55px;
-background:#031f18;
-color:#faf8f1;
-padding:35px 25px;
-border-radius:12px;
-text-align:center;
+    margin-top:55px;
+    background:#031f18;
+    color:#faf8f1;
+    padding:35px 25px;
+    border-radius:12px;
+    text-align:center;
 }
 
 .food-note h2{
-color:#f5c542;
-margin-bottom:10px;
+    color:#f5c542;
+    margin-bottom:10px;
 }
 
 .food-note p{
-max-width:700px;
-margin:auto;
+    max-width:700px;
+    margin:auto;
 }
 
 footer{
-background:#031f18;
-color:#faf8f1;
-text-align:center;
-padding:30px 15px;
+    background:#031f18;
+    color:#faf8f1;
+    text-align:center;
+    padding:30px 15px;
 }
 
 footer span{
-color:#f5c542;
+    color:#f5c542;
 }
 
 @media(max-width:600px){
-header{
-justify-content:center;
-text-align:center;
-}
-.section-heading h2{
-font-size:28px;
-}
-.container{
-padding:45px 5%;
-}
+    header{
+        justify-content:center;
+        text-align:center;
+    }
+
+    .section-heading h2{
+        font-size:28px;
+    }
+
+    .container{
+        padding:45px 5%;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-<a href="../index.html" class="logo">WILD SAPORIA</a>
-<a href="../index.html">← Back to Home</a>
+    <a href="../index.html" class="logo">WILD SAPORIA</a>
+    <a href="../index.html">← Back to Home</a>
 </header>
 
+
+<!-- HERO -->
+
 <section class="hero">
-<div>
-<span>EXPLORE THE WORLD OF FOOD</span>
-<h1>Discover Oceania</h1>
-<p>Explore the traditional dishes, tropical ingredients and unique food cultures of Australia, New Zealand and the Pacific Islands.</p>
-</div>
+    <div>
+        <span>EXPLORE THE WORLD OF FOOD</span>
+
+        <h1>Discover Oceania</h1>
+
+        <p>
+            Explore traditional dishes, tropical ingredients
+            and unique food cultures of Australia, New Zealand
+            and the Pacific Islands.
+        </p>
+    </div>
 </section>
+
+
+<!-- MAIN CONTENT -->
 
 <main class="container">
 
-<a href="../index.html" class="back-link">← Back to Home</a>
+<a href="../index.html" class="back-link">
+    ← Back to Home
+</a>
 
 <div class="section-heading">
-<span>THE WORLD OF OCEANIAN FOOD</span>
-<h2>Explore Oceania Regions</h2>
-<p>Discover delicious island recipes and traditional foods from across the Pacific.</p>
+
+    <span>THE WORLD OF OCEANIAN FOOD</span>
+
+    <h2>Explore Oceania Regions</h2>
+
+    <p>
+        Discover delicious island recipes and traditional
+        foods from across the Pacific.
+    </p>
+
 </div>
 
+
 <div class="region-grid">
+
 
 <!-- AUSTRALIA & NEW ZEALAND -->
 
 <article class="region-card">
-<img
-src=https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/aussie_meat_pie.jpg
-alt="Australian style meat pie and food">
-<div class="region-info">
-<span>REGION 01</span>
-<h3>Australia & New Zealand</h3>
-<p>Discover Australian favourites, New Zealand specialties, meat pies, seafood and Māori food traditions.</p>
-<a href="#australia-new-zealand">EXPLORE REGION →</a>
-</div>
+
+    <img
+    src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/aussie_meat_pie.jpg"
+    alt="Traditional Australian Meat Pie">
+
+    <div class="region-info">
+
+        <span>REGION 01</span>
+
+        <h3>Australia & New Zealand</h3>
+
+        <p>
+            Discover Australian meat pies, New Zealand
+            specialties, seafood and Māori food traditions.
+        </p>
+
+        <a href="#australia-new-zealand">
+            EXPLORE REGION →
+        </a>
+
+    </div>
+
 </article>
+
 
 <!-- MELANESIA -->
 
 <article class="region-card">
-<img
-src=https://www.fijieco.com/destination/eats/savusavu/og/traditional-fijian-kokoda-coconut-shell.jpg
-alt="Fresh tropical Pacific island food">
-<div class="region-info">
-<span>REGION 02</span>
-<h3>Melanesia</h3>
-<p>Explore the traditional island cooking of Fiji, Papua New Guinea, Vanuatu and the Solomon Islands.</p>
-<a href="#melanesia">EXPLORE REGION →</a>
-</div>
+
+    <img
+    src="https://www.fijieco.com/destination/eats/savusavu/og/traditional-fijian-kokoda-coconut-shell.jpg"
+    alt="Traditional Fijian Kokoda">
+
+    <div class="region-info">
+
+        <span>REGION 02</span>
+
+        <h3>Melanesia</h3>
+
+        <p>
+            Explore traditional island cooking from Fiji,
+            Papua New Guinea, Vanuatu and the Solomon Islands.
+        </p>
+
+        <a href="#melanesia">
+            EXPLORE REGION →
+        </a>
+
+    </div>
+
 </article>
+
 
 <!-- MICRONESIA -->
 
 <article class="region-card">
-<img
-src=https://www.fijieco.com/destination/eats/savusavu/og/traditional-fijian-kokoda-coconut-shell.jpg
-alt="Fresh vegetables and tropical food">
-<div class="region-info">
-<span>REGION 03</span>
-<h3>Micronesia</h3>
-<p>Discover island food traditions featuring seafood, coconut, taro and other tropical ingredients.</p>
-<a href="#micronesia">EXPLORE REGION →</a>
-</div>
+
+    <img
+    src="https://3.bp.blogspot.com/-Mn7iDoVaTh4/XIDt8-UXHAI/AAAAAAAEq_c/FpGyzhbp-hok_BbulhVfsFFNVd0H5k_rACKgBGAs/s1600/IMG_20190307_155339909.jpg"
+    alt="Traditional Micronesian Taro and Fish">
+
+    <div class="region-info">
+
+        <span>REGION 03</span>
+
+        <h3>Micronesia</h3>
+
+        <p>
+            Discover island food traditions featuring seafood,
+            coconut, taro and other tropical ingredients.
+        </p>
+
+        <a href="#micronesia">
+            EXPLORE REGION →
+        </a>
+
+    </div>
+
 </article>
+
 
 <!-- POLYNESIA -->
 
 <article class="region-card">
-<img
-src=https://3.bp.blogspot.com/-Mn7iDoVaTh4/XIDt8-UXHAI/AAAAAAAEq_c/FpGyzhbp-hok_BbulhVfsFFNVd0H5k_rACKgBGAs/s1600/IMG_20190307_155339909.jpg
-alt="Polynesian inspired tropical food">
-<div class="region-info">
-<span>REGION 04</span>
-<h3>Polynesia</h3>
-<p>Enjoy the traditional flavours of Samoa, Tonga, Tahiti, Hawaii and other Pacific islands.</p>
-<a href="#polynesia">EXPLORE REGION →</a>
-</div>
+
+    <img
+    src="https://www.fisheries.noaa.gov/s3/styles/original/s3/dam-migration/750x500-ahi-poke-bowl-pifsc.jpg?itok=mS57y4Kh"
+    alt="Traditional Hawaiian Ahi Poke">
+
+    <div class="region-info">
+
+        <span>REGION 04</span>
+
+        <h3>Polynesia</h3>
+
+        <p>
+            Enjoy traditional flavours from Samoa, Tonga,
+            Tahiti, Hawaii and other Pacific islands.
+        </p>
+
+        <a href="#polynesia">
+            EXPLORE REGION →
+        </a>
+
+    </div>
+
 </article>
 
+
 </div>
 
+
+<!-- FOOD NOTE -->
+
 <section class="food-note">
-<h2>A Taste of the Pacific</h2>
-<p>From fresh seafood and coconut dishes to traditional island cooking, Oceania offers a wonderful variety of flavours and culinary traditions.</p>
+
+    <h2>A Taste of the Pacific</h2>
+
+    <p>
+        From fresh seafood and coconut dishes to traditional
+        island cooking, Oceania offers a wonderful variety
+        of flavours and culinary traditions.
+    </p>
+
 </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
-<p>© 2026 <span>WILD SAPORIA</span> | A WORLD OF FLAVORS</p>
+
+    <p>
+        © 2026 <span>WILD SAPORIA</span> |
+        A WORLD OF FLAVORS
+    </p>
+
 </footer>
 
 </body>
-</html>
-
 </html>
