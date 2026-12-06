@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Korean Cuisine | WILD SAPORIA</title>
+<meta name="description" content="Explore traditional South Korean food, famous dishes and authentic Korean recipes with WILD SAPORIA.">
+
+<style>
+:root{
+  --green:#031f18;
+  --gold:#f5c542;
+  --cream:#faf8f1;
+  --text:#26352e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:520px;
+  display:flex;
+  align-items:center;
+  padding:70px 9%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(3,31,24,.92),rgba(3,31,24,.2)),
+  url("https://images.unsplash.com/photo-1498654896293-37aaec49b9b6?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(45px,7vw,78px);
+  line-height:1.1;
+  margin:15px 0;
+}
+.hero p{font-size:18px;max-width:580px}
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--green);
+  padding:13px 25px;
+  border-radius:4px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:25px;
+}
+.btn:hover{background:white}
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:75px 22px;
+}
+.section-heading{
+  text-align:center;
+  margin-bottom:40px;
+}
+.section-heading span{
+  color:#a47b14;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+.section-heading h2{
+  color:var(--green);
+  font-size:clamp(30px,4vw,43px);
+  margin-top:8px;
+}
+.section-heading p{
+  max-width:720px;
+  margin:10px auto 0;
+}
+.intro{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  font-size:18px;
+}
+.food-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.food-card{
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 22px rgba(0,0,0,.07);
+  transition:transform .3s,box-shadow .3s;
+}
+.food-card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 12px 28px rgba(0,0,0,.13);
+}
+.food-card img{
+  width:100%;
+  height:235px;
+  object-fit:cover;
+  display:block;
+}
+.card-content{padding:23px}
+.card-content span{
+  color:#a47b14;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.card-content h3{
+  color:var(--green);
+  font-size:25px;
+  margin:7px 0;
+}
+.card-content p{font-size:15px;color:#58645d}
+.card-link{
+  display:inline-block;
+  margin-top:15px;
+  color:var(--green);
+  font-weight:bold;
+  text-decoration:none;
+  border-bottom:2px solid var(--gold);
+}
+.card-link:hover{color:#a47b14}
+.culture{
+  background:#eef0e7;
+  border-radius:12px;
+  padding:40px;
+}
+.culture h3{
+  color:var(--green);
+  margin:20px 0 7px;
+}
+.culture h3:first-child{margin-top:0}
+footer{
+  background:#021710;
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+}
+footer strong{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:22px;
+}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:850px){
+  .food-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{justify-content:center;text-align:center}
+  nav{width:100%;text-align:center}
+  nav a{margin:0 7px;font-size:12px}
+  .food-grid{grid-template-columns:1fr}
+  .culture{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="../../east-asia.html">East Asia</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#culture">Food Culture</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">EXPLORE EAST ASIA</span>
+    <h1>The Taste of South Korea</h1>
+    <p>
+      Discover the exciting flavours of Korean cuisine —
+      from traditional Kimchi and colourful Bibimbap
+      to delicious Bulgogi and spicy Tteokbokki.
+    </p>
+    <a href="#recipes" class="btn">Explore Korean Recipes</a>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+  <div class="section-heading">
+    <span>WELCOME TO SOUTH KOREA</span>
+    <h2>A World of Korean Flavours</h2>
+  </div>
+  <p class="intro">
+    South Korean cuisine is known for its bold flavours,
+    fermented ingredients, colourful side dishes and
+    comforting meals. Rice, vegetables, seafood, meat,
+    chilli and fermented sauces are important parts of
+    many traditional Korean dishes.
+  </p>
+</section>
+
+<section class="container" id="recipes">
+  <div class="section-heading">
+    <span>DISCOVER THE DISHES</span>
+    <h2>Famous South Korean Foods</h2>
+    <p>
+      Explore six popular Korean dishes and discover
+      the stories, ingredients and cooking traditions
+      behind each one.
+    </p>
+  </div>
+
+  <div class="food-grid">
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1583224994036-6b6a2f1e4a5b?auto=format&fit=crop&w=900&q=85"
+      alt="Traditional Korean kimchi">
+      <div class="card-content">
+        <span>TRADITIONAL FERMENTED FOOD</span>
+        <h3>Kimchi</h3>
+        <p>
+          A famous Korean side dish made with fermented
+          vegetables, commonly napa cabbage, chilli,
+          garlic and seasonings.
+        </p>
+        <a class="card-link" href="Kimchi.html">Explore Kimchi →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1498654896293-37aaec49b9b6?auto=format&fit=crop&w=900&q=85"
+      alt="Korean bibimbap rice bowl">
+      <div class="card-content">
+        <span>POPULAR RICE DISH</span>
+        <h3>Bibimbap</h3>
+        <p>
+          A colourful rice bowl topped with vegetables,
+          meat, egg and Korean chilli paste, mixed
+          together before eating.
+        </p>
+        <a class="card-link" href="Bibimbap.html">Explore Bibimbap →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=900&q=85"
+      alt="Korean bulgogi grilled meat">
+      <div class="card-content">
+        <span>KOREAN BARBECUE</span>
+        <h3>Bulgogi</h3>
+        <p>
+          Thin slices of beef marinated in a savoury
+          and slightly sweet sauce, then grilled
+          or pan-cooked.
+        </p>
+        <a class="card-link" href="Bulgogi.html">Explore Bulgogi →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85"
+      alt="Korean spicy rice cakes">
+      <div class="card-content">
+        <span>POPULAR STREET FOOD</span>
+        <h3>Tteokbokki</h3>
+        <p>
+          Chewy rice cakes cooked in a rich,
+          spicy-sweet Korean chilli sauce.
+          A favourite Korean street food.
+        </p>
+        <a class="card-link" href="Tteokbokki.html">Explore Tteokbokki →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85"
+      alt="Korean japchae noodles">
+      <div class="card-content">
+        <span>CLASSIC NOODLE DISH</span>
+        <h3>Japchae</h3>
+        <p>
+          Stir-fried glass noodles combined with
+          vegetables, mushrooms and sometimes
+          beef in a savoury sauce.
+        </p>
+        <a class="card-link" href="Japchae.html">Explore Japchae →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=85"
+      alt="Korean fried chicken">
+      <div class="card-content">
+        <span>FAMOUS KOREAN COMFORT FOOD</span>
+        <h3>Korean Fried Chicken</h3>
+        <p>
+          Crispy fried chicken coated in a variety
+          of sauces, including sweet, spicy and
+          savoury Korean flavours.
+        </p>
+        <a class="card-link" href="KoreanFriedChicken.html">Explore Korean Fried Chicken →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="container" id="culture">
+  <div class="section-heading">
+    <span>BEYOND THE PLATE</span>
+    <h2>South Korean Food Culture</h2>
+  </div>
+
+  <div class="culture">
+
+    <h3>A Rich Culinary Heritage</h3>
+    <p>
+      Korean food culture has developed over centuries.
+      Traditional cooking methods, seasonal ingredients
+      and regional customs have shaped the cuisine
+      enjoyed throughout the country today.
+    </p>
+
+    <h3>The Importance of Kimchi</h3>
+    <p>
+      Kimchi is one of the most recognised parts of
+      Korean food culture. Many households prepare
+      and enjoy different varieties of fermented
+      vegetables throughout the year.
+    </p>
+
+    <h3>Rice and Side Dishes</h3>
+    <p>
+      Rice is a central part of many Korean meals.
+      It is commonly served with soup, main dishes
+      and small side dishes known as banchan.
+    </p>
+
+    <h3>Fermentation and Flavour</h3>
+    <p>
+      Fermented ingredients such as doenjang,
+      gochujang and ganjang contribute distinctive
+      flavours to many Korean recipes.
+    </p>
+
+    <h3>Sharing Meals Together</h3>
+    <p>
+      Korean meals often include several dishes
+      shared around the table. Barbecue meals and
+      hot pots are popular examples of communal dining.
+    </p>
+
+    <h3>Traditional and Modern Food</h3>
+    <p>
+      South Korea combines traditional dishes with
+      modern food trends. Its street food, restaurant
+      culture and home cooking continue to evolve
+      while preserving important culinary traditions.
+    </p>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-heading">
+    <span>DISCOVER THE WORLD</span>
+    <h2>Continue Your East Asian Food Journey</h2>
+    <p>
+      Explore more cuisines and discover the unique
+      food traditions of neighbouring countries.
+    </p>
+    <a href="../../east-asia.html" class="btn">Back to East Asia</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>WILD SAPORIA</strong>
+  <p>A WORLD OF FLAVORS</p>
+  <p>Discover the stories behind food from around the world.</p>
+  <p><a href="../../../../../index.html">Return to Home</a></p>
+  <p>© 2026 WILD SAPORIA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
