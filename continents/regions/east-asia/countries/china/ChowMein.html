@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chow Mein | Wild Saporia</title>
+
+<style>
+:root {
+  --green: #031f18;
+  --gold: #f5c542;
+  --cream: #faf8f1;
+  --text: #26352e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero {
+  min-height: 480px;
+  background:
+    linear-gradient(rgba(3,31,24,.55), rgba(3,31,24,.65)),
+    url("https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 50px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 22px;
+}
+
+h2 {
+  color: var(--green);
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.info div {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+
+.info strong {
+  display: block;
+  color: var(--green);
+  font-size: 20px;
+}
+
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 30px;
+}
+
+.recipe-box {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+ul, ol {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 11px;
+}
+
+.tip {
+  background: #fff1c7;
+  padding: 24px;
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  margin-top: 30px;
+}
+
+.nutrition {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+}
+
+.nutrition th, .nutrition td {
+  padding: 13px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.nutrition th {
+  background: var(--green);
+  color: white;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  background: var(--green);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #174c3d;
+}
+
+footer {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 40px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width: 700px) {
+  .recipe-layout {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  header a {
+    margin: 5px;
+  }
+}
+
+@media print {
+  header, footer, .buttons {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="china.html">Chinese Cuisine</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Chow Mein</h1>
+    <p>Classic Chinese stir-fried noodles tossed with fresh vegetables, savoury sauce and your choice of chicken, seafood or tofu.</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <section>
+    <h2>Discover Chow Mein</h2>
+    <p>
+      Chow Mein is a popular Chinese noodle dish made by stir-frying cooked noodles with vegetables, seasonings and sometimes meat or seafood. Its name comes from the Cantonese words for fried noodles.
+    </p>
+    <p>
+      The dish is loved for its combination of tender noodles, crisp vegetables and rich savoury flavour. Different regions and restaurants prepare it in their own styles.
+    </p>
+  </section>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=85" alt="Chinese noodle dish">
+    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85" alt="Asian stir fried noodles">
+    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85" alt="Chinese food served at a table">
+  </div>
+
+  <section>
+    <h2>History and Cultural Background</h2>
+    <p>
+      Chow Mein is rooted in Chinese noodle traditions. Wheat noodles have been enjoyed in China for centuries, and stir-frying became an important cooking method because it is quick and makes good use of a hot wok.
+    </p>
+    <p>
+      The dish became widely known internationally through Chinese migration, particularly in communities established in North America and other parts of the world.
+    </p>
+    <p>
+      There are many variations. Some versions feature soft noodles, while others are cooked until crisp. Ingredients and sauces also differ between regions and restaurants.
+    </p>
+  </section>
+
+  <div class="info">
+    <div><strong>15 min</strong>Preparation</div>
+    <div><strong>15 min</strong>Cooking</div>
+    <div><strong>30 min</strong>Total Time</div>
+    <div><strong>4</strong>Servings</div>
+  </div>
+
+  <section>
+    <h2>Ingredients</h2>
+
+    <div class="recipe-layout">
+
+      <div class="recipe-box">
+        <h3>Main Ingredients</h3>
+        <ul>
+          <li>300 g chow mein or egg noodles</li>
+          <li>250 g boneless chicken, thinly sliced (optional)</li>
+          <li>1 medium carrot, cut into thin strips</li>
+          <li>1 cup shredded cabbage</li>
+          <li>1 small onion, sliced</li>
+          <li>1 bell pepper, thinly sliced</li>
+          <li>2 spring onions, chopped</li>
+          <li>2 garlic cloves, minced</li>
+          <li>2 tablespoons cooking oil</li>
+        </ul>
+      </div>
+
+      <div class="recipe-box">
+        <h3>For the Sauce</h3>
+        <ul>
+          <li>2 tablespoons light soy sauce</li>
+          <li>1 tablespoon dark soy sauce</li>
+          <li>1 tablespoon oyster sauce (optional)</li>
+          <li>1 teaspoon sesame oil</li>
+          <li>1 teaspoon sugar</li>
+          <li>½ teaspoon white pepper</li>
+          <li>1 tablespoon water</li>
+        </ul>
+
+        <h3 style="margin-top:25px;">Optional Alternatives</h3>
+        <ul>
+          <li>Firm tofu instead of chicken</li>
+          <li>Shrimp or other seafood</li>
+          <li>Mushrooms or bean sprouts</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="margin-top:50px;">
+    <h2>Step-by-Step Cooking Instructions</h2>
+
+    <div class="recipe-box">
+      <ol>
+        <li><strong>Prepare the noodles:</strong> Cook the noodles according to the packet instructions. Drain well and rinse briefly with cool water if needed to stop further cooking.</li>
+
+        <li><strong>Prepare the sauce:</strong> Mix soy sauces, oyster sauce, sesame oil, sugar, white pepper and water in a small bowl.</li>
+
+        <li><strong>Prepare the vegetables:</strong> Slice the carrot, cabbage, onion and bell pepper. Mince the garlic and chop the spring onions.</li>
+
+        <li><strong>Cook the chicken:</strong> Heat one tablespoon of oil in a wok. Add the sliced chicken and stir-fry until fully cooked. Remove and set aside. Skip this step for a vegetarian version.</li>
+
+        <li><strong>Stir-fry the vegetables:</strong> Add the remaining oil. Cook the garlic and onion briefly, then add the carrot, cabbage and bell pepper. Stir-fry until slightly tender but still crisp.</li>
+
+        <li><strong>Add the noodles:</strong> Place the cooked noodles into the wok. Toss gently with the vegetables.</li>
+
+        <li><strong>Add the sauce:</strong> Pour the prepared sauce over the noodles. Toss until everything is evenly coated.</li>
+
+        <li><strong>Combine the chicken:</strong> Return the cooked chicken to the wok and mix well. Heat everything thoroughly.</li>
+
+        <li><strong>Finish and serve:</strong> Add spring onions and toss once more. Serve immediately while hot.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="margin-top:50px;">
+    <h2>Nutrition Information</h2>
+    <p>Approximate values per serving, based on four servings with chicken. Actual values depend on noodle type, sauce and portion size.</p>
+
+    <table class="nutrition">
+      <tr><th>Nutrient</th><th>Approximate Amount</th></tr>
+      <tr><td>Calories</td><td>430 kcal</td></tr>
+      <tr><td>Protein</td><td>25 g</td></tr>
+      <tr><td>Carbohydrates</td><td>55 g</td></tr>
+      <tr><td>Fat</td><td>12 g</td></tr>
+      <tr><td>Fibre</td><td>4 g</td></tr>
+      <tr><td>Sodium</td><td>900 mg</td></tr>
+    </table>
+  </section>
+
+  <section class="tip">
+    <h2>Chef's Tips</h2>
+    <ul>
+      <li>Drain the noodles well before adding them to the wok.</li>
+      <li>Prepare all ingredients before cooking because stir-frying happens quickly.</li>
+      <li>Use high heat and keep the noodles moving to prevent sticking.</li>
+      <li>Do not overcrowd the wok; cook in batches if necessary.</li>
+      <li>Add vegetables in stages so they keep some crunch.</li>
+      <li>Adjust soy sauce and seasoning to your taste.</li>
+    </ul>
+  </section>
+
+  <section style="margin-top:40px;">
+    <h2>How to Serve Chow Mein</h2>
+    <p>
+      Serve Chow Mein hot as a main meal or alongside other Chinese dishes. Add fresh spring onions, sesame seeds or a little chilli oil for extra flavour.
+    </p>
+  </section>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn" href="china.html">← Back to Chinese Cuisine</a>
+    <a class="btn" href="../../../../../index.html">Home</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>WILD SAPORIA — <span>A WORLD OF FLAVORS</span></p>
+  <p>Discover cultures, stories and recipes from around the world.</p>
+</footer>
+
+</body>
+</html>
