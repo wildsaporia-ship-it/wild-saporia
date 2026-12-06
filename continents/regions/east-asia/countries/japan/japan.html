@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japanese Cuisine | WILD SAPORIA</title>
+  <meta name="description" content="Discover Japanese food culture, traditional dishes and delicious recipes from Japan.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #f5c542;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .back {
+      color: #faf8f1;
+      text-decoration: none;
+      border: 1px solid #f5c542;
+      padding: 9px 18px;
+      border-radius: 25px;
+    }
+
+    .hero {
+      min-height: 420px;
+      background:
+        linear-gradient(rgba(3,31,24,.62), rgba(3,31,24,.62)),
+        url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1600&q=85");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 50px 20px;
+    }
+
+    .hero span {
+      color: #f5c542;
+      letter-spacing: 4px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      margin: 12px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .section {
+      padding: 65px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-heading span {
+      color: #b38a12;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: #666;
+    }
+
+    .intro {
+      max-width: 900px;
+      margin: 0 auto 50px;
+      text-align: center;
+      color: #555;
+      font-size: 16px;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .food-card {
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,.07);
+      transition: .3s;
+    }
+
+    .food-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.13);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .food-info {
+      padding: 22px;
+    }
+
+    .food-info span {
+      color: #b38a12;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .food-info h3 {
+      font-size: 23px;
+      margin: 7px 0;
+    }
+
+    .food-info p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .recipe-link {
+      display: inline-block;
+      margin-top: 15px;
+      background: #031f18;
+      color: #f5c542;
+      text-decoration: none;
+      padding: 9px 17px;
+      border-radius: 22px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .food-culture {
+      background: #f0ecdf;
+      padding: 55px 8%;
+      text-align: center;
+    }
+
+    .food-culture h2 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .food-culture p {
+      max-width: 800px;
+      margin: auto;
+      color: #555;
+    }
+
+    .return {
+      text-align: center;
+      padding: 45px 15px;
+    }
+
+    .return a {
+      display: inline-block;
+      background: #031f18;
+      color: #f5c542;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    footer span {
+      color: #f5c542;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="../../../../index.html" class="logo">WILD SAPORIA</a>
+  <a href="../east-asia.html" class="back">← Back to East Asia</a>
+</header>
+
+<section class="hero">
+  <div>
+    <span>EXPLORE THE TASTE OF JAPAN</span>
+    <h1>Japanese Cuisine</h1>
+    <p>Discover the flavours, traditions and beautiful dishes that make Japanese food special.</p>
+  </div>
+</section>
+
+<section class="section">
+
+  <div class="section-heading">
+    <span>TRADITIONAL FOOD</span>
+    <h2>Famous Japanese Dishes</h2>
+    <p>Explore some of Japan's most loved and celebrated foods.</p>
+  </div>
+
+  <div class="intro">
+    Japanese cuisine is known for its fresh ingredients, seasonal flavours,
+    careful preparation and beautiful presentation. From sushi and ramen
+    to comforting rice dishes, Japan offers an unforgettable food journey.
+  </div>
+
+  <div class="food-grid">
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=85" alt="Japanese sushi">
+      <div class="food-info">
+        <span>JAPANESE CLASSIC</span>
+        <h3>Sushi</h3>
+        <p>Vinegared rice combined with seafood, vegetables and other fresh ingredients.</p>
+        <a href="#" class="recipe-link">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=85" alt="Japanese ramen">
+      <div class="food-info">
+        <span>POPULAR NOODLES</span>
+        <h3>Ramen</h3>
+        <p>Delicious noodles served in a rich broth with egg and vegetables.</p>
+        <a href="#" class="recipe-link">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=85" alt="Japanese tempura">
+      <div class="food-info">
+        <span>CRISPY FAVOURITE</span>
+        <h3>Tempura</h3>
+        <p>Seafood and vegetables coated in a light batter and fried until crispy.</p>
+        <a href="#" class="recipe-link">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=700&q=85" alt="Japanese gyoza">
+      <div class="food-info">
+        <span>DELICIOUS DUMPLINGS</span>
+        <h3>Gyoza</h3>
+        <p>Japanese dumplings filled with meat or vegetables and served with dipping sauce.</p>
+        <a href="#" class="recipe-link">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85" alt="Japanese mochi">
+      <div class="food-info">
+        <span>JAPANESE DESSERT</span>
+        <h3>Mochi</h3>
+        <p>A soft and chewy Japanese rice cake enjoyed in many sweet varieties.</p>
+        <a href="#" class="recipe-link">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Japanese rice bowl">
+      <div class="food-info">
+        <span>EVERYDAY COMFORT FOOD</span>
+        <h3>Donburi</h3>
+        <p>A comforting Japanese rice bowl topped with meat, seafood, eggs or vegetables.</p>
+        <a href="#" class="recipe-link">Explore Recipe →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="food-culture">
+  <h2>The Art of Japanese Food</h2>
+  <p>
+    Japanese food culture celebrates balance, freshness and seasonal ingredients.
+    Meals are often beautifully presented, with attention given to colour,
+    texture and flavour. Every dish tells a story about Japan's traditions.
+  </p>
+</section>
+
+<div class="return">
+  <a href="../east-asia.html">← Return to East Asia</a>
+</div>
+
+<footer>
+  <p>© 2026 <span>WILD SAPORIA</span> | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
