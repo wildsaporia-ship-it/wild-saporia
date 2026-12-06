@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kung Pao Chicken | Wild Saporia</title>
+
+<style>
+:root {
+  --green: #031f18;
+  --gold: #f5c542;
+  --cream: #faf8f1;
+  --text: #26352e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero {
+  min-height: 480px;
+  background:
+    linear-gradient(rgba(3,31,24,.55), rgba(3,31,24,.65)),
+    url("https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 50px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 22px;
+}
+
+h2 {
+  color: var(--green);
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.info div {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+
+.info strong {
+  display: block;
+  color: var(--green);
+  font-size: 20px;
+}
+
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 30px;
+}
+
+.recipe-box {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+ul, ol {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 11px;
+}
+
+.tip {
+  background: #fff1c7;
+  padding: 24px;
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  margin-top: 30px;
+}
+
+.nutrition {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+}
+
+.nutrition th, .nutrition td {
+  padding: 13px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.nutrition th {
+  background: var(--green);
+  color: white;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  background: var(--green);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #174c3d;
+}
+
+footer {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 40px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width: 700px) {
+  .recipe-layout {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  header a {
+    margin: 5px;
+  }
+}
+
+@media print {
+  header, footer, .buttons {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="china.html">Chinese Cuisine</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Kung Pao Chicken</h1>
+    <p>A famous Sichuan stir-fry featuring tender chicken, crunchy peanuts, dried chillies and a delicious sweet, savoury and spicy sauce.</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <section>
+    <h2>Discover Kung Pao Chicken</h2>
+    <p>
+      Kung Pao Chicken is one of China's best-known dishes. It is especially associated with Sichuan cuisine, a regional cooking tradition famous for bold flavours, chillies and Sichuan peppercorns.
+    </p>
+    <p>
+      The dish combines small pieces of chicken with roasted peanuts, dried red chillies, spring onions and a glossy sauce. Its flavour balances savoury, sweet, sour and spicy notes.
+    </p>
+  </section>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85" alt="Chinese chicken stir fry">
+    <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=900&q=85" alt="Asian chicken meal">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Asian food with vegetables">
+  </div>
+
+  <section>
+    <h2>History and Cultural Background</h2>
+    <p>
+      Kung Pao Chicken is traditionally linked to Sichuan Province in southwestern China. Its name is associated with the title "Gong Bao", a historical official title connected with Ding Baozhen, a Qing dynasty governor of Sichuan.
+    </p>
+    <p>
+      Over time, the dish became popular beyond Sichuan. Different regions and restaurants developed their own versions, but the traditional style is known for dried chillies, Sichuan peppercorns and peanuts.
+    </p>
+    <p>
+      Today, Kung Pao Chicken is enjoyed around the world and is a familiar favourite in Chinese restaurants.
+    </p>
+  </section>
+
+  <div class="info">
+    <div><strong>20 min</strong>Preparation</div>
+    <div><strong>15 min</strong>Cooking</div>
+    <div><strong>35 min</strong>Total Time</div>
+    <div><strong>3–4</strong>Servings</div>
+  </div>
+
+  <section>
+    <h2>Ingredients</h2>
+
+    <div class="recipe-layout">
+
+      <div class="recipe-box">
+        <h3>For the Chicken</h3>
+        <ul>
+          <li>500 g boneless chicken breast or thighs</li>
+          <li>1 tablespoon soy sauce</li>
+          <li>1 tablespoon Shaoxing cooking wine (optional)</li>
+          <li>1 teaspoon cornstarch</li>
+          <li>1 teaspoon sesame oil</li>
+        </ul>
+
+        <h3 style="margin-top:25px;">For the Sauce</h3>
+        <ul>
+          <li>2 tablespoons soy sauce</li>
+          <li>1 tablespoon dark soy sauce</li>
+          <li>1 tablespoon rice vinegar</li>
+          <li>1 tablespoon sugar</li>
+          <li>2 tablespoons water</li>
+          <li>1 teaspoon cornstarch</li>
+        </ul>
+      </div>
+
+      <div class="recipe-box">
+        <h3>For the Stir-Fry</h3>
+        <ul>
+          <li>½ cup roasted peanuts</li>
+          <li>8–12 dried red chillies</li>
+          <li>3 spring onions, chopped</li>
+          <li>3 garlic cloves, minced</li>
+          <li>1 tablespoon fresh ginger, minced</li>
+          <li>½ teaspoon Sichuan peppercorns (optional)</li>
+          <li>2 tablespoons cooking oil</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="margin-top:50px;">
+    <h2>Step-by-Step Cooking Instructions</h2>
+
+    <div class="recipe-box">
+      <ol>
+        <li><strong>Prepare the chicken:</strong> Cut the chicken into small bite-sized cubes. Mix with soy sauce, cooking wine, cornstarch and sesame oil. Leave to marinate for 15 minutes.</li>
+
+        <li><strong>Mix the sauce:</strong> Combine soy sauce, dark soy sauce, rice vinegar, sugar, water and cornstarch in a small bowl.</li>
+
+        <li><strong>Prepare the aromatics:</strong> Chop the garlic, ginger and spring onions. Break the dried chillies into smaller pieces if desired.</li>
+
+        <li><strong>Cook the chicken:</strong> Heat oil in a wok or large frying pan. Stir-fry the chicken until golden and fully cooked. Remove and set aside.</li>
+
+        <li><strong>Build the flavour:</strong> Add a little more oil if needed. Briefly stir-fry the dried chillies and Sichuan peppercorns over medium-low heat.</li>
+
+        <li><strong>Add garlic and ginger:</strong> Stir in the garlic and ginger. Cook briefly until fragrant, taking care not to burn them.</li>
+
+        <li><strong>Combine everything:</strong> Return the chicken to the wok. Pour in the prepared sauce and stir until it thickens and coats the chicken.</li>
+
+        <li><strong>Finish the dish:</strong> Add roasted peanuts and spring onions. Toss everything together and serve immediately.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="margin-top:50px;">
+    <h2>Nutrition Information</h2>
+    <p>Approximate values per serving, based on four servings. Actual nutrition depends on ingredients and portion sizes.</p>
+
+    <table class="nutrition">
+      <tr><th>Nutrient</th><th>Approximate Amount</th></tr>
+      <tr><td>Calories</td><td>390 kcal</td></tr>
+      <tr><td>Protein</td><td>34 g</td></tr>
+      <tr><td>Carbohydrates</td><td>18 g</td></tr>
+      <tr><td>Fat</td><td>21 g</td></tr>
+      <tr><td>Fibre</td><td>2 g</td></tr>
+      <tr><td>Sodium</td><td>850 mg</td></tr>
+    </table>
+  </section>
+
+  <section class="tip">
+    <h2>Chef's Tips</h2>
+    <ul>
+      <li>Cut the chicken into evenly sized pieces so it cooks consistently.</li>
+      <li>Prepare the sauce before heating the wok because stir-frying happens quickly.</li>
+      <li>Use roasted peanuts for extra crunch and flavour.</li>
+      <li>Adjust the number of dried chillies to suit your preferred spice level.</li>
+      <li>Serve with steamed jasmine rice for a satisfying meal.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How to Serve Kung Pao Chicken</h2>
+    <p>
+      Serve Kung Pao Chicken hot with steamed rice, noodles or stir-fried vegetables. Garnish with extra spring onions and roasted peanuts for a colourful finish.
+    </p>
+  </section>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn" href="china.html">← Back to Chinese Cuisine</a>
+    <a class="btn" href="../../../../../index.html">Home</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>WILD SAPORIA — <span>A WORLD OF FLAVORS</span></p>
+  <p>Discover cultures, stories and recipes from around the world.</p>
+</footer>
+
+</body>
+</html>
