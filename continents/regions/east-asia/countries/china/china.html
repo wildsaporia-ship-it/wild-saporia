@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chinese Cuisine | WILD SAPORIA</title>
+<meta name="description" content="Explore Chinese cuisine, traditional dishes, food history and authentic Chinese recipes with WILD SAPORIA.">
+
+<style>
+:root{
+  --green:#031f18;
+  --gold:#f5c542;
+  --cream:#faf8f1;
+  --text:#26352e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:520px;
+  display:flex;
+  align-items:center;
+  padding:70px 9%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(3,31,24,.92),rgba(3,31,24,.2)),
+  url("https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(45px,7vw,78px);
+  line-height:1.1;
+  margin:15px 0;
+}
+.hero p{font-size:18px;max-width:580px}
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--green);
+  padding:13px 25px;
+  border-radius:4px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:25px;
+}
+.btn:hover{background:white}
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:75px 22px;
+}
+.section-heading{
+  text-align:center;
+  margin-bottom:40px;
+}
+.section-heading span{
+  color:#a47b14;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+.section-heading h2{
+  color:var(--green);
+  font-size:clamp(30px,4vw,43px);
+  margin-top:8px;
+}
+.section-heading p{
+  max-width:720px;
+  margin:10px auto 0;
+}
+.intro{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  font-size:18px;
+}
+.food-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.food-card{
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 22px rgba(0,0,0,.07);
+  transition:transform .3s,box-shadow .3s;
+}
+.food-card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 12px 28px rgba(0,0,0,.13);
+}
+.food-card img{
+  width:100%;
+  height:235px;
+  object-fit:cover;
+  display:block;
+}
+.card-content{padding:23px}
+.card-content span{
+  color:#a47b14;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.card-content h3{
+  color:var(--green);
+  font-size:25px;
+  margin:7px 0;
+}
+.card-content p{font-size:15px;color:#58645d}
+.card-link{
+  display:inline-block;
+  margin-top:15px;
+  color:var(--green);
+  font-weight:bold;
+  text-decoration:none;
+  border-bottom:2px solid var(--gold);
+}
+.card-link:hover{color:#a47b14}
+.culture{
+  background:#eef0e7;
+  border-radius:12px;
+  padding:40px;
+}
+.culture h3{
+  color:var(--green);
+  margin:20px 0 7px;
+}
+.culture h3:first-child{margin-top:0}
+footer{
+  background:#021710;
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+}
+footer strong{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:22px;
+}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:850px){
+  .food-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{justify-content:center;text-align:center}
+  nav{width:100%;text-align:center}
+  nav a{margin:0 7px;font-size:12px}
+  .food-grid{grid-template-columns:1fr}
+  .culture{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="../../east-asia.html">East Asia</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#culture">Food Culture</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">EXPLORE EAST ASIA</span>
+    <h1>The Taste of China</h1>
+    <p>
+      Discover the extraordinary world of Chinese cuisine —
+      from crispy Peking Duck and flavourful Kung Pao Chicken
+      to delicate dumplings and traditional hot pot.
+    </p>
+    <a href="#recipes" class="btn">Explore Chinese Recipes</a>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+  <div class="section-heading">
+    <span>WELCOME TO CHINA</span>
+    <h2>A World of Chinese Flavours</h2>
+  </div>
+
+  <p class="intro">
+    Chinese cuisine is one of the world's oldest and most diverse food
+    traditions. It brings together regional cooking styles, seasonal
+    ingredients, distinctive sauces and centuries of culinary knowledge.
+    From northern wheat-based dishes to southern rice and seafood meals,
+    every region offers its own unique flavours and traditions.
+  </p>
+</section>
+
+<section class="container" id="recipes">
+
+  <div class="section-heading">
+    <span>DISCOVER THE DISHES</span>
+    <h2>Famous Chinese Foods</h2>
+    <p>
+      Explore six well-known Chinese dishes and discover the stories,
+      ingredients and cooking traditions behind each one.
+    </p>
+  </div>
+
+  <div class="food-grid">
+
+    <!-- PEKING DUCK -->
+    <article class="food-card">
+      <img
+        src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"
+        alt="Chinese roast duck dish">
+      <div class="card-content">
+        <span>BEIJING SPECIALITY</span>
+        <h3>Peking Duck</h3>
+        <p>
+          Famous for its crispy golden skin and tender meat,
+          traditionally served with thin pancakes, spring onions
+          and sweet bean sauce.
+        </p>
+        <a class="card-link" href="PekingDuck.html">Explore Peking Duck →</a>
+      </div>
+    </article>
+
+    <!-- KUNG PAO CHICKEN -->
+    <article class="food-card">
+      <img
+        src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85"
+        alt="Chinese stir fried chicken">
+      <div class="card-content">
+        <span>SICHUAN CUISINE</span>
+        <h3>Kung Pao Chicken</h3>
+        <p>
+          A popular stir-fried chicken dish with peanuts,
+          dried chillies and a delicious balance of sweet,
+          savoury and spicy flavours.
+        </p>
+        <a class="card-link" href="KungPaoChicken.html">Explore Kung Pao Chicken →</a>
+      </div>
+    </article>
+
+    <!-- MAPO TOFU -->
+    <article class="food-card">
+      <img
+        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+        alt="Chinese tofu dish">
+      <div class="card-content">
+        <span>TRADITIONAL SICHUAN FOOD</span>
+        <h3>Mapo Tofu</h3>
+        <p>
+          A famous Sichuan speciality featuring soft tofu
+          in a rich, spicy sauce with fermented bean paste
+          and aromatic seasonings.
+        </p>
+        <a class="card-link" href="MapoTofu.html">Explore Mapo Tofu →</a>
+      </div>
+    </article>
+
+    <!-- XIAOLONGBAO -->
+    <article class="food-card">
+      <img
+        src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85"
+        alt="Chinese steamed dumplings">
+      <div class="card-content">
+        <span>SHANGHAI SPECIALITY</span>
+        <h3>Xiaolongbao</h3>
+        <p>
+          Delicate steamed soup dumplings filled with seasoned
+          meat and savoury broth, carefully folded into small parcels.
+        </p>
+        <a class="card-link" href="Xiaolongbao.html">Explore Xiaolongbao →</a>
+      </div>
+    </article>
+
+    <!-- CHOW MEIN -->
+    <article class="food-card">
+      <img
+        src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=85"
+        alt="Chinese stir fried noodles">
+      <div class="card-content">
+        <span>CLASSIC NOODLE DISH</span>
+        <h3>Chow Mein</h3>
+        <p>
+          Stir-fried noodles cooked with vegetables and
+          a choice of chicken, beef, seafood or tofu.
+        </p>
+        <a class="card-link" href="ChowMein.html">Explore Chow Mein →</a>
+      </div>
+    </article>
+
+    <!-- HOT POT -->
+    <article class="food-card">
+      <img
+        src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85"
+        alt="Chinese hot pot style meal">
+      <div class="card-content">
+        <span>SHARED FOOD EXPERIENCE</span>
+        <h3>Chinese Hot Pot</h3>
+        <p>
+          A social dining tradition where ingredients such as
+          meat, seafood, vegetables and tofu are cooked in
+          a bubbling pot of seasoned broth.
+        </p>
+        <a class="card-link" href="ChineseHotPot.html">Explore Chinese Hot Pot →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="container" id="culture">
+  <div class="section-heading">
+    <span>BEYOND THE PLATE</span>
+    <h2>Chinese Food Culture</h2>
+  </div>
+
+  <div class="culture">
+
+    <h3>A Culinary Tradition Spanning Thousands of Years</h3>
+    <p>
+      Chinese food culture has developed over thousands of years.
+      Different dynasties, regional communities, trade routes and
+      local ingredients have all influenced the dishes enjoyed today.
+    </p>
+
+    <h3>Eight Major Culinary Traditions</h3>
+    <p>
+      Chinese cuisine is often discussed through eight major regional
+      culinary traditions: Anhui, Cantonese, Fujian, Hunan, Jiangsu,
+      Shandong, Sichuan and Zhejiang. Each has distinctive ingredients,
+      flavours and cooking techniques.
+    </p>
+
+    <h3>The Importance of Rice and Noodles</h3>
+    <p>
+      Rice and wheat-based foods are important across China.
+      Rice is especially common in many southern regions, while
+      noodles, dumplings and other wheat-based foods are popular
+      in many northern areas.
+    </p>
+
+    <h3>Balance of Flavours and Textures</h3>
+    <p>
+      Chinese cooking often combines different textures and flavours.
+      Crispy, tender, soft, spicy, sweet and savoury elements can
+      come together in a single meal.
+    </p>
+
+    <h3>Food and Family Gatherings</h3>
+    <p>
+      Sharing food is an important part of many Chinese celebrations
+      and family gatherings. Large meals often include several dishes
+      placed in the centre of the table for everyone to share.
+    </p>
+
+    <h3>Traditional Cooking Techniques</h3>
+    <p>
+      Stir-frying, steaming, braising, roasting and deep-frying are
+      among the many techniques used in Chinese kitchens.
+      These methods help create the variety found throughout
+      the country's food culture.
+    </p>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-heading">
+    <span>DISCOVER THE WORLD</span>
+    <h2>Continue Your East Asian Food Journey</h2>
+    <p>
+      Explore more cuisines and discover the unique food traditions
+      of neighbouring countries.
+    </p>
+    <a href="../../east-asia.html" class="btn">Back to East Asia</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>WILD SAPORIA</strong>
+  <p>A WORLD OF FLAVORS</p>
+  <p>Discover the stories behind food from around the world.</p>
+  <p><a href="../../../../../index.html">Return to Home</a></p>
+  <p>© 2026 WILD SAPORIA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
