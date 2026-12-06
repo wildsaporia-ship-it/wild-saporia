@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peking Duck | WILD SAPORIA</title>
+<meta name="description" content="Discover the history of Peking Duck and learn how to prepare a delicious Chinese-style roast duck at home.">
+
+<style>
+:root{
+  --green:#031f18;
+  --gold:#f5c542;
+  --cream:#faf8f1;
+  --text:#26352e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.8;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+header a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+header a:hover{color:var(--gold)}
+.hero{
+  min-height:470px;
+  display:flex;
+  align-items:center;
+  padding:70px 9%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(3,31,24,.92),rgba(3,31,24,.2)),
+  url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.1;
+  margin:15px 0;
+}
+.hero p{font-size:18px;max-width:580px}
+.container{max-width:1100px;margin:auto;padding:65px 22px}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title span{
+  color:#a47b14;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+.section-title h2{
+  color:var(--green);
+  font-size:clamp(29px,4vw,42px);
+  margin-top:8px;
+}
+.intro{font-size:18px;max-width:850px;margin:auto}
+.gallery{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:14px;
+  margin-top:35px;
+}
+.gallery img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:9px;
+}
+.gallery img:first-child{height:100%;min-height:260px}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:30px;
+}
+.info{
+  background:white;
+  border:1px solid #e4dfd0;
+  border-radius:9px;
+  padding:20px 12px;
+  text-align:center;
+}
+.info strong{
+  display:block;
+  color:var(--green);
+  font-size:19px;
+}
+.info span{font-size:13px;color:#777}
+.history{
+  background:#eef0e7;
+  border-radius:12px;
+  padding:35px;
+  margin-top:30px;
+}
+.history h3{color:var(--green);margin:20px 0 8px}
+.history h3:first-child{margin-top:0}
+.recipe-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:start;
+}
+.panel{
+  background:white;
+  border:1px solid #e9e3d5;
+  border-radius:12px;
+  padding:28px;
+}
+.panel h3{color:var(--green);margin-bottom:15px;font-size:25px}
+ul,ol{padding-left:22px}
+li{margin-bottom:10px}
+.tip{
+  background:#fff2c9;
+  border-left:4px solid var(--gold);
+  padding:18px 22px;
+  margin-top:25px;
+  border-radius:5px;
+}
+.nutrition{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+  background:white;
+}
+.nutrition td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+}
+.nutrition td:last-child{text-align:right;font-weight:bold}
+.buttons{text-align:center;margin-top:35px}
+.btn{
+  display:inline-block;
+  padding:12px 24px;
+  margin:6px;
+  border:0;
+  border-radius:5px;
+  background:var(--green);
+  color:white;
+  text-decoration:none;
+  cursor:pointer;
+  font-size:15px;
+}
+.btn:hover{background:#164c3b}
+footer{
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+}
+footer strong{color:var(--gold);letter-spacing:3px}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:750px){
+  header{justify-content:center;text-align:center}
+  header nav{width:100%}
+  header a{margin:0 8px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery img:first-child{grid-column:1/-1;height:260px}
+  .recipe-layout{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr 1fr}
+}
+@media print{
+  header,.buttons,footer{display:none}
+  body{background:white}
+  .container{padding:25px 0}
+  .panel,.history{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="china.html">Chinese Cuisine</a>
+    <a href="KungPaoChicken.html">Kung Pao Chicken</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">A TASTE OF BEIJING</span>
+    <h1>Peking Duck</h1>
+    <p>
+      Discover China's legendary roast duck, celebrated for its
+      beautifully crisp skin, tender meat and unforgettable flavour.
+    </p>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+  <div class="section-title">
+    <span>DISCOVER THE DISH</span>
+    <h2>What Is Peking Duck?</h2>
+  </div>
+
+  <p class="intro">
+    Peking Duck is one of China's most celebrated dishes.
+    Originating in Beijing, it is traditionally prepared by roasting
+    a specially raised duck until its skin becomes thin, crisp and
+    beautifully golden. The meat and skin are often served with
+    thin pancakes, spring onions, cucumber and sweet bean sauce.
+    It is famous for its careful preparation and elegant presentation.
+  </p>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85" alt="Roasted meat dish">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85" alt="Chinese-style meal">
+    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=85" alt="Chinese food presentation">
+  </div>
+
+  <div class="info-grid">
+    <div class="info"><strong>30 min</strong><span>Preparation</span></div>
+    <div class="info"><strong>2–3 hours</strong><span>Cooking</span></div>
+    <div class="info"><strong>3 hours+</strong><span>Total Time</span></div>
+    <div class="info"><strong>4–6 servings</strong><span>Servings</span></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>FROM HISTORY TO THE PRESENT</span>
+    <h2>The History of Peking Duck</h2>
+  </div>
+
+  <div class="history">
+
+    <h3>Ancient Chinese Culinary Traditions</h3>
+    <p>
+      Duck has been part of Chinese cooking for centuries.
+      Different regions developed their own ways of preparing
+      and roasting poultry, using local ingredients and techniques.
+    </p>
+
+    <h3>Its Connection to Beijing</h3>
+    <p>
+      Peking Duck became closely associated with Beijing.
+      Historical accounts connect early versions of roast duck
+      with imperial kitchens during the Yuan dynasty.
+      The dish became particularly established in the Ming dynasty,
+      when Beijing was China's imperial capital.
+    </p>
+
+    <h3>The Development of Traditional Roasting</h3>
+    <p>
+      Skilled cooks developed careful preparation and roasting methods
+      to create the dish's characteristic crisp skin.
+      The duck is traditionally prepared using techniques that help
+      separate and dry the skin before roasting.
+    </p>
+
+    <h3>A Famous Beijing Restaurant Tradition</h3>
+    <p>
+      Specialist restaurants helped make Peking Duck famous beyond
+      the imperial court. The dish became a celebrated part of Beijing's
+      dining culture and attracted visitors from different parts of China
+      and around the world.
+    </p>
+
+    <h3>Peking Duck Today</h3>
+    <p>
+      Today, Peking Duck is enjoyed internationally.
+      Traditional restaurants continue to serve it with pancakes,
+      cucumber, spring onions and sweet bean sauce.
+      Its presentation and preparation remain an important part
+      of its culinary identity.
+    </p>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>COOK AT HOME</span>
+    <h2>Chinese-Style Roast Duck</h2>
+    <p>
+      A home-friendly roast duck inspired by the flavours of
+      traditional Peking Duck.
+    </p>
+  </div>
+
+  <div class="recipe-layout">
+
+    <div class="panel">
+      <h3>Ingredients</h3>
+
+      <p><strong>For the duck</strong></p>
+      <ul>
+        <li>1 whole duck, approximately 2–2.5 kg</li>
+        <li>2 tablespoons honey</li>
+        <li>2 tablespoons soy sauce</li>
+        <li>1 tablespoon rice vinegar</li>
+        <li>1 teaspoon five-spice powder</li>
+        <li>½ teaspoon salt</li>
+        <li>1 teaspoon grated fresh ginger</li>
+        <li>2 garlic cloves, crushed</li>
+      </ul>
+
+      <br>
+      <p><strong>For serving</strong></p>
+      <ul>
+        <li>Chinese pancakes or thin wheat pancakes</li>
+        <li>1 cucumber, cut into thin strips</li>
+        <li>4 spring onions, cut into strips</li>
+        <li>Sweet bean sauce or hoisin sauce</li>
+      </ul>
+
+      <div class="tip">
+        <strong>Ingredient tip:</strong>
+        Traditional Peking Duck uses specialised preparation
+        and roasting techniques. This home recipe is an easier
+        roast-duck interpretation inspired by its classic flavours.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Cooking Instructions</h3>
+
+      <ol>
+        <li><strong>Prepare the duck:</strong> Remove the giblets and pat the duck dry with kitchen paper. Trim excess fat if necessary.</li>
+
+        <li><strong>Prepare the marinade:</strong> Mix honey, soy sauce, rice vinegar, five-spice powder, salt, ginger and garlic in a small bowl.</li>
+
+        <li><strong>Season the duck:</strong> Rub the mixture over the duck, including the inside cavity.</li>
+
+        <li><strong>Dry the skin:</strong> Place the duck uncovered on a rack in the refrigerator for several hours or overnight. This helps dry the skin.</li>
+
+        <li><strong>Preheat the oven:</strong> Heat the oven to 180°C (350°F).</li>
+
+        <li><strong>Prepare for roasting:</strong> Place the duck breast-side up on a roasting rack with a tray underneath to collect fat.</li>
+
+        <li><strong>Roast the duck:</strong> Roast until the skin is golden and the meat is cooked through. Cooking time depends on the duck's size and oven.</li>
+
+        <li><strong>Check the temperature:</strong> Use a food thermometer to ensure the thickest parts of the duck reach at least 74°C (165°F).</li>
+
+        <li><strong>Rest the meat:</strong> Remove the duck from the oven and allow it to rest for approximately 15–20 minutes.</li>
+
+        <li><strong>Prepare the accompaniments:</strong> Warm the pancakes and arrange cucumber, spring onions and sauce on a serving plate.</li>
+
+        <li><strong>Serve:</strong> Carve the duck and serve with pancakes, vegetables and sauce.</li>
+      </ol>
+
+      <div class="tip">
+        <strong>Chef's Tip:</strong>
+        Keep the duck on a rack so hot air can circulate around it.
+        Avoid pouring too much sauce over the skin before roasting,
+        as excess moisture can prevent it from becoming crisp.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>FOOD FACTS</span>
+    <h2>Nutrition Information</h2>
+    <p>
+      Approximate values per serving of roast duck meat and skin.
+      Actual values vary with portion size and preparation.
+    </p>
+  </div>
+
+  <table class="nutrition">
+    <tr><td>Calories</td><td>350 kcal</td></tr>
+    <tr><td>Protein</td><td>30 g</td></tr>
+    <tr><td>Carbohydrates</td><td>8 g</td></tr>
+    <tr><td>Fat</td><td>23 g</td></tr>
+    <tr><td>Fibre</td><td>0 g</td></tr>
+    <tr><td>Sodium</td><td>Varies by seasoning</td></tr>
+  </table>
+
+  <div class="tip">
+    <strong>Serving Suggestion:</strong>
+    Serve sliced roast duck in warm pancakes with cucumber,
+    spring onions and sweet bean sauce. Add a light vegetable
+    side dish to complete the meal.
+  </div>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn" href="china.html">Back to Chinese Cuisine</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>WILD SAPORIA</strong>
+  <p>A WORLD OF FLAVORS</p>
+  <p>Discover the stories behind food from around the world.</p>
+  <p><a href="../../../../../index.html">Return to Home</a></p>
+  <p>© 2026 WILD SAPORIA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
