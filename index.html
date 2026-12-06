@@ -68,6 +68,38 @@ nav a:hover {
   color:var(--gold);
 }
 
+.account-area {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-size:12px;
+}
+.account-area a,
+.account-area button {
+  color:var(--gold);
+  text-decoration:none;
+  border:1px solid var(--gold);
+  background:transparent;
+  padding:8px 12px;
+  border-radius:4px;
+  cursor:pointer;
+  font:inherit;
+}
+.profile-avatar {
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.profile-name {
+  color:white;
+  max-width:130px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
 .hero {
   min-height:590px;
   display:flex;
@@ -367,6 +399,10 @@ footer h2 {
     <a href="#about">ABOUT</a>
     <a href="#contact">CONTACT</a>
   </nav>
+
+  <div class="account-area" id="accountArea">
+    <a href="login.html">LOGIN</a>
+  </div>
 </header>
 
 <main>
@@ -712,6 +748,62 @@ function searchRecipes() {
 }
 
 document.getElementById('recipeSearch').addEventListener('input', searchRecipes);
+</script>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const supabase = createClient(
+    'https://tfvmwrnykrwvgemgsbbm.supabase.co',
+    'sb_publishable_7MaqD2yvGzX2D_yRL9uqgw_ub7xe_2B'
+  );
+
+  const accountArea = document.getElementById('accountArea');
+
+  function showAccount(user) {
+    accountArea.replaceChildren();
+
+    if (!user) {
+      const loginLink = document.createElement('a');
+      loginLink.href = 'login.html';
+      loginLink.textContent = 'LOGIN';
+      accountArea.appendChild(loginLink);
+      return;
+    }
+
+    const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture;
+    if (avatarUrl) {
+      const avatar = document.createElement('img');
+      avatar.className = 'profile-avatar';
+      avatar.src = avatarUrl;
+      avatar.alt = 'Profile picture';
+      accountArea.appendChild(avatar);
+    }
+
+    const name = document.createElement('span');
+    name.className = 'profile-name';
+    name.textContent = user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.email ||
+      'User';
+    accountArea.appendChild(name);
+
+    const logoutButton = document.createElement('button');
+    logoutButton.type = 'button';
+    logoutButton.textContent = 'LOG OUT';
+    logoutButton.addEventListener('click', async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) alert(error.message);
+    });
+    accountArea.appendChild(logoutButton);
+  }
+
+  const { data: { session } } = await supabase.auth.getSession();
+  showAccount(session?.user || null);
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    showAccount(session?.user || null);
+  });
 </script>
 
 </body>
