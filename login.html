@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Wild Saporia</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: #031f18;
+      font-family: Arial, sans-serif;
+      color: #031f18;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 30px;
+      background: #faf8f1;
+      border-radius: 16px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, serif;
+      font-size: 32px;
+    }
+    .gold { color: #b58a18; }
+    p { color: #555; line-height: 1.6; }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      border: 0;
+      border-radius: 8px;
+      background: #031f18;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #174b3c; }
+    .back {
+      display: inline-block;
+      margin-top: 22px;
+      color: #174b3c;
+      text-decoration: none;
+    }
+    #message { margin-top: 15px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main class="login-box">
+    <h1>Wild <span class="gold">Saporia</span></h1>
+    <p>Welcome! Sign in to explore the world of food.</p>
+
+    <button id="googleLogin">Continue with Google</button>
+
+    <p id="message"></p>
+
+    <a class="back" href="index.html">← Back to Home</a>
+  </main>
+
+  <script type="module">
+    import { createClient } from
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const supabase = createClient(
+      'https://tfvmwrnykrwvgemgsbbm.supabase.co',
+      'sb_publishable_7MaqD2yvGzX2D_yRL9uqgw_ub7xe_2B'
+    );
+
+    const message = document.getElementById('message');
+
+    document.getElementById('googleLogin').addEventListener('click', async () => {
+      message.textContent = 'Connecting to Google...';
+
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: 'https://wildsaporia-ship-it.github.io/wild-saporia/'
+        }
+      });
+
+      if (error) {
+        message.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>
