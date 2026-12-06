@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Korean Cuisine | WILD SAPORIA</title>
+<meta name="description" content="Discover traditional North Korean dishes, food culture and authentic recipes with WILD SAPORIA.">
+
+<style>
+:root{
+  --green:#031f18;
+  --gold:#f5c542;
+  --cream:#faf8f1;
+  --text:#26352e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:520px;
+  display:flex;
+  align-items:center;
+  padding:70px 9%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(3,31,24,.93),rgba(3,31,24,.25)),
+  url("https://images.unsplash.com/photo-1498654896293-37aaec49b9b6?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(45px,7vw,78px);
+  line-height:1.1;
+  margin:15px 0;
+}
+.hero p{font-size:18px;max-width:580px}
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--green);
+  padding:13px 25px;
+  border-radius:4px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:25px;
+}
+.btn:hover{background:white}
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:75px 22px;
+}
+.section-heading{
+  text-align:center;
+  margin-bottom:40px;
+}
+.section-heading span{
+  color:#a47b14;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+.section-heading h2{
+  color:var(--green);
+  font-size:clamp(30px,4vw,43px);
+  margin-top:8px;
+}
+.section-heading p{
+  max-width:720px;
+  margin:10px auto 0;
+}
+.intro{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  font-size:18px;
+}
+.food-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.food-card{
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 22px rgba(0,0,0,.07);
+  transition:transform .3s,box-shadow .3s;
+}
+.food-card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 12px 28px rgba(0,0,0,.13);
+}
+.food-card img{
+  width:100%;
+  height:235px;
+  object-fit:cover;
+  display:block;
+}
+.card-content{padding:23px}
+.card-content span{
+  color:#a47b14;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.card-content h3{
+  color:var(--green);
+  font-size:24px;
+  margin:7px 0;
+}
+.card-content p{font-size:15px;color:#58645d}
+.card-link{
+  display:inline-block;
+  margin-top:15px;
+  color:var(--green);
+  font-weight:bold;
+  text-decoration:none;
+  border-bottom:2px solid var(--gold);
+}
+.card-link:hover{color:#a47b14}
+.culture{
+  background:#eef0e7;
+  border-radius:12px;
+  padding:40px;
+}
+.culture h3{
+  color:var(--green);
+  margin:20px 0 7px;
+}
+.culture h3:first-child{margin-top:0}
+footer{
+  background:#021710;
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+}
+footer strong{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:22px;
+}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:850px){
+  .food-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{justify-content:center;text-align:center}
+  nav{width:100%;text-align:center}
+  nav a{margin:0 7px;font-size:12px}
+  .food-grid{grid-template-columns:1fr}
+  .culture{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="../../../east-asia.html">East Asia</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#culture">Food Culture</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">EXPLORE EAST ASIA</span>
+    <h1>The Taste of North Korea</h1>
+    <p>
+      Discover the traditional flavours of North Korea —
+      from famous Pyongyang cold noodles and warm rice
+      soup to regional specialities and traditional pancakes.
+    </p>
+    <a href="#recipes" class="btn">Explore Korean Recipes</a>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+  <div class="section-heading">
+    <span>WELCOME TO NORTH KOREA</span>
+    <h2>A Journey Through Northern Korean Cuisine</h2>
+  </div>
+  <p class="intro">
+    North Korean cuisine is part of the wider Korean
+    culinary tradition. It features buckwheat noodles,
+    rice dishes, dumplings, fermented vegetables and
+    regional specialities. Pyongyang, Kaesong and other
+    regions each have their own distinctive food traditions.
+  </p>
+</section>
+
+<section class="container" id="recipes">
+  <div class="section-heading">
+    <span>DISCOVER THE DISHES</span>
+    <h2>Famous North Korean Foods</h2>
+    <p>
+      Explore six traditional dishes and discover
+      the ingredients, stories and cooking traditions
+      behind North Korean cuisine.
+    </p>
+  </div>
+
+  <div class="food-grid">
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85"
+      alt="Korean cold noodle dish">
+      <div class="card-content">
+        <span>PYONGYANG SPECIALITY</span>
+        <h3>Pyongyang Naengmyeon</h3>
+        <p>
+          Thin buckwheat noodles served in a chilled
+          broth, traditionally garnished with meat,
+          cucumber, pear and boiled egg.
+        </p>
+        <a class="card-link" href="PyongyangNaengmyeon.html">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+      alt="Traditional Korean rice soup">
+      <div class="card-content">
+        <span>TRADITIONAL RICE DISH</span>
+        <h3>Pyongyang Onban</h3>
+        <p>
+          A comforting dish of rice served with hot
+          chicken broth, shredded chicken, mushrooms
+          and mung bean pancake.
+        </p>
+        <a class="card-link" href="PyongyangOnban.html">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85"
+      alt="Rice and vegetable dish">
+      <div class="card-content">
+        <span>POPULAR STREET FOOD</span>
+        <h3>Injo-gogi-bap</h3>
+        <p>
+          A distinctive North Korean snack made with
+          rice wrapped in sheets of processed soybean
+          and served with a seasoned sauce.
+        </p>
+        <a class="card-link" href="InjoGogiBap.html">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85"
+      alt="Colourful Korean mixed rice">
+      <div class="card-content">
+        <span>HAEJU REGIONAL DISH</span>
+        <h3>Haeju Bibimbap</h3>
+        <p>
+          A regional mixed rice speciality from Haeju,
+          prepared with rice and a selection of
+          carefully arranged ingredients.
+        </p>
+        <a class="card-link" href="HaejuBibimbap.html">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+      alt="Traditional Korean mung bean pancake">
+      <div class="card-content">
+        <span>TRADITIONAL PANCAKE</span>
+        <h3>Nokdu-jijim</h3>
+        <p>
+          A savoury pancake made from ground mung beans,
+          often combined with vegetables and other
+          ingredients before pan-frying.
+        </p>
+        <a class="card-link" href="NokduJijim.html">Explore Recipe →</a>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+      alt="Traditional Korean meat and vegetable hot pot">
+      <div class="card-content">
+        <span>PYONGYANG SHARED DISH</span>
+        <h3>Eobok-jaengban</h3>
+        <p>
+          A traditional shared platter of sliced beef,
+          vegetables and clear broth, prepared in a
+          wide shallow pan.
+        </p>
+        <a class="card-link" href="EobokJaengban.html">Explore Recipe →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="container" id="culture">
+  <div class="section-heading">
+    <span>BEYOND THE PLATE</span>
+    <h2>North Korean Food Culture</h2>
+  </div>
+
+  <div class="culture">
+
+    <h3>Regional Food Traditions</h3>
+    <p>
+      Different parts of North Korea have developed
+      their own food traditions. Pyongyang is especially
+      known for cold noodles and onban, while Kaesong
+      has its own distinctive dishes.
+    </p>
+
+    <h3>The Importance of Buckwheat</h3>
+    <p>
+      Buckwheat is an important ingredient in northern
+      Korean noodle traditions. Pyongyang Naengmyeon
+      is one of the best-known examples.
+    </p>
+
+    <h3>Rice and Warm Soups</h3>
+    <p>
+      Rice and soup are important elements of many
+      Korean meals. Pyongyang Onban combines rice,
+      chicken and a warm, flavourful broth.
+    </p>
+
+    <h3>Fermented Foods</h3>
+    <p>
+      Kimchi and other fermented foods are important
+      throughout Korean cuisine. Northern varieties
+      can differ in seasoning and preparation.
+    </p>
+
+    <h3>Traditional Pancakes</h3>
+    <p>
+      Mung bean pancakes are part of the traditional
+      food culture of the Pyongyang region and are
+      enjoyed as a savoury dish.
+    </p>
+
+    <h3>Sharing Meals Together</h3>
+    <p>
+      Shared dishes such as Eobok-jaengban bring
+      people together around the table and reflect
+      the social side of Korean dining traditions.
+    </p>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-heading">
+    <span>DISCOVER THE WORLD</span>
+    <h2>Continue Your East Asian Food Journey</h2>
+    <p>
+      Explore more cuisines and discover the unique
+      food traditions of neighbouring countries.
+    </p>
+    <a href="../../../east-asia.html" class="btn">Back to East Asia</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>WILD SAPORIA</strong>
+  <p>A WORLD OF FLAVORS</p>
+  <p>Discover the stories behind food from around the world.</p>
+  <p><a href="../../../../../index.html">Return to Home</a></p>
+  <p>© 2026 WILD SAPORIA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
