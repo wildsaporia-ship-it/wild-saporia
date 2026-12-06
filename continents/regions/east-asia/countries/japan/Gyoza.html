@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japanese Gyoza | WILD SAPORIA</title>
+<meta name="description" content="Discover Japanese gyoza, its history and a delicious homemade dumpling recipe.">
+
+<style>
+:root {
+  --green:#031f18;
+  --gold:#f5c542;
+  --cream:#faf8f1;
+  --text:#26352e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.8;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{color:var(--gold);font-size:25px;font-weight:bold;letter-spacing:3px}
+header a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+header a:hover{color:var(--gold)}
+.hero{
+  min-height:470px;
+  display:flex;
+  align-items:center;
+  padding:70px 9%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(3,31,24,.93),rgba(3,31,24,.25)),
+  url("https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:13px;font-weight:bold}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.1;margin:15px 0}
+.hero p{font-size:18px;max-width:580px}
+.container{max-width:1100px;margin:auto;padding:65px 22px}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title span{color:#a47b14;font-size:12px;letter-spacing:3px;font-weight:bold}
+.section-title h2{color:var(--green);font-size:clamp(29px,4vw,42px);margin-top:8px}
+.intro{font-size:18px;max-width:850px;margin:auto}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:35px}
+.gallery img{width:100%;height:260px;object-fit:cover;border-radius:9px}
+.gallery img:first-child{height:100%;min-height:260px}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.info{background:white;border:1px solid #e4dfd0;border-radius:9px;padding:20px 12px;text-align:center}
+.info strong{display:block;color:var(--green);font-size:19px}
+.info span{font-size:13px;color:#777}
+.history{background:#eef0e7;border-radius:12px;padding:35px;margin-top:30px}
+.history h3{color:var(--green);margin:20px 0 8px}
+.history h3:first-child{margin-top:0}
+.recipe-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.panel{background:white;border:1px solid #e9e3d5;border-radius:12px;padding:28px}
+.panel h3{color:var(--green);margin-bottom:15px;font-size:25px}
+ul,ol{padding-left:22px}
+li{margin-bottom:10px}
+.tip{background:#fff2c9;border-left:4px solid var(--gold);padding:18px 22px;margin-top:25px;border-radius:5px}
+.nutrition{width:100%;border-collapse:collapse;margin-top:20px;background:white}
+.nutrition td{padding:12px;border-bottom:1px solid #eee}
+.nutrition td:last-child{text-align:right;font-weight:bold}
+.buttons{text-align:center;margin-top:35px}
+.btn{display:inline-block;padding:12px 24px;margin:6px;border:0;border-radius:5px;background:var(--green);color:white;text-decoration:none;cursor:pointer;font-size:15px}
+.btn:hover{background:#164c3b}
+footer{background:var(--green);color:white;text-align:center;padding:35px 15px}
+footer strong{color:var(--gold);letter-spacing:3px}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:750px){
+ header{justify-content:center;text-align:center}
+ header nav{width:100%}
+ header a{margin:0 8px}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery img:first-child{grid-column:1/-1;height:260px}
+ .recipe-layout{grid-template-columns:1fr}
+ .info-grid{grid-template-columns:1fr 1fr}
+}
+@media print{
+ header,.buttons,footer{display:none}
+ body{background:white}
+ .container{padding:25px 0}
+ .panel,.history{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="japan.html">Japanese Cuisine</a>
+    <a href="Sushi.html">Sushi</a>
+    <a href="Ramen.html">Ramen</a>
+    <a href="Tempura.html">Tempura</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">A TASTE OF JAPAN</span>
+    <h1>Japanese Gyoza</h1>
+    <p>Delicious dumplings filled with savoury meat and vegetables, carefully folded and pan-fried until beautifully golden and crispy.</p>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+  <div class="section-title">
+    <span>DISCOVER THE DISH</span>
+    <h2>What Is Gyoza?</h2>
+  </div>
+
+  <p class="intro">
+    Gyoza are Japanese dumplings usually filled with minced meat, cabbage, garlic, ginger and spring onions. They are wrapped in thin dough and cooked using a popular technique called yaki-gyoza: first pan-fried to create a golden, crispy base, then steamed with a little water until the filling is fully cooked. They are commonly served with a dipping sauce made from soy sauce, vinegar and sometimes chilli oil.
+  </p>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1000&q=85" alt="Japanese gyoza dumplings">
+    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=800&q=85" alt="Steamed dumplings">
+    <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=85" alt="Asian dumplings served on a plate">
+  </div>
+
+  <div class="info-grid">
+    <div class="info"><strong>30 min</strong><span>Preparation</span></div>
+    <div class="info"><strong>15 min</strong><span>Cooking</span></div>
+    <div class="info"><strong>45 min</strong><span>Total Time</span></div>
+    <div class="info"><strong>4</strong><span>Servings</span></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>FROM HISTORY TO THE PRESENT</span>
+    <h2>The History of Gyoza</h2>
+  </div>
+
+  <div class="history">
+    <h3>Chinese Origins</h3>
+    <p>
+      Gyoza is closely related to Chinese jiaozi, a traditional dumpling with a long history in Chinese cuisine. Jiaozi are made with thin dough wrappers filled with meat, vegetables or other ingredients. They can be boiled, steamed or pan-fried, depending on the regional tradition.
+    </p>
+
+    <h3>How Gyoza Came to Japan</h3>
+    <p>
+      The Japanese version developed from Chinese dumpling traditions. Japanese soldiers and travellers who encountered dumplings in China during the twentieth century helped introduce the dish to Japan. After the Second World War, returning Japanese soldiers brought their experiences and recipes home, contributing to the popularity of gyoza.
+    </p>
+
+    <h3>The Japanese Style</h3>
+    <p>
+      Japanese cooks adapted the dumplings to local tastes. Gyoza often have thinner wrappers, a finely chopped filling and a distinctive garlic flavour. The pan-fried and steamed cooking method became especially popular, creating a crispy base while keeping the upper part soft.
+    </p>
+
+    <h3>Gyoza in Modern Japanese Food Culture</h3>
+    <p>
+      Today, gyoza are enjoyed throughout Japan in ramen restaurants, specialist dumpling shops, family kitchens and casual dining places. Utsunomiya in Tochigi Prefecture and Hamamatsu in Shizuoka Prefecture are particularly well known for their gyoza cultures. The dish is enjoyed as a side dish, snack or part of a larger meal.
+    </p>
+
+    <p><strong>Did you know?</strong> The name gyoza is the Japanese pronunciation of a word derived from Chinese jiaozi.</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>COOK AT HOME</span>
+    <h2>Homemade Japanese Gyoza</h2>
+    <p>Make delicious pan-fried dumplings in your own kitchen.</p>
+  </div>
+
+  <div class="recipe-layout">
+
+    <div class="panel">
+      <h3>Ingredients</h3>
+      <p><strong>For the filling</strong></p>
+      <ul>
+        <li>250 g minced pork</li>
+        <li>1 cup finely chopped cabbage</li>
+        <li>2 spring onions, finely chopped</li>
+        <li>2 cloves garlic, minced</li>
+        <li>1 teaspoon grated fresh ginger</li>
+        <li>1 tablespoon soy sauce</li>
+        <li>1 teaspoon sesame oil</li>
+        <li>½ teaspoon black pepper</li>
+      </ul>
+
+      <br>
+      <p><strong>For wrapping and cooking</strong></p>
+      <ul>
+        <li>24–30 round gyoza wrappers</li>
+        <li>2 tablespoons cooking oil</li>
+        <li>½ cup water for steaming</li>
+      </ul>
+
+      <br>
+      <p><strong>For dipping sauce</strong></p>
+      <ul>
+        <li>2 tablespoons soy sauce</li>
+        <li>2 tablespoons rice vinegar</li>
+        <li>½ teaspoon chilli oil (optional)</li>
+        <li>A few drops of sesame oil (optional)</li>
+      </ul>
+
+      <div class="tip">
+        <strong>Ingredient tip:</strong> For a vegetarian version, replace the pork with finely chopped mushrooms, tofu and extra cabbage. Choose suitable wrappers and sauces for your dietary needs.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Cooking Instructions</h3>
+      <ol>
+        <li><strong>Prepare the cabbage:</strong> Finely chop the cabbage. Lightly salt it, leave for a few minutes and squeeze out excess moisture.</li>
+        <li><strong>Make the filling:</strong> Combine minced pork, cabbage, spring onions, garlic, ginger, soy sauce, sesame oil and black pepper in a bowl.</li>
+        <li><strong>Fill the wrappers:</strong> Place one wrapper in your hand. Add about one teaspoon of filling to its centre.</li>
+        <li><strong>Fold the dumplings:</strong> Moisten the edge of the wrapper with water, fold it in half and press the edges together. Make small pleats if desired.</li>
+        <li><strong>Heat the pan:</strong> Add cooking oil to a non-stick frying pan over medium heat.</li>
+        <li><strong>Pan-fry:</strong> Arrange the gyoza flat-side down. Cook until the bottoms become golden brown.</li>
+        <li><strong>Steam:</strong> Carefully add water and immediately cover the pan. Steam for approximately 5–7 minutes, until the filling is fully cooked.</li>
+        <li><strong>Remove the lid:</strong> Allow remaining water to evaporate. Cook briefly until the bottoms become crisp again.</li>
+        <li><strong>Prepare the sauce:</strong> Mix soy sauce, rice vinegar and optional chilli oil in a small bowl.</li>
+        <li><strong>Serve:</strong> Arrange the hot gyoza on a plate with the dipping sauce and enjoy.</li>
+      </ol>
+
+      <div class="tip">
+        <strong>Food safety:</strong> When using pork, make sure the filling is fully cooked. Ground pork should reach a safe internal temperature of 71°C (160°F). Do not taste raw filling.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>FOOD FACTS</span>
+    <h2>Nutrition Information</h2>
+    <p>Approximate values per serving. Actual values vary with wrapper size, filling and cooking method.</p>
+  </div>
+
+  <table class="nutrition">
+    <tr><td>Calories</td><td>320 kcal</td></tr>
+    <tr><td>Protein</td><td>17 g</td></tr>
+    <tr><td>Carbohydrates</td><td>35 g</td></tr>
+    <tr><td>Fat</td><td>12 g</td></tr>
+    <tr><td>Fibre</td><td>2 g</td></tr>
+    <tr><td>Sodium</td><td>Varies by soy sauce and wrappers</td></tr>
+  </table>
+
+  <div class="tip">
+    <strong>Chef's Tip:</strong> Avoid overfilling the wrappers. Seal the edges carefully so the filling stays inside while cooking. The combination of pan-frying and steaming gives gyoza its signature crispy bottom and tender top.
+  </div>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn" href="japan.html">Back to Japanese Cuisine</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>WILD SAPORIA</strong>
+  <p>A WORLD OF FLAVORS</p>
+  <p>Discover the stories behind food from around the world.</p>
+  <p><a href="../../../../../index.html">Return to Home</a></p>
+  <p>© 2026 WILD SAPORIA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
