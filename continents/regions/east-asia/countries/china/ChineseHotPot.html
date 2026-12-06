@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinese Hot Pot | Wild Saporia</title>
+
+<style>
+:root {
+  --green: #031f18;
+  --gold: #f5c542;
+  --cream: #faf8f1;
+  --text: #26352e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero {
+  min-height: 480px;
+  background:
+    linear-gradient(rgba(3,31,24,.55), rgba(3,31,24,.65)),
+    url("https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 50px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 22px;
+}
+
+h2 {
+  color: var(--green);
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.info div {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+
+.info strong {
+  display: block;
+  color: var(--green);
+  font-size: 20px;
+}
+
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 30px;
+}
+
+.recipe-box {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+ul, ol {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 11px;
+}
+
+.tip {
+  background: #fff1c7;
+  padding: 24px;
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  margin-top: 30px;
+}
+
+.nutrition {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+}
+
+.nutrition th, .nutrition td {
+  padding: 13px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.nutrition th {
+  background: var(--green);
+  color: white;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  background: var(--green);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #174c3d;
+}
+
+footer {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 40px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width: 700px) {
+  .recipe-layout {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  header a {
+    margin: 5px;
+  }
+}
+
+@media print {
+  header, footer, .buttons {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="china.html">Chinese Cuisine</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Chinese Hot Pot</h1>
+    <p>A traditional shared dining experience featuring a bubbling broth, fresh vegetables, thinly sliced meats, seafood and delicious dipping sauces.</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <section>
+    <h2>Discover Chinese Hot Pot</h2>
+    <p>
+      Chinese Hot Pot is more than a meal. It is a social dining experience in which a pot of simmering broth is placed at the centre of the table. Diners cook their own ingredients in the broth and enjoy them with dipping sauces.
+    </p>
+    <p>
+      Ingredients can include thinly sliced beef, chicken, seafood, tofu, mushrooms, leafy vegetables and noodles. The broth may be mild, spicy or a combination of different flavours.
+    </p>
+  </section>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85" alt="Asian noodle and hot pot inspired meal">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Fresh Asian vegetables and food">
+    <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=900&q=85" alt="Chinese-style shared meal">
+  </div>
+
+  <section>
+    <h2>History and Cultural Background</h2>
+    <p>
+      Hot pot has a long history in China, with different regional traditions developing over many generations. Its exact origins are debated, but communal cooking in simmering broth became an important part of food culture in several parts of the country.
+    </p>
+    <p>
+      Sichuan and Chongqing are particularly famous for spicy hot pot, often prepared with dried chillies, Sichuan peppercorns and aromatic spices. Northern Chinese styles may feature a simpler broth and thinly sliced lamb.
+    </p>
+    <p>
+      Hot pot is especially popular during family gatherings, celebrations and cold weather. Everyone shares the same meal, making it a symbol of togetherness and hospitality.
+    </p>
+  </section>
+
+  <div class="info">
+    <div><strong>25 min</strong>Preparation</div>
+    <div><strong>30 min</strong>Cooking</div>
+    <div><strong>55 min</strong>Total Time</div>
+    <div><strong>4</strong>Servings</div>
+  </div>
+
+  <section>
+    <h2>Ingredients</h2>
+
+    <div class="recipe-layout">
+
+      <div class="recipe-box">
+        <h3>For the Broth</h3>
+        <ul>
+          <li>1.5 litres chicken or vegetable stock</li>
+          <li>3 slices fresh ginger</li>
+          <li>3 garlic cloves, lightly crushed</li>
+          <li>2 spring onions</li>
+          <li>1 tablespoon soy sauce</li>
+          <li>1 teaspoon sesame oil</li>
+          <li>1 star anise (optional)</li>
+          <li>Salt to taste</li>
+        </ul>
+
+        <h3 style="margin-top:25px;">For a Spicy Broth (Optional)</h3>
+        <ul>
+          <li>1–2 tablespoons chilli bean paste</li>
+          <li>1 tablespoon chilli oil</li>
+          <li>½ teaspoon Sichuan peppercorns</li>
+          <li>2 dried red chillies</li>
+        </ul>
+      </div>
+
+      <div class="recipe-box">
+        <h3>For the Hot Pot Ingredients</h3>
+        <ul>
+          <li>200 g thinly sliced beef or chicken</li>
+          <li>150 g shrimp or fish slices</li>
+          <li>200 g firm tofu, cubed</li>
+          <li>1 cup mushrooms, sliced</li>
+          <li>1 cup Chinese cabbage or bok choy</li>
+          <li>1 carrot, thinly sliced</li>
+          <li>150 g noodles</li>
+          <li>1 cup bean sprouts (optional)</li>
+        </ul>
+
+        <h3 style="margin-top:25px;">For Dipping Sauce</h3>
+        <ul>
+          <li>2 tablespoons soy sauce</li>
+          <li>1 teaspoon sesame oil</li>
+          <li>1 teaspoon rice vinegar</li>
+          <li>Chopped spring onions</li>
+          <li>Chilli oil to taste</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="margin-top:50px;">
+    <h2>Step-by-Step Cooking Instructions</h2>
+
+    <div class="recipe-box">
+      <ol>
+        <li><strong>Prepare the ingredients:</strong> Wash the vegetables and mushrooms. Slice the carrots, cut the tofu into cubes and arrange the meat, seafood and noodles on separate plates.</li>
+
+        <li><strong>Prepare the broth:</strong> Pour the stock into a large pot. Add ginger, garlic, spring onions, soy sauce, sesame oil and star anise.</li>
+
+        <li><strong>Simmer the broth:</strong> Bring the stock to a boil, then reduce the heat and simmer for about 15 minutes to develop the flavour.</li>
+
+        <li><strong>Prepare the spicy option:</strong> If you prefer a spicy hot pot, heat a little oil in a separate pan. Add chilli bean paste, dried chillies and Sichuan peppercorns. Stir briefly, then mix into the broth.</li>
+
+        <li><strong>Prepare the dipping sauce:</strong> Combine soy sauce, sesame oil, rice vinegar, spring onions and chilli oil in a small bowl.</li>
+
+        <li><strong>Set up the hot pot:</strong> Place the simmering broth in a suitable tabletop hot pot cooker or keep it on the stove. Arrange all the prepared ingredients around it.</li>
+
+        <li><strong>Cook the vegetables and tofu:</strong> Add mushrooms, cabbage, carrots and tofu to the simmering broth. Cook until tender and heated through.</li>
+
+        <li><strong>Cook the meat and seafood:</strong> Add thin slices of meat and seafood in small batches. Make sure each portion is thoroughly cooked before eating.</li>
+
+        <li><strong>Cook the noodles:</strong> Add noodles near the end and cook according to their packet instructions.</li>
+
+        <li><strong>Enjoy together:</strong> Serve the cooked ingredients with dipping sauce. Keep the broth simmering safely throughout the meal.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="margin-top:50px;">
+    <h2>Nutrition Information</h2>
+    <p>Approximate values per serving, based on the listed mixed ingredients. Actual values vary according to broth, meat, seafood and dipping sauce.</p>
+
+    <table class="nutrition">
+      <tr><th>Nutrient</th><th>Approximate Amount</th></tr>
+      <tr><td>Calories</td><td>420 kcal</td></tr>
+      <tr><td>Protein</td><td>32 g</td></tr>
+      <tr><td>Carbohydrates</td><td>35 g</td></tr>
+      <tr><td>Fat</td><td>16 g</td></tr>
+      <tr><td>Fibre</td><td>5 g</td></tr>
+      <tr><td>Sodium</td><td>950 mg</td></tr>
+    </table>
+  </section>
+
+  <section class="tip">
+    <h2>Chef's Tips</h2>
+    <ul>
+      <li>Prepare and arrange all ingredients before bringing the hot pot to the table.</li>
+      <li>Cut vegetables and tofu into manageable pieces for easy cooking.</li>
+      <li>Use separate utensils for raw meat and cooked food.</li>
+      <li>Cook meat and seafood thoroughly before eating.</li>
+      <li>Keep the broth at a steady simmer and add more hot stock if necessary.</li>
+      <li>Offer both mild and spicy broth options when serving a group.</li>
+      <li>Try different dipping sauces to create your favourite flavour combination.</li>
+    </ul>
+  </section>
+
+  <section style="margin-top:40px;">
+    <h2>How to Enjoy Chinese Hot Pot</h2>
+    <p>
+      Place the simmering pot in the centre of the table and let everyone choose their favourite ingredients. Cook them in the broth, dip them into the sauce and enjoy a warm, shared meal.
+    </p>
+    <p>
+      Chinese Hot Pot is perfect for family dinners, celebrations and gatherings with friends.
+    </p>
+  </section>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn" href="china.html">← Back to Chinese Cuisine</a>
+    <a class="btn" href="../../../../../index.html">Home</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>WILD SAPORIA — <span>A WORLD OF FLAVORS</span></p>
+  <p>Discover cultures, stories and recipes from around the world.</p>
+</footer>
+
+</body>
+</html>
