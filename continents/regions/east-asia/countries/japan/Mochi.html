@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japanese Mochi | WILD SAPORIA</title>
+<meta name="description" content="Discover Japanese mochi, its history, New Year traditions and a homemade daifuku recipe.">
+
+<style>
+:root {
+  --green:#031f18;
+  --gold:#f5c542;
+  --cream:#faf8f1;
+  --text:#26352e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.8;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{color:var(--gold);font-size:25px;font-weight:bold;letter-spacing:3px}
+header a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+header a:hover{color:var(--gold)}
+.hero{
+  min-height:470px;
+  display:flex;
+  align-items:center;
+  padding:70px 9%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(3,31,24,.91),rgba(3,31,24,.25)),
+  url("https://images.unsplash.com/photo-1582234372722-50d7ccc30ebd?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:13px;font-weight:bold}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.1;margin:15px 0}
+.hero p{font-size:18px;max-width:580px}
+.container{max-width:1100px;margin:auto;padding:65px 22px}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title span{color:#a47b14;font-size:12px;letter-spacing:3px;font-weight:bold}
+.section-title h2{color:var(--green);font-size:clamp(29px,4vw,42px);margin-top:8px}
+.intro{font-size:18px;max-width:850px;margin:auto}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:35px}
+.gallery img{width:100%;height:260px;object-fit:cover;border-radius:9px}
+.gallery img:first-child{height:100%;min-height:260px}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.info{background:white;border:1px solid #e4dfd0;border-radius:9px;padding:20px 12px;text-align:center}
+.info strong{display:block;color:var(--green);font-size:19px}
+.info span{font-size:13px;color:#777}
+.history{background:#eef0e7;border-radius:12px;padding:35px;margin-top:30px}
+.history h3{color:var(--green);margin:20px 0 8px}
+.history h3:first-child{margin-top:0}
+.recipe-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.panel{background:white;border:1px solid #e9e3d5;border-radius:12px;padding:28px}
+.panel h3{color:var(--green);margin-bottom:15px;font-size:25px}
+ul,ol{padding-left:22px}
+li{margin-bottom:10px}
+.tip{background:#fff2c9;border-left:4px solid var(--gold);padding:18px 22px;margin-top:25px;border-radius:5px}
+.nutrition{width:100%;border-collapse:collapse;margin-top:20px;background:white}
+.nutrition td{padding:12px;border-bottom:1px solid #eee}
+.nutrition td:last-child{text-align:right;font-weight:bold}
+.buttons{text-align:center;margin-top:35px}
+.btn{display:inline-block;padding:12px 24px;margin:6px;border:0;border-radius:5px;background:var(--green);color:white;text-decoration:none;cursor:pointer;font-size:15px}
+.btn:hover{background:#164c3b}
+footer{background:var(--green);color:white;text-align:center;padding:35px 15px}
+footer strong{color:var(--gold);letter-spacing:3px}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:750px){
+ header{justify-content:center;text-align:center}
+ header nav{width:100%}
+ header a{margin:0 8px}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery img:first-child{grid-column:1/-1;height:260px}
+ .recipe-layout{grid-template-columns:1fr}
+ .info-grid{grid-template-columns:1fr 1fr}
+}
+@media print{
+ header,.buttons,footer{display:none}
+ body{background:white}
+ .container{padding:25px 0}
+ .panel,.history{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="japan.html">Japanese Cuisine</a>
+    <a href="Sushi.html">Sushi</a>
+    <a href="Ramen.html">Ramen</a>
+    <a href="Tempura.html">Tempura</a>
+    <a href="Gyoza.html">Gyoza</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">A TASTE OF JAPAN</span>
+    <h1>Japanese Mochi</h1>
+    <p>Soft, chewy and wonderfully delicate rice cakes — discover the sweet flavours and centuries-old traditions of Japanese mochi.</p>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+  <div class="section-title">
+    <span>DISCOVER THE DISH</span>
+    <h2>What Is Mochi?</h2>
+  </div>
+
+  <p class="intro">
+    Mochi is a traditional Japanese rice cake made from glutinous rice called mochigome. The steamed rice is traditionally pounded until it becomes a smooth, stretchy and sticky dough. It is then shaped into small cakes and enjoyed in both sweet and savoury dishes. Some varieties are filled with sweet red bean paste, while others are served grilled, in soups or with different toppings.
+  </p>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1582234372722-50d7ccc30ebd?auto=format&fit=crop&w=1000&q=85" alt="Japanese mochi sweets">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85" alt="Japanese sweet dessert">
+    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85" alt="Japanese-style sweet treats">
+  </div>
+
+  <div class="info-grid">
+    <div class="info"><strong>20 min</strong><span>Preparation</span></div>
+    <div class="info"><strong>10 min</strong><span>Cooking</span></div>
+    <div class="info"><strong>30 min</strong><span>Total Time</span></div>
+    <div class="info"><strong>8 pieces</strong><span>Servings</span></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>FROM HISTORY TO THE PRESENT</span>
+    <h2>The History of Mochi</h2>
+  </div>
+
+  <div class="history">
+
+    <h3>An Ancient Rice Tradition</h3>
+    <p>
+      Mochi has a very long history in Japan and is closely connected with the importance of rice in Japanese life. It is made from a special sticky rice called mochigome. Historical traditions associate mochi with important occasions, celebrations and offerings. Rice was not simply food; it also held a special place in Japanese cultural and spiritual life.
+    </p>
+
+    <h3>Mochi in Ancient Japan</h3>
+    <p>
+      Rice cakes became part of Japanese food culture over many centuries. They were enjoyed by people of different social backgrounds and were especially associated with celebrations. During the Heian period, rice-based foods and ceremonial traditions became important features of court life and seasonal occasions.
+    </p>
+
+    <h3>The Traditional Art of Mochitsuki</h3>
+    <p>
+      One of the most famous traditional ways of making mochi is called mochitsuki. Steamed glutinous rice is placed in a large wooden or stone mortar called an usu and repeatedly pounded with a heavy wooden mallet called a kine. People work together to turn the rice into a smooth, stretchy dough. This communal activity is still demonstrated at festivals and New Year gatherings.
+    </p>
+
+    <h3>Mochi and Japanese New Year</h3>
+    <p>
+      Mochi has a special place in Japanese New Year celebrations, known as Shogatsu. Families prepare and eat mochi as part of the seasonal festivities. Kagami mochi, traditionally made from two round rice cakes stacked on top of each other, is displayed as a New Year decoration. Ozoni, a soup containing mochi, is another traditional New Year dish. Customs and ingredients vary between regions.
+    </p>
+
+    <h3>From Traditional Rice Cake to Modern Dessert</h3>
+    <p>
+      Over time, mochi developed into many different styles. Daifuku contains a sweet filling, often red bean paste. Strawberry daifuku combines the soft rice cake with a fresh strawberry and sweet filling. Other modern versions include ice cream mochi and colourful flavoured sweets. Today, mochi is enjoyed in Japan and many countries around the world.
+    </p>
+
+    <p><strong>Did you know?</strong> The traditional process of pounding rice to make mochi is called <em>mochitsuki</em>. The two round cakes of kagami mochi are commonly used as New Year decorations.</p>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>COOK AT HOME</span>
+    <h2>Homemade Strawberry Daifuku Mochi</h2>
+    <p>A soft Japanese rice cake filled with sweet red bean paste and fresh strawberries.</p>
+  </div>
+
+  <div class="recipe-layout">
+
+    <div class="panel">
+      <h3>Ingredients</h3>
+
+      <p><strong>For the mochi dough</strong></p>
+      <ul>
+        <li>1 cup glutinous rice flour (mochiko)</li>
+        <li>¼ cup sugar</li>
+        <li>¾ cup water</li>
+        <li>½ teaspoon vanilla extract (optional)</li>
+        <li>½ cup potato starch or cornstarch for dusting</li>
+      </ul>
+
+      <br>
+      <p><strong>For the filling</strong></p>
+      <ul>
+        <li>8 small fresh strawberries</li>
+        <li>200 g sweet red bean paste (anko)</li>
+      </ul>
+
+      <div class="tip">
+        <strong>Ingredient tip:</strong> Use glutinous rice flour, not ordinary rice flour. They are different products and do not produce the same chewy texture. Mochiko is commonly used for making soft mochi desserts.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Cooking Instructions</h3>
+
+      <ol>
+        <li><strong>Prepare the strawberries:</strong> Wash and completely dry the strawberries. Remove their green tops.</li>
+        <li><strong>Prepare the filling:</strong> Divide the red bean paste into eight portions. Flatten each portion and wrap it around a strawberry, leaving the tip slightly visible if desired.</li>
+        <li><strong>Mix the dough:</strong> In a microwave-safe bowl, combine glutinous rice flour, sugar and water. Stir until smooth.</li>
+        <li><strong>Heat the mixture:</strong> Cover loosely with a microwave-safe cover. Microwave for about one minute, stir carefully, then heat in short intervals until the dough becomes thick, sticky and slightly translucent. Cooking time varies by microwave.</li>
+        <li><strong>Prepare the work surface:</strong> Sprinkle potato starch or cornstarch generously over a clean surface.</li>
+        <li><strong>Shape the dough:</strong> Transfer the warm dough onto the dusted surface. Allow it to cool until safe to handle. Divide into eight portions.</li>
+        <li><strong>Flatten each piece:</strong> Dust your hands and flatten one piece into a small round disc.</li>
+        <li><strong>Add the filling:</strong> Place one strawberry and red bean filling portion in the centre.</li>
+        <li><strong>Close the mochi:</strong> Carefully pull the edges together around the filling and pinch the seam closed.</li>
+        <li><strong>Finish:</strong> Turn the mochi seam-side down and lightly dust away excess starch.</li>
+        <li><strong>Serve:</strong> Repeat with the remaining portions and enjoy fresh.</li>
+      </ol>
+
+      <div class="tip">
+        <strong>Safety tip:</strong> Freshly heated mochi dough can be extremely hot and sticky. Let it cool before handling. Mochi is also very chewy and can pose a choking risk, especially for young children and older adults. Cut into small pieces, chew thoroughly and never eat it in large bites.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>FOOD FACTS</span>
+    <h2>Nutrition Information</h2>
+    <p>Approximate values per piece. Actual values depend on the size and amount of filling.</p>
+  </div>
+
+  <table class="nutrition">
+    <tr><td>Calories</td><td>150 kcal</td></tr>
+    <tr><td>Protein</td><td>2 g</td></tr>
+    <tr><td>Carbohydrates</td><td>32 g</td></tr>
+    <tr><td>Fat</td><td>1 g</td></tr>
+    <tr><td>Fibre</td><td>1 g</td></tr>
+    <tr><td>Sugar</td><td>Varies by red bean paste</td></tr>
+  </table>
+
+  <div class="tip">
+    <strong>Chef's Tip:</strong> Mochi dough is easiest to shape while it is still warm but cool enough to handle safely. Keep your hands and work surface lightly dusted with starch to prevent sticking. For the best texture, enjoy your daifuku on the day it is made.
+  </div>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn" href="japan.html">Back to Japanese Cuisine</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>WILD SAPORIA</strong>
+  <p>A WORLD OF FLAVORS</p>
+  <p>Discover the stories behind food from around the world.</p>
+  <p><a href="../../../../../index.html">Return to Home</a></p>
+  <p>© 2026 WILD SAPORIA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
