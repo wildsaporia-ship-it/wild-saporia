@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japanese Ramen | WILD SAPORIA</title>
+<meta name="description" content="Discover Japanese ramen, its history, ingredients and a delicious homemade ramen recipe.">
+
+<style>
+:root {
+  --green: #031f18;
+  --gold: #f5c542;
+  --cream: #faf8f1;
+  --text: #26352e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.8;
+}
+header {
+  background: var(--green);
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+header a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+header a:hover { color: var(--gold); }
+.hero {
+  min-height: 470px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(3,31,24,.93), rgba(3,31,24,.35)),
+    url("https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+.hero-content { max-width: 650px; }
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.1;
+  margin: 15px 0;
+}
+.hero p { font-size: 18px; max-width: 580px; }
+.container { max-width: 1100px; margin: auto; padding: 65px 22px; }
+.section-title { text-align: center; margin-bottom: 35px; }
+.section-title span {
+  color: #a47b14;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+.section-title h2 {
+  color: var(--green);
+  font-size: clamp(29px, 4vw, 42px);
+  margin-top: 8px;
+}
+.intro { font-size: 18px; max-width: 850px; margin: auto; }
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 35px;
+}
+.gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.gallery img:first-child { height: 100%; min-height: 260px; }
+.history {
+  background: #eef0e7;
+  border-radius: 12px;
+  padding: 35px;
+  margin-top: 30px;
+}
+.history h3 { color: var(--green); margin: 20px 0 8px; }
+.history h3:first-child { margin-top: 0; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 30px;
+}
+.info {
+  background: white;
+  border: 1px solid #e4dfd0;
+  border-radius: 9px;
+  padding: 20px 12px;
+  text-align: center;
+}
+.info strong { display: block; color: var(--green); font-size: 19px; }
+.info span { font-size: 13px; color: #777; }
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+.panel {
+  background: white;
+  border: 1px solid #e9e3d5;
+  border-radius: 12px;
+  padding: 28px;
+}
+.panel h3 { color: var(--green); margin-bottom: 15px; font-size: 25px; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.tip {
+  background: #fff2c9;
+  border-left: 4px solid var(--gold);
+  padding: 18px 22px;
+  margin-top: 25px;
+  border-radius: 5px;
+}
+.nutrition {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+}
+.nutrition td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+.nutrition td:last-child { text-align: right; font-weight: bold; }
+.buttons { text-align: center; margin-top: 35px; }
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  margin: 6px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+.btn:hover { background: #164c3b; }
+footer {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+footer strong { color: var(--gold); letter-spacing: 3px; }
+footer a { color: var(--gold); text-decoration: none; }
+@media(max-width:750px) {
+  header { justify-content: center; text-align: center; }
+  header nav { width: 100%; }
+  header a { margin: 0 8px; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery img:first-child { grid-column: 1 / -1; height: 260px; }
+  .recipe-layout { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  header, .buttons, footer { display: none; }
+  body { background: white; }
+  .container { padding: 25px 0; }
+  .panel, .history { break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="japan.html">Japanese Cuisine</a>
+    <a href="Sushi.html">Sushi Recipe</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">A TASTE OF JAPAN</span>
+    <h1>Japanese Ramen</h1>
+    <p>A comforting bowl of springy noodles, deeply flavoured broth and delicious toppings — one of Japan's most loved dishes.</p>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+  <div class="section-title">
+    <span>DISCOVER THE DISH</span>
+    <h2>What Is Ramen?</h2>
+  </div>
+
+  <p class="intro">
+    Ramen is a Japanese noodle soup made with wheat noodles served in a seasoned broth and finished with a variety of toppings. A traditional bowl may include sliced pork, soft-boiled egg, spring onions, seaweed and bamboo shoots. Its appeal comes from the balance of flavour, texture and aroma in every spoonful.
+  </p>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=85" alt="Japanese ramen bowl with noodles and toppings">
+    <img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=85" alt="Japanese ramen noodles">
+    <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=800&q=85" alt="Japanese noodle soup">
+  </div>
+
+  <div class="info-grid">
+    <div class="info"><strong>20 min</strong><span>Preparation</span></div>
+    <div class="info"><strong>40 min</strong><span>Cooking</span></div>
+    <div class="info"><strong>60 min</strong><span>Total Time</span></div>
+    <div class="info"><strong>2</strong><span>Servings</span></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>FROM THE PAST TO THE PRESENT</span>
+    <h2>The History of Ramen</h2>
+  </div>
+
+  <div class="history">
+    <h3>Chinese Roots</h3>
+    <p>
+      Ramen has its roots in Chinese wheat-noodle dishes. Chinese-style noodles became more widely known in Japan as the country reopened its ports to international trade during the nineteenth century. Chinese communities and restaurants helped introduce noodle dishes to Japanese diners.
+    </p>
+
+    <h3>The First Famous Ramen Shops</h3>
+    <p>
+      In 1910, a restaurant called Rairaiken opened in Tokyo's Asakusa district and became an important part of ramen history. Its style combined Chinese-style noodles with flavours suited to Japanese tastes. Ramen gradually became popular in restaurants and street stalls.
+    </p>
+
+    <h3>Ramen Spreads Across Japan</h3>
+    <p>
+      During the twentieth century, ramen developed into many regional styles. Sapporo became famous for miso ramen, while Hakata and other parts of Kyushu became known for rich pork-bone broth. Local ingredients, climate and cooking traditions helped shape each area's unique bowl.
+    </p>
+
+    <h3>From Street Food to a Global Favourite</h3>
+    <p>
+      Ramen grew from an affordable noodle dish into a much-loved part of Japanese food culture. Instant noodles, introduced in 1958, also helped make noodle dishes more accessible. Today, ramen restaurants can be found around the world, with chefs creating traditional and modern versions.
+    </p>
+
+    <p><strong>Did you know?</strong> The alkaline ingredient called kansui gives ramen noodles their characteristic springy texture and often their pale yellow colour.</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>COOK AT HOME</span>
+    <h2>Homemade Japanese Ramen</h2>
+    <p>A comforting homemade version inspired by Japanese ramen.</p>
+  </div>
+
+  <div class="recipe-layout">
+
+    <div class="panel">
+      <h3>Ingredients</h3>
+      <p><strong>For the broth</strong></p>
+      <ul>
+        <li>4 cups chicken stock</li>
+        <li>2 cloves garlic, minced</li>
+        <li>1 tablespoon grated fresh ginger</li>
+        <li>2 tablespoons soy sauce</li>
+        <li>1 tablespoon miso paste</li>
+        <li>1 teaspoon sesame oil</li>
+        <li>1 teaspoon brown sugar</li>
+      </ul>
+
+      <br>
+      <p><strong>For the noodles and toppings</strong></p>
+      <ul>
+        <li>200 g ramen noodles</li>
+        <li>150 g cooked chicken or sliced pork</li>
+        <li>2 eggs</li>
+        <li>1 cup sliced mushrooms</li>
+        <li>1 cup baby spinach or bok choy</li>
+        <li>2 spring onions, finely sliced</li>
+        <li>1 sheet nori seaweed, cut into pieces</li>
+        <li>Sesame seeds for garnish</li>
+      </ul>
+
+      <div class="tip">
+        <strong>Ingredient tip:</strong> You can use vegetable stock and tofu instead of chicken stock and meat for a vegetarian version. Check that your miso paste and noodles are suitable for your dietary needs.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Cooking Instructions</h3>
+      <ol>
+        <li><strong>Prepare the eggs:</strong> Boil the eggs for around 6–7 minutes for a soft centre. Transfer them to cold water, peel and set aside.</li>
+        <li><strong>Start the broth:</strong> Heat sesame oil in a saucepan. Add garlic and ginger and cook gently until fragrant.</li>
+        <li><strong>Add the stock:</strong> Pour in the chicken stock. Stir in soy sauce, miso paste and brown sugar.</li>
+        <li><strong>Simmer:</strong> Let the broth simmer gently for 20–25 minutes so the flavours combine.</li>
+        <li><strong>Cook the toppings:</strong> Cook the mushrooms and chicken or pork separately until fully cooked. Prepare the spinach or bok choy.</li>
+        <li><strong>Cook the noodles:</strong> Boil the ramen noodles according to the package instructions. Drain them well.</li>
+        <li><strong>Build the bowls:</strong> Divide the noodles between two bowls. Pour the hot broth over them.</li>
+        <li><strong>Add toppings:</strong> Arrange the meat, mushrooms, greens and halved eggs on top. Finish with spring onions, nori and sesame seeds.</li>
+        <li><strong>Serve:</strong> Enjoy immediately while the broth is hot.</li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <span>FOOD FACTS</span>
+    <h2>Nutrition Information</h2>
+    <p>Approximate values per serving. Actual values vary by ingredients and portion size.</p>
+  </div>
+
+  <table class="nutrition">
+    <tr><td>Calories</td><td>550 kcal</td></tr>
+    <tr><td>Protein</td><td>32 g</td></tr>
+    <tr><td>Carbohydrates</td><td>65 g</td></tr>
+    <tr><td>Fat</td><td>17 g</td></tr>
+    <tr><td>Fibre</td><td>4 g</td></tr>
+    <tr><td>Sodium</td><td>Varies by stock and soy sauce</td></tr>
+  </table>
+
+  <div class="tip">
+    <strong>Chef's Tip:</strong> Ramen is best served immediately after assembling. Keep the noodles separate from the broth until serving to help prevent them from becoming too soft.
+  </div>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn" href="japan.html">Back to Japanese Cuisine</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>WILD SAPORIA</strong>
+  <p>A WORLD OF FLAVORS</p>
+  <p>Discover the stories behind food from around the world.</p>
+  <p><a href="../../../../../index.html">Return to Home</a></p>
+  <p>© 2026 WILD SAPORIA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
