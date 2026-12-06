@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapo Tofu | Wild Saporia</title>
+
+<style>
+:root {
+  --green: #031f18;
+  --gold: #f5c542;
+  --cream: #faf8f1;
+  --text: #26352e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero {
+  min-height: 480px;
+  background:
+    linear-gradient(rgba(3,31,24,.55), rgba(3,31,24,.65)),
+    url("https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 50px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 22px;
+}
+
+h2 {
+  color: var(--green);
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.info div {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+
+.info strong {
+  display: block;
+  color: var(--green);
+  font-size: 20px;
+}
+
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 30px;
+}
+
+.recipe-box {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+ul, ol {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 11px;
+}
+
+.tip {
+  background: #fff1c7;
+  padding: 24px;
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  margin-top: 30px;
+}
+
+.nutrition {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+}
+
+.nutrition th, .nutrition td {
+  padding: 13px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.nutrition th {
+  background: var(--green);
+  color: white;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  background: var(--green);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #174c3d;
+}
+
+footer {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 40px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width: 700px) {
+  .recipe-layout {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  header a {
+    margin: 5px;
+  }
+}
+
+@media print {
+  header, footer, .buttons {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WILD SAPORIA</div>
+  <nav>
+    <a href="../../../../../index.html">Home</a>
+    <a href="china.html">Chinese Cuisine</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Mapo Tofu</h1>
+    <p>A classic Sichuan dish of silky tofu in a bold, spicy sauce with fermented bean paste and aromatic Sichuan peppercorns.</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <section>
+    <h2>Discover Mapo Tofu</h2>
+    <p>
+      Mapo Tofu is one of the most celebrated dishes from Sichuan cuisine in southwestern China. It brings together soft tofu, a rich chilli-bean sauce, garlic, ginger and the distinctive aroma of Sichuan peppercorns.
+    </p>
+    <p>
+      The dish is famous for its combination of heat and the tingling sensation known as "mala". Its smooth tofu and deeply flavoured sauce make it a comforting meal, especially when served with steamed rice.
+    </p>
+  </section>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85" alt="Chinese tofu inspired meal">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Asian food with vegetables">
+    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85" alt="Chinese-style meal">
+  </div>
+
+  <section>
+    <h2>History and Cultural Background</h2>
+    <p>
+      Mapo Tofu is traditionally associated with Chengdu, the capital of Sichuan Province. It is commonly said to have originated in the late nineteenth century at a small restaurant run by a woman remembered as Chen Mapo.
+    </p>
+    <p>
+      "Mapo" is often translated as "pockmarked grandmother", referring to the woman associated with the dish's early history. Over generations, Mapo Tofu became a signature example of Sichuan cooking.
+    </p>
+    <p>
+      Traditional versions often use doubanjiang, a fermented broad-bean and chilli paste, along with Sichuan peppercorns. Modern recipes vary, including vegetarian versions that leave out the meat.
+    </p>
+  </section>
+
+  <div class="info">
+    <div><strong>15 min</strong>Preparation</div>
+    <div><strong>20 min</strong>Cooking</div>
+    <div><strong>35 min</strong>Total Time</div>
+    <div><strong>3–4</strong>Servings</div>
+  </div>
+
+  <section>
+    <h2>Ingredients</h2>
+
+    <div class="recipe-layout">
+
+      <div class="recipe-box">
+        <h3>Main Ingredients</h3>
+        <ul>
+          <li>400 g soft or medium-firm tofu</li>
+          <li>150 g minced pork or plant-based mince (optional)</li>
+          <li>2 tablespoons doubanjiang (Sichuan chilli bean paste)</li>
+          <li>2 garlic cloves, finely chopped</li>
+          <li>1 tablespoon fresh ginger, finely chopped</li>
+          <li>2 spring onions, chopped</li>
+          <li>1 tablespoon cooking oil</li>
+        </ul>
+      </div>
+
+      <div class="recipe-box">
+        <h3>Sauce and Seasoning</h3>
+        <ul>
+          <li>250 ml water or vegetable stock</li>
+          <li>1 tablespoon light soy sauce</li>
+          <li>1 teaspoon dark soy sauce (optional)</li>
+          <li>1 teaspoon sugar</li>
+          <li>1 teaspoon ground Sichuan peppercorns</li>
+          <li>1 tablespoon cornstarch</li>
+          <li>2 tablespoons cold water</li>
+          <li>Chilli oil, to taste (optional)</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="margin-top:50px;">
+    <h2>Step-by-Step Cooking Instructions</h2>
+
+    <div class="recipe-box">
+      <ol>
+        <li><strong>Prepare the tofu:</strong> Cut the tofu into medium-sized cubes. Handle gently so the pieces keep their shape.</li>
+
+        <li><strong>Prepare the thickener:</strong> Mix the cornstarch with two tablespoons of cold water in a small bowl.</li>
+
+        <li><strong>Cook the mince:</strong> Heat cooking oil in a wok or deep frying pan. Add the minced pork or plant-based mince and cook until browned. For a vegetarian version, skip this step.</li>
+
+        <li><strong>Add the aromatics:</strong> Stir in the garlic and ginger. Cook briefly until fragrant.</li>
+
+        <li><strong>Add the bean paste:</strong> Add the doubanjiang and stir gently for about a minute to release its flavour.</li>
+
+        <li><strong>Make the sauce:</strong> Pour in the water or stock. Add soy sauces and sugar. Bring the mixture to a gentle simmer.</li>
+
+        <li><strong>Add the tofu:</strong> Carefully slide the tofu cubes into the sauce. Simmer gently for about 5–7 minutes. Avoid vigorous stirring.</li>
+
+        <li><strong>Thicken the sauce:</strong> Stir the cornstarch mixture again and gradually pour it into the pan. Gently move the pan until the sauce thickens.</li>
+
+        <li><strong>Finish the dish:</strong> Sprinkle with ground Sichuan peppercorns, spring onions and chilli oil if desired.</li>
+
+        <li><strong>Serve:</strong> Transfer carefully to a serving bowl and enjoy hot with steamed rice.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="margin-top:50px;">
+    <h2>Nutrition Information</h2>
+    <p>Approximate values per serving, based on four servings. Values vary with tofu type, mince and seasoning.</p>
+
+    <table class="nutrition">
+      <tr><th>Nutrient</th><th>Approximate Amount</th></tr>
+      <tr><td>Calories</td><td>260 kcal</td></tr>
+      <tr><td>Protein</td><td>17 g</td></tr>
+      <tr><td>Carbohydrates</td><td>12 g</td></tr>
+      <tr><td>Fat</td><td>16 g</td></tr>
+      <tr><td>Fibre</td><td>2 g</td></tr>
+      <tr><td>Sodium</td><td>750 mg</td></tr>
+    </table>
+  </section>
+
+  <section class="tip">
+    <h2>Chef's Tips</h2>
+    <ul>
+      <li>Use soft tofu for a delicate texture or medium-firm tofu for easier handling.</li>
+      <li>Do not stir the tofu too roughly, as it can break apart.</li>
+      <li>Doubanjiang gives the dish its characteristic savoury depth.</li>
+      <li>Sichuan peppercorns provide the traditional tingling sensation.</li>
+      <li>Adjust chilli paste and chilli oil to suit your preferred heat level.</li>
+      <li>For a vegetarian version, use vegetable stock and omit the minced pork.</li>
+    </ul>
+  </section>
+
+  <section style="margin-top:40px;">
+    <h2>How to Serve Mapo Tofu</h2>
+    <p>
+      Mapo Tofu is best served hot with a bowl of steamed white rice. You can also pair it with stir-fried greens or other Chinese side dishes for a complete meal.
+    </p>
+  </section>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn" href="china.html">← Back to Chinese Cuisine</a>
+    <a class="btn" href="../../../../../index.html">Home</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>WILD SAPORIA — <span>A WORLD OF FLAVORS</span></p>
+  <p>Discover cultures, stories and recipes from around the world.</p>
+</footer>
+
+</body>
+</html>
