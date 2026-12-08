@@ -1,212 +1,347 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Japanese Cuisine | WILD SAPORIA</title>
-<meta name="description" content="Explore Japanese cuisine, traditional dishes, food culture and authentic recipes with WILD SAPORIA.">
+<title>Japanese Cuisine & Recipes | WILD SAPORIA</title>
+<meta name="description" content="Explore authentic Japanese cuisine, famous Japanese dishes, traditional food culture and delicious recipes with WILD SAPORIA.">
 
 <style>
-:root{
-  --green:#031f18;
-  --gold:#f5c542;
-  --cream:#faf8f1;
-  --text:#26352e;
+:root {
+  --green: #031f18;
+  --gold: #f5c542;
+  --cream: #faf8f1;
+  --text: #26352e;
+  --muted: #68746d;
+  --white: #ffffff;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:Georgia,'Times New Roman',serif;
-  background:var(--cream);
-  color:var(--text);
-  line-height:1.7;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header{
-  background:var(--green);
-  color:white;
-  padding:18px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
+
+html {
+  scroll-behavior: smooth;
 }
-.logo{
-  color:var(--gold);
-  font-size:25px;
-  font-weight:bold;
-  letter-spacing:3px;
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
 }
-nav a{
-  color:white;
-  text-decoration:none;
-  margin-left:20px;
-  font-size:14px;
+
+/* HEADER */
+
+header {
+  background: var(--green);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
-nav a:hover{color:var(--gold)}
-.hero{
-  min-height:520px;
-  display:flex;
-  align-items:center;
-  padding:70px 9%;
-  color:white;
+
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 75px 9%;
+  color: white;
   background:
-  linear-gradient(90deg,rgba(3,31,24,.9),rgba(3,31,24,.2)),
-  url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85") center/cover;
+    linear-gradient(90deg, rgba(3,31,24,.92), rgba(3,31,24,.25)),
+    url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85")
+    center/cover no-repeat;
 }
-.hero-content{max-width:650px}
-.eyebrow{
-  color:var(--gold);
-  letter-spacing:4px;
-  font-size:13px;
-  font-weight:bold;
+
+.hero-content {
+  max-width: 680px;
 }
-.hero h1{
-  font-size:clamp(45px,7vw,78px);
-  line-height:1.1;
-  margin:15px 0;
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
 }
-.hero p{font-size:18px;max-width:570px}
-.btn{
-  display:inline-block;
-  background:var(--gold);
-  color:var(--green);
-  padding:13px 25px;
-  border-radius:4px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-top:25px;
+
+.hero h1 {
+  font-size: clamp(44px, 7vw, 78px);
+  line-height: 1.12;
+  margin: 16px 0;
 }
-.btn:hover{background:white}
-.container{
-  max-width:1150px;
-  margin:auto;
-  padding:75px 22px;
+
+.hero p {
+  max-width: 580px;
+  font-size: 18px;
 }
-.section-heading{
-  text-align:center;
-  margin-bottom:40px;
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--green);
+  padding: 13px 26px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 25px;
+  transition: .3s;
 }
-.section-heading span{
-  color:#a47b14;
-  font-size:12px;
-  letter-spacing:3px;
-  font-weight:bold;
+
+.btn:hover {
+  background: white;
+  transform: translateY(-2px);
 }
-.section-heading h2{
-  color:var(--green);
-  font-size:clamp(30px,4vw,43px);
-  margin-top:8px;
+
+/* GENERAL SECTIONS */
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 75px 22px;
 }
-.section-heading p{
-  max-width:700px;
-  margin:10px auto 0;
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
 }
-.intro{
-  max-width:900px;
-  margin:auto;
-  text-align:center;
-  font-size:18px;
+
+.section-heading span {
+  color: #a47b14;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
 }
-.food-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: clamp(30px, 4vw, 44px);
+  margin-top: 8px;
 }
-.food-card{
-  background:white;
-  border-radius:10px;
-  overflow:hidden;
-  box-shadow:0 5px 22px rgba(0,0,0,.07);
-  transition:transform .3s,box-shadow .3s;
+
+.section-heading p {
+  max-width: 720px;
+  margin: 12px auto 0;
+  color: var(--muted);
 }
-.food-card:hover{
-  transform:translateY(-7px);
-  box-shadow:0 12px 28px rgba(0,0,0,.13);
+
+.intro {
+  max-width: 920px;
+  margin: auto;
+  text-align: center;
+  font-size: 18px;
 }
-.food-card img{
-  width:100%;
-  height:235px;
-  object-fit:cover;
-  display:block;
+
+/* RECIPE GRID */
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 27px;
 }
-.card-content{padding:23px}
-.card-content span{
-  color:#a47b14;
-  font-size:11px;
-  letter-spacing:2px;
-  font-weight:bold;
+
+.food-card {
+  background: white;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px rgba(0,0,0,.07);
+  transition: transform .3s, box-shadow .3s;
 }
-.card-content h3{
-  color:var(--green);
-  font-size:25px;
-  margin:7px 0;
+
+.food-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 13px 30px rgba(0,0,0,.13);
 }
-.card-content p{font-size:15px;color:#58645d}
-.card-link{
-  display:inline-block;
-  margin-top:15px;
-  color:var(--green);
-  font-weight:bold;
-  text-decoration:none;
-  border-bottom:2px solid var(--gold);
+
+.food-card img {
+  display: block;
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
 }
-.card-link:hover{color:#a47b14}
-.culture{
-  background:#eef0e7;
-  border-radius:12px;
-  padding:40px;
+
+.card-content {
+  padding: 24px;
 }
-.culture h3{
-  color:var(--green);
-  margin:20px 0 7px;
+
+.card-content span {
+  color: #a47b14;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
 }
-.culture h3:first-child{margin-top:0}
-.cta{
-  background:var(--green);
-  color:white;
-  text-align:center;
-  padding:65px 20px;
+
+.card-content h3 {
+  color: var(--green);
+  font-size: 25px;
+  margin: 8px 0;
 }
-.cta h2{
-  color:var(--gold);
-  font-size:35px;
-  margin-bottom:12px;
+
+.card-content p {
+  color: var(--muted);
+  font-size: 15px;
 }
-.cta p{max-width:650px;margin:auto}
-footer{
-  background:#021710;
-  color:white;
-  text-align:center;
-  padding:35px 15px;
+
+.card-link {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--green);
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 3px;
 }
-footer strong{
-  color:var(--gold);
-  letter-spacing:3px;
-  font-size:22px;
+
+.card-link:hover {
+  color: #a47b14;
 }
-footer a{
-  color:var(--gold);
-  text-decoration:none;
+
+/* CULTURE */
+
+.culture {
+  background: #eef0e7;
+  border-radius: 12px;
+  padding: 42px;
 }
-@media(max-width:850px){
-  .food-grid{grid-template-columns:repeat(2,1fr)}
+
+.culture h3 {
+  color: var(--green);
+  margin: 22px 0 7px;
+  font-size: 22px;
 }
-@media(max-width:600px){
-  header{justify-content:center;text-align:center}
-  nav{width:100%;text-align:center}
-  nav a{margin:0 7px;font-size:12px}
-  .food-grid{grid-template-columns:1fr}
-  .culture{padding:25px}
+
+.culture h3:first-child {
+  margin-top: 0;
+}
+
+.culture p {
+  color: #536159;
+}
+
+/* CTA */
+
+.cta {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 70px 22px;
+}
+
+.cta h2 {
+  color: var(--gold);
+  font-size: clamp(28px, 4vw, 38px);
+  margin-bottom: 12px;
+}
+
+.cta p {
+  max-width: 700px;
+  margin: auto;
+}
+
+/* FOOTER */
+
+footer {
+  background: #021710;
+  color: white;
+  text-align: center;
+  padding: 38px 15px;
+}
+
+footer strong {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 23px;
+}
+
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+footer p {
+  margin-top: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 470px;
+    padding: 55px 7%;
+  }
+
+  .culture {
+    padding: 25px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-  <div class="logo">WILD SAPORIA</div>
+  <a class="logo" href="../../../../../index.html">
+    WILD SAPORIA
+  </a>
+
   <nav>
     <a href="../../../../../index.html">Home</a>
     <a href="../../east-asia.html">East Asia</a>
@@ -215,22 +350,34 @@ footer a{
   </nav>
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
   <div class="hero-content">
+
     <span class="eyebrow">EXPLORE EAST ASIA</span>
+
     <h1>The Taste of Japan</h1>
+
     <p>
       Discover the beauty of Japanese cuisine — from delicate sushi
       and comforting ramen to traditional sweets and delicious rice bowls.
       Explore the flavours, stories and traditions of Japan.
     </p>
-    <a href="#recipes" class="btn">Explore Japanese Recipes</a>
+
+    <a href="#recipes" class="btn">
+      Explore Japanese Recipes
+    </a>
+
   </div>
 </section>
 
 <main>
 
+<!-- INTRODUCTION -->
+
 <section class="container">
+
   <div class="section-heading">
     <span>WELCOME TO JAPAN</span>
     <h2>A World of Japanese Flavours</h2>
@@ -242,192 +389,314 @@ footer a{
     From everyday home cooking to special celebration dishes, Japanese food
     brings together centuries of tradition and creativity.
   </p>
+
 </section>
+
+<!-- JAPANESE RECIPES -->
 
 <section class="container" id="recipes">
 
   <div class="section-heading">
+
     <span>DISCOVER THE DISHES</span>
+
     <h2>Explore Japanese Recipes</h2>
+
     <p>
-      Travel through Japan's food culture with these six famous dishes.
-      Select a recipe to discover its history, ingredients and cooking method.
+      Discover seven famous Japanese dishes. Explore their history,
+      ingredients, cooking instructions and delicious flavours.
     </p>
+
   </div>
 
   <div class="food-grid">
 
     <!-- SUSHI -->
+
     <article class="food-card">
+
       <img
         src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=85"
-        alt="Japanese sushi rolls">
+        alt="Traditional Japanese sushi rolls"
+        loading="lazy">
+
       <div class="card-content">
+
         <span>TRADITIONAL JAPANESE FOOD</span>
+
         <h3>Sushi</h3>
+
         <p>
           Discover Japan's famous dish made with seasoned rice,
           seafood and carefully selected ingredients.
         </p>
-        <a class="card-link" href="Sushi.html">Explore Sushi →</a>
+
+        <a class="card-link" href="Sushi.html">
+          Explore Sushi →
+        </a>
+
       </div>
     </article>
 
     <!-- RAMEN -->
+
     <article class="food-card">
+
       <img
         src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85"
-        alt="Japanese ramen noodle soup">
+        alt="Japanese ramen noodle soup"
+        loading="lazy">
+
       <div class="card-content">
+
         <span>COMFORT FOOD</span>
+
         <h3>Ramen</h3>
+
         <p>
           Enjoy delicious noodles served in rich broth with
           meat, eggs, vegetables and traditional toppings.
         </p>
-        <a class="card-link" href="Ramen.html">Explore Ramen →</a>
+
+        <a class="card-link" href="Ramen.html">
+          Explore Ramen →
+        </a>
+
       </div>
     </article>
 
     <!-- TEMPURA -->
+
     <article class="food-card">
+
       <img
         src="https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=900&q=85"
-        alt="Japanese tempura">
+        alt="Crispy Japanese tempura"
+        loading="lazy">
+
       <div class="card-content">
+
         <span>CRISPY FAVOURITE</span>
+
         <h3>Tempura</h3>
+
         <p>
           Taste light and crispy seafood or vegetables
           coated in a delicate batter and fried until golden.
         </p>
-        <a class="card-link" href="Tempura.html">Explore Tempura →</a>
+
+        <a class="card-link" href="Tempura.html">
+          Explore Tempura →
+        </a>
+
       </div>
     </article>
 
     <!-- GYOZA -->
+
     <article class="food-card">
+
       <img
         src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85"
-        alt="Japanese gyoza dumplings">
+        alt="Japanese gyoza dumplings"
+        loading="lazy">
+
       <div class="card-content">
+
         <span>POPULAR DUMPLINGS</span>
+
         <h3>Gyoza</h3>
+
         <p>
           Discover Japanese dumplings filled with seasoned
           meat and vegetables, pan-fried to perfection.
         </p>
-        <a class="card-link" href="Gyoza.html">Explore Gyoza →</a>
+
+        <a class="card-link" href="Gyoza.html">
+          Explore Gyoza →
+        </a>
+
       </div>
     </article>
 
     <!-- MOCHI -->
+
     <article class="food-card">
+
       <img
         src="https://images.unsplash.com/photo-1582234372722-50d7ccc30ebd?auto=format&fit=crop&w=900&q=85"
-        alt="Japanese mochi sweets">
+        alt="Japanese mochi rice cake sweets"
+        loading="lazy">
+
       <div class="card-content">
+
         <span>JAPANESE SWEETS</span>
+
         <h3>Mochi</h3>
+
         <p>
           Experience soft and chewy Japanese rice cakes,
           enjoyed in traditional and modern dessert varieties.
         </p>
-        <a class="card-link" href="Mochi.html">Explore Mochi →</a>
+
+        <a class="card-link" href="Mochi.html">
+          Explore Mochi →
+        </a>
+
       </div>
     </article>
 
     <!-- JAPANESE CURRY -->
+
     <article class="food-card">
+
       <img
         src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85"
-        alt="Japanese curry rice with chicken and vegetables">
+        alt="Japanese curry rice with chicken and vegetables"
+        loading="lazy">
+
       <div class="card-content">
+
         <span>JAPANESE COMFORT FOOD</span>
+
         <h3>Japanese Curry</h3>
+
         <p>
           Make comforting Japanese curry rice with tender chicken,
           potatoes, carrots and a rich, gently spiced sauce.
         </p>
-        <a class="card-link" href="JapaneseCurry.html">Explore Japanese Curry →</a>
+
+        <a class="card-link" href="JapaneseCurry.html">
+          Explore Japanese Curry →
+        </a>
+
       </div>
     </article>
 
     <!-- DONBURI -->
+
     <article class="food-card">
+
       <img
         src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85"
-        alt="Japanese rice bowl">
+        alt="Japanese rice bowl with fresh toppings"
+        loading="lazy">
+
       <div class="card-content">
+
         <span>EVERYDAY JAPANESE FOOD</span>
+
         <h3>Donburi</h3>
+
         <p>
           Enjoy a satisfying bowl of Japanese rice topped
           with chicken, beef, seafood or vegetables.
         </p>
-        <a class="card-link" href="Donburi.html">Explore Donburi →</a>
+
+        <a class="card-link" href="Donburi.html">
+          Explore Donburi →
+        </a>
+
       </div>
     </article>
 
   </div>
 </section>
 
+<!-- JAPANESE FOOD CULTURE -->
+
 <section class="container" id="culture">
+
   <div class="section-heading">
+
     <span>BEYOND THE PLATE</span>
+
     <h2>Japanese Food Culture</h2>
+
   </div>
 
   <div class="culture">
 
-    <h3>Respect for Seasonal Ingredients</h3>
+    <h3>1. Respect for Seasonal Ingredients</h3>
+
     <p>
       Japanese cooking often celebrates the changing seasons.
       Ingredients are selected according to freshness and availability,
       helping each meal reflect the time of year.
     </p>
 
-    <h3>The Beauty of Presentation</h3>
+    <h3>2. The Beauty of Presentation</h3>
+
     <p>
       Food presentation is an important part of Japanese cuisine.
       Colours, shapes, textures and serving dishes are carefully considered
       to make meals visually appealing.
     </p>
 
-    <h3>Rice at the Heart of Japanese Meals</h3>
+    <h3>3. Rice at the Heart of Japanese Meals</h3>
+
     <p>
       Rice has been a central part of Japanese food culture for generations.
       It is served in many forms, from simple steamed rice to sushi,
       rice balls and donburi.
     </p>
 
-    <h3>Traditional and Modern Flavours</h3>
+    <h3>4. Traditional and Modern Flavours</h3>
+
     <p>
       Japanese food culture combines traditional cooking techniques
       with modern creativity. Restaurants and home cooks continue
       to introduce new interpretations of familiar dishes.
     </p>
 
+    <h3>5. The Importance of Balance</h3>
+
+    <p>
+      Japanese meals often bring together different flavours,
+      colours and textures. This balance helps create meals
+      that are satisfying and enjoyable.
+    </p>
+
   </div>
 </section>
 
+<!-- CALL TO ACTION -->
+
 <section class="cta">
+
   <h2>Discover More of Japan</h2>
+
   <p>
     Every dish tells a story. Explore Japanese recipes, learn about
     their origins and bring the flavours of Japan into your kitchen.
   </p>
-  <a href="../../east-asia.html" class="btn">Back to East Asia</a>
+
+  <a href="../../east-asia.html" class="btn">
+    Back to East Asia
+  </a>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
   <strong>WILD SAPORIA</strong>
+
   <p>A WORLD OF FLAVORS</p>
-  <p>Discover the stories behind food from around the world.</p>
-  <p><a href="../../../../../index.html">Return to Home</a></p>
+
+  <p>
+    Discover the stories behind food from around the world.
+  </p>
+
+  <p>
+    <a href="../../../../../index.html">Return to Home</a>
+  </p>
+
   <p>© 2026 WILD SAPORIA. All Rights Reserved.</p>
+
 </footer>
 
 </body>
