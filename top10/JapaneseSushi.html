@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Japanese Sushi Recipe | WILD SAPORIA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      color: #f5c542;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin: 25px 0 10px;
+    }
+
+    .intro {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .detail {
+      background: white;
+      padding: 18px 10px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 3px solid #f5c542;
+    }
+
+    .detail strong {
+      display: block;
+    }
+
+    .recipe-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f5c542;
+      padding-bottom: 7px;
+    }
+
+    h3 {
+      margin: 20px 0 12px;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .nutrition {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nutrition div {
+      background: #f5f1e6;
+      padding: 15px 5px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #031f18;
+      color: #f5c542;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #164b38;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 600px) {
+      h1 {
+        font-size: 29px;
+      }
+
+      .details, .nutrition {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      header, footer, .buttons {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>WILD SAPORIA</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=85"
+      alt="Japanese assorted sushi">
+  </div>
+
+  <h1>Authentic Japanese Sushi</h1>
+
+  <p class="intro">
+    Discover the beautiful flavours of traditional
+    Japanese sushi. Made with seasoned rice, fresh
+    vegetables and delicious seafood, sushi is loved
+    around the world for its delicate taste and
+    beautiful presentation.
+  </p>
+
+  <div class="details">
+    <div class="detail">
+      <strong>25 Minutes</strong>
+      Prep Time
+    </div>
+
+    <div class="detail">
+      <strong>20 Minutes</strong>
+      Cook Time
+    </div>
+
+    <div class="detail">
+      <strong>45 Minutes</strong>
+      Total Time
+    </div>
+
+    <div class="detail">
+      <strong>2–3</strong>
+      Servings
+    </div>
+  </div>
+
+  <section class="recipe-section">
+    <h2>Ingredients</h2>
+
+    <ul>
+      <li>2 cups sushi rice</li>
+      <li>2½ cups water for cooking rice</li>
+      <li>3 tablespoons rice vinegar</li>
+      <li>1 tablespoon sugar</li>
+      <li>½ teaspoon salt</li>
+      <li>4 sheets of nori seaweed</li>
+      <li>1 cucumber, cut into thin strips</li>
+      <li>1 avocado, sliced</li>
+      <li>Fresh salmon or cooked shrimp (optional)</li>
+      <li>Soy sauce for serving</li>
+      <li>Pickled ginger and wasabi (optional)</li>
+    </ul>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Step-by-Step Instructions</h2>
+
+    <ol>
+      <li>
+        Wash the sushi rice several times until the
+        water becomes mostly clear.
+      </li>
+
+      <li>
+        Cook the rice with water according to the
+        package instructions. Allow it to cool slightly.
+      </li>
+
+      <li>
+        Mix rice vinegar, sugar and salt until dissolved.
+        Gently mix this into the cooked rice.
+      </li>
+
+      <li>
+        Place a nori sheet on a bamboo sushi mat.
+        Spread a thin layer of rice over the nori,
+        leaving a small edge uncovered.
+      </li>
+
+      <li>
+        Add cucumber, avocado and your chosen filling
+        in a line across the centre.
+      </li>
+
+      <li>
+        Roll firmly using the bamboo mat.
+        Seal the edge with a little water.
+      </li>
+
+      <li>
+        Cut the roll into bite-sized pieces using
+        a sharp, slightly wet knife.
+      </li>
+
+      <li>
+        Serve with soy sauce, pickled ginger and wasabi.
+      </li>
+    </ol>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Nutrition Information</h2>
+
+    <p>Approximate values per serving:</p>
+
+    <div class="nutrition">
+      <div><strong>350</strong><br>Calories</div>
+      <div><strong>12g</strong><br>Protein</div>
+      <div><strong>60g</strong><br>Carbs</div>
+      <div><strong>7g</strong><br>Fat</div>
+    </div>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Serving Suggestions</h2>
+
+    <p>
+      Serve your sushi with soy sauce, pickled ginger,
+      wasabi and a cup of Japanese green tea.
+    </p>
+
+    <p>
+      <strong>Food Safety Tip:</strong>
+      If using raw seafood, choose fish specifically
+      prepared for raw consumption and keep it properly
+      refrigerated. Cooked shrimp or vegetables are
+      alternatives.
+    </p>
+  </section>
+
+  <div class="buttons">
+    <button onclick="window.print()">
+      Print / Save as PDF
+    </button>
+
+    <button onclick="window.location.href='../index.html'">
+      Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WILD SAPORIA | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
