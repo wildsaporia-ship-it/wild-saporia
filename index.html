@@ -279,6 +279,9 @@ section {
 }
 
 .category {
+  display:block;
+  color:inherit;
+  text-decoration:none;
   text-align:center;
   padding:30px 15px;
   background:white;
@@ -295,6 +298,8 @@ section {
   color:#777;
   font-size:12px;
 }
+.category:hover { transform:translateY(-5px); box-shadow:0 5px 20px rgba(0,0,0,.07); }
+.recipe-link { display:inline-block; margin-top:14px; color:var(--green); font-size:12px; font-weight:600; }
 
 .top-foods {
   background:var(--cream);
@@ -556,7 +561,7 @@ footer h2 {
 
   <div class="grid" id="recipeGrid">
 
-    <article class="card">
+    <article class="card" id="breakfast">
       <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=700&q=80" alt="Pancakes">
       <div class="card-content">
         <small>BREAKFAST</small>
@@ -567,21 +572,23 @@ footer h2 {
     </article>
 
     <article class="card">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kottu.jpg" alt="Fresh meal">
+      <a href="continents/regions/south-asia/countries/sri-lanka/KottuRoti.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kottu.jpg" alt="Sri Lankan kottu roti">
       <div class="card-content">
         <small>LUNCH &amp; DINNER</small>
         <h3>Fresh &amp; Flavorful Meals</h3>
         <p>Explore satisfying meals for every occasion.</p>
-      </div>
+        <span class="recipe-link">VIEW KOTTU RECIPE →</span>
+      </div></a>
     </article>
 
     <article class="card">
-      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80" alt="Dessert">
+      <a href="continents/regions/south-asia/countries/sri-lanka/Watalappan.html"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80" alt="Dessert">
       <div class="card-content">
         <small>DESSERTS</small>
         <h3>Sweet Little Moments</h3>
         <p>Discover delightful treats for sweet moments.</p>
-      </div>
+        <span class="recipe-link">VIEW DESSERT RECIPE →</span>
+      </div></a>
     </article>
 
   </div>
@@ -595,35 +602,12 @@ footer h2 {
   </div>
 
   <div class="grid">
-    <div class="category">
-      <h3>Breakfast</h3>
-      <p>Start your day beautifully</p>
-    </div>
-
-    <div class="category">
-      <h3>Lunch &amp; Dinner</h3>
-      <p>Wonderful everyday meals</p>
-    </div>
-
-    <div class="category">
-      <h3>Desserts</h3>
-      <p>Something sweet for everyone</p>
-    </div>
-
-    <div class="category">
-      <h3>Drinks</h3>
-      <p>Refresh and enjoy</p>
-    </div>
-
-    <div class="category">
-      <h3>World Cuisine</h3>
-      <p>Flavors from around the globe</p>
-    </div>
-
-    <div class="category">
-      <h3>Food Stories</h3>
-      <p>Discover food and culture</p>
-    </div>
+    <a class="category" href="#breakfast"><h3>Breakfast</h3><p>Start your day beautifully</p></a>
+    <a class="category" href="continents/regions/south-asia/countries/sri-lanka/sri-lanka.html"><h3>Lunch &amp; Dinner</h3><p>Explore satisfying traditional meals</p></a>
+    <a class="category" href="continents/regions/south-asia/countries/sri-lanka/Watalappan.html"><h3>Desserts</h3><p>Discover a traditional Sri Lankan dessert</p></a>
+    <a class="category" href="continents/regions/east-asia/countries/mongolia/SuuteiTsai.html"><h3>Drinks</h3><p>Explore traditional milk tea</p></a>
+    <a class="category" href="continents/asia.html"><h3>World Cuisine</h3><p>Flavours from around the globe</p></a>
+    <a class="category" href="#about"><h3>Food Stories</h3><p>Discover food and culture</p></a>
   </div>
 </section>
 
@@ -693,14 +677,6 @@ footer h2 {
       </div>
     </a>
 
-    <a href="continents/antarctica.html" class="food-card">
-      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=85" alt="Antarctica landscape">
-      <div class="food-info">
-        <span>CONTINENT 07</span>
-        <h3>Antarctica</h3>
-        <p>Discover how researchers prepare and enjoy food in the world's coldest continent.</p>
-      </div>
-    </a>
 
   </div>
 </section>
