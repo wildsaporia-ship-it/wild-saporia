@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinese Dim Sum Recipe | WILD SAPORIA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      color: #f5c542;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin: 25px 0 10px;
+    }
+
+    .intro {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .detail {
+      background: white;
+      padding: 18px 10px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 3px solid #f5c542;
+    }
+
+    .detail strong {
+      display: block;
+    }
+
+    .recipe-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f5c542;
+      padding-bottom: 7px;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .nutrition {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nutrition div {
+      background: #f5f1e6;
+      padding: 15px 5px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #031f18;
+      color: #f5c542;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #164b38;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 29px; }
+
+      .details, .nutrition {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      header, footer, .buttons {
+        display: none;
+      }
+
+      body { background: white; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>WILD SAPORIA</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=85"
+      alt="Chinese steamed dim sum dumplings">
+  </div>
+
+  <h1>Traditional Chinese Dim Sum</h1>
+
+  <p class="intro">
+    Explore the delicious world of Chinese dim sum.
+    These small steamed dumplings are filled with
+    flavourful ingredients and are traditionally
+    enjoyed with tea. Perfect for sharing!
+  </p>
+
+  <div class="details">
+    <div class="detail">
+      <strong>30 Minutes</strong>
+      Prep Time
+    </div>
+
+    <div class="detail">
+      <strong>15 Minutes</strong>
+      Cook Time
+    </div>
+
+    <div class="detail">
+      <strong>45 Minutes</strong>
+      Total Time
+    </div>
+
+    <div class="detail">
+      <strong>4</strong>
+      Servings
+    </div>
+  </div>
+
+  <section class="recipe-section">
+    <h2>Ingredients</h2>
+
+    <h3>For the Filling</h3>
+    <ul>
+      <li>250 g ground chicken or pork</li>
+      <li>1 cup finely chopped cabbage</li>
+      <li>2 spring onions, chopped</li>
+      <li>1 teaspoon grated ginger</li>
+      <li>2 garlic cloves, minced</li>
+      <li>1 tablespoon soy sauce</li>
+      <li>1 teaspoon sesame oil</li>
+      <li>½ teaspoon white pepper</li>
+      <li>Salt to taste</li>
+    </ul>
+
+    <h3>For the Dumplings</h3>
+    <ul>
+      <li>20 round dumpling wrappers</li>
+      <li>Water for sealing the wrappers</li>
+      <li>Oil for lightly greasing the steamer</li>
+    </ul>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Step-by-Step Instructions</h2>
+
+    <ol>
+      <li>
+        Place the ground chicken or pork in a mixing bowl.
+      </li>
+
+      <li>
+        Add cabbage, spring onions, ginger, garlic,
+        soy sauce, sesame oil, white pepper and salt.
+      </li>
+
+      <li>
+        Mix all the filling ingredients thoroughly.
+      </li>
+
+      <li>
+        Place one dumpling wrapper in your palm.
+        Add approximately one teaspoon of filling
+        to the centre.
+      </li>
+
+      <li>
+        Wet the edges of the wrapper with a little water.
+        Fold and press the edges together to seal.
+      </li>
+
+      <li>
+        Repeat with the remaining wrappers and filling.
+      </li>
+
+      <li>
+        Bring water to a boil in a steamer.
+        Lightly grease the steamer basket or line it
+        with baking paper with holes.
+      </li>
+
+      <li>
+        Arrange the dumplings with space between them.
+        Steam for approximately 10–15 minutes,
+        until the filling is fully cooked.
+      </li>
+
+      <li>
+        Serve hot with soy sauce or your favourite
+        dipping sauce.
+      </li>
+    </ol>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Nutrition Information</h2>
+
+    <p>Approximate values per serving:</p>
+
+    <div class="nutrition">
+      <div><strong>280</strong><br>Calories</div>
+      <div><strong>18g</strong><br>Protein</div>
+      <div><strong>30g</strong><br>Carbs</div>
+      <div><strong>10g</strong><br>Fat</div>
+    </div>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Serving Suggestions</h2>
+
+    <p>
+      Enjoy your dim sum with soy sauce, chilli oil,
+      spring onions and a warm cup of Chinese tea.
+    </p>
+  </section>
+
+  <div class="buttons">
+    <button onclick="window.print()">
+      Print / Save as PDF
+    </button>
+
+    <button onclick="window.location.href='../index.html'">
+      Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WILD SAPORIA | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
