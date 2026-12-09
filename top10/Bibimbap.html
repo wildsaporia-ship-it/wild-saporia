@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korean Bibimbap Recipe | WILD SAPORIA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      color: #f5c542;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin: 25px 0 10px;
+    }
+
+    .intro {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .detail {
+      background: white;
+      padding: 18px 10px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 3px solid #f5c542;
+    }
+
+    .detail strong {
+      display: block;
+    }
+
+    .recipe-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f5c542;
+      padding-bottom: 7px;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .nutrition {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nutrition div {
+      background: #f5f1e6;
+      padding: 15px 5px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #031f18;
+      color: #f5c542;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #164b38;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 29px; }
+
+      .details, .nutrition {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      header, footer, .buttons {
+        display: none;
+      }
+
+      body { background: white; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>WILD SAPORIA</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=85"
+      alt="Korean Bibimbap rice bowl with colourful vegetables">
+  </div>
+
+  <h1>Traditional Korean Bibimbap</h1>
+
+  <p class="intro">
+    Discover Bibimbap, one of South Korea's most
+    colourful and popular rice dishes. This delicious
+    bowl combines warm rice, fresh vegetables,
+    savoury beef and a spicy gochujang sauce.
+    Mix everything together and enjoy!
+  </p>
+
+  <div class="details">
+    <div class="detail">
+      <strong>25 Minutes</strong>
+      Prep Time
+    </div>
+
+    <div class="detail">
+      <strong>20 Minutes</strong>
+      Cook Time
+    </div>
+
+    <div class="detail">
+      <strong>45 Minutes</strong>
+      Total Time
+    </div>
+
+    <div class="detail">
+      <strong>2</strong>
+      Servings
+    </div>
+  </div>
+
+  <section class="recipe-section">
+    <h2>Ingredients</h2>
+
+    <h3>For the Rice Bowl</h3>
+    <ul>
+      <li>2 cups cooked white rice</li>
+      <li>150 g thinly sliced beef</li>
+      <li>1 carrot, cut into thin strips</li>
+      <li>1 cup spinach</li>
+      <li>1 cup bean sprouts</li>
+      <li>1 small zucchini, cut into strips</li>
+      <li>100 g mushrooms, sliced</li>
+      <li>2 eggs</li>
+      <li>2 teaspoons sesame oil</li>
+      <li>1 tablespoon soy sauce</li>
+      <li>2 teaspoons vegetable oil</li>
+      <li>1 teaspoon sesame seeds</li>
+    </ul>
+
+    <h3>For the Bibimbap Sauce</h3>
+    <ul>
+      <li>2 tablespoons gochujang (Korean chilli paste)</li>
+      <li>1 teaspoon sesame oil</li>
+      <li>1 teaspoon soy sauce</li>
+      <li>1 teaspoon sugar or honey</li>
+      <li>1 teaspoon water</li>
+    </ul>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Step-by-Step Instructions</h2>
+
+    <h3>1. Prepare the Vegetables</h3>
+    <ol>
+      <li>Wash and cut the carrot, zucchini and mushrooms into thin strips.</li>
+      <li>Blanch the spinach briefly in boiling water, drain and season lightly.</li>
+      <li>Cook the bean sprouts in boiling water until tender, then drain.</li>
+      <li>Lightly stir-fry the carrot, zucchini and mushrooms separately with a little oil.</li>
+    </ol>
+
+    <h3>2. Cook the Beef</h3>
+    <ol>
+      <li>Place the sliced beef in a bowl.</li>
+      <li>Add soy sauce and a little sesame oil.</li>
+      <li>Mix well and cook in a hot frying pan until fully cooked.</li>
+    </ol>
+
+    <h3>3. Prepare the Sauce</h3>
+    <ol>
+      <li>Combine gochujang, sesame oil, soy sauce and sugar in a small bowl.</li>
+      <li>Add water and mix until smooth.</li>
+      <li>Adjust the seasoning to your preferred taste.</li>
+    </ol>
+
+    <h3>4. Cook the Eggs</h3>
+    <ol>
+      <li>Heat a little oil in a frying pan.</li>
+      <li>Fry the eggs to your preferred doneness.</li>
+    </ol>
+
+    <h3>5. Assemble the Bibimbap</h3>
+    <ol>
+      <li>Divide the warm rice between two serving bowls.</li>
+      <li>Arrange the cooked vegetables and beef neatly over the rice.</li>
+      <li>Place one fried egg on top of each bowl.</li>
+      <li>Add the Bibimbap sauce and sprinkle with sesame seeds.</li>
+      <li>Mix everything together before eating.</li>
+    </ol>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Nutrition Information</h2>
+
+    <p>Approximate values per serving:</p>
+
+    <div class="nutrition">
+      <div><strong>550</strong><br>Calories</div>
+      <div><strong>28g</strong><br>Protein</div>
+      <div><strong>65g</strong><br>Carbs</div>
+      <div><strong>20g</strong><br>Fat</div>
+    </div>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Serving Suggestions</h2>
+
+    <p>
+      Serve Bibimbap warm with extra gochujang sauce,
+      kimchi or a light Korean vegetable side dish.
+      Mix the ingredients thoroughly so every bite
+      has a balance of flavours.
+    </p>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Cooking Tips</h2>
+
+    <ul>
+      <li>Prepare and cook vegetables separately to keep their colours bright.</li>
+      <li>Use warm freshly cooked rice for the best texture.</li>
+      <li>Adjust the gochujang sauce depending on your spice preference.</li>
+      <li>You can replace beef with chicken, tofu or mushrooms.</li>
+    </ul>
+  </section>
+
+  <div class="buttons">
+    <button onclick="window.print()">
+      Print / Save as PDF
+    </button>
+
+    <button onclick="window.location.href='../index.html'">
+      Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WILD SAPORIA | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
