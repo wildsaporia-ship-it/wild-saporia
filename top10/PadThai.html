@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentic Pad Thai Recipe | WILD SAPORIA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      color: #f5c542;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin: 25px 0 10px;
+    }
+
+    .intro {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .detail {
+      background: white;
+      padding: 18px 10px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 3px solid #f5c542;
+    }
+
+    .detail strong {
+      display: block;
+    }
+
+    .recipe-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f5c542;
+      padding-bottom: 7px;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .nutrition {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nutrition div {
+      background: #f5f1e6;
+      padding: 15px 5px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #031f18;
+      color: #f5c542;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #164b38;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 29px; }
+
+      .details, .nutrition {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      header, footer, .buttons {
+        display: none;
+      }
+
+      body { background: white; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>WILD SAPORIA</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=1200&q=85"
+      alt="Thai Pad Thai noodles with vegetables and peanuts">
+  </div>
+
+  <h1>Authentic Thai Pad Thai</h1>
+
+  <p class="intro">
+    Discover one of Thailand's most loved street-food dishes.
+    Pad Thai combines stir-fried rice noodles, fresh vegetables,
+    a delicious sweet and sour sauce, and crunchy peanuts.
+    A colourful and flavourful meal you can make at home!
+  </p>
+
+  <div class="details">
+    <div class="detail">
+      <strong>20 Minutes</strong>
+      Prep Time
+    </div>
+
+    <div class="detail">
+      <strong>15 Minutes</strong>
+      Cook Time
+    </div>
+
+    <div class="detail">
+      <strong>35 Minutes</strong>
+      Total Time
+    </div>
+
+    <div class="detail">
+      <strong>2</strong>
+      Servings
+    </div>
+  </div>
+
+  <section class="recipe-section">
+    <h2>Ingredients</h2>
+
+    <h3>For the Noodles</h3>
+    <ul>
+      <li>150 g flat rice noodles</li>
+      <li>150 g peeled shrimp or sliced chicken</li>
+      <li>1 egg</li>
+      <li>1 cup bean sprouts</li>
+      <li>2 spring onions, chopped</li>
+      <li>2 garlic cloves, minced</li>
+      <li>2 tablespoons vegetable oil</li>
+      <li>¼ cup crushed roasted peanuts</li>
+      <li>1 lime, cut into wedges</li>
+    </ul>
+
+    <h3>For the Pad Thai Sauce</h3>
+    <ul>
+      <li>2 tablespoons tamarind paste</li>
+      <li>1 tablespoon fish sauce</li>
+      <li>1 tablespoon brown sugar</li>
+      <li>1 tablespoon soy sauce</li>
+      <li>½ teaspoon chilli flakes (optional)</li>
+    </ul>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Step-by-Step Instructions</h2>
+
+    <ol>
+      <li>
+        Soak the rice noodles in warm water according
+        to the packet instructions until soft but still firm.
+        Drain and set aside.
+      </li>
+
+      <li>
+        In a small bowl, mix tamarind paste, fish sauce,
+        brown sugar, soy sauce and chilli flakes.
+        Stir until the sugar dissolves.
+      </li>
+
+      <li>
+        Heat vegetable oil in a large wok or frying pan
+        over medium-high heat.
+      </li>
+
+      <li>
+        Add garlic and stir-fry briefly until fragrant.
+        Add shrimp or chicken and cook thoroughly.
+      </li>
+
+      <li>
+        Push the ingredients to one side.
+        Crack the egg into the pan and scramble it.
+      </li>
+
+      <li>
+        Add the drained noodles and prepared sauce.
+        Toss everything together until the noodles
+        are evenly coated.
+      </li>
+
+      <li>
+        Add bean sprouts and spring onions.
+        Stir-fry briefly until just tender.
+      </li>
+
+      <li>
+        Divide the Pad Thai between serving plates.
+        Top with crushed peanuts and serve with lime wedges.
+      </li>
+    </ol>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Nutrition Information</h2>
+
+    <p>Approximate values per serving:</p>
+
+    <div class="nutrition">
+      <div><strong>450</strong><br>Calories</div>
+      <div><strong>22g</strong><br>Protein</div>
+      <div><strong>58g</strong><br>Carbs</div>
+      <div><strong>15g</strong><br>Fat</div>
+    </div>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Serving Suggestions</h2>
+
+    <p>
+      Serve Pad Thai hot with extra lime wedges,
+      crushed peanuts, fresh bean sprouts and
+      a little chilli for extra flavour.
+    </p>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Cooking Tips</h2>
+
+    <ul>
+      <li>Do not over-soak the rice noodles; they should remain firm before stir-frying.</li>
+      <li>Prepare all ingredients before heating the wok.</li>
+      <li>Cook chicken or shrimp fully before serving.</li>
+      <li>Adjust the sauce to balance sweet, sour and salty flavours.</li>
+    </ul>
+  </section>
+
+  <div class="buttons">
+    <button onclick="window.print()">
+      Print / Save as PDF
+    </button>
+
+    <button onclick="window.location.href='../index.html'">
+      Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WILD SAPORIA | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
