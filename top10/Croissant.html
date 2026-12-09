@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>French Croissant Recipe | WILD SAPORIA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #031f18;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #031f18;
+      color: #f5c542;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #faf8f1;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin: 25px 0 10px;
+    }
+
+    .intro {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .detail {
+      background: white;
+      padding: 18px 10px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 3px solid #f5c542;
+    }
+
+    .detail strong {
+      display: block;
+    }
+
+    .recipe-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f5c542;
+      padding-bottom: 7px;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .nutrition {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nutrition div {
+      background: #f5f1e6;
+      padding: 15px 5px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #031f18;
+      color: #f5c542;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #164b38;
+    }
+
+    footer {
+      background: #031f18;
+      color: #faf8f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 29px; }
+
+      .details, .nutrition {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      header, footer, .buttons {
+        display: none;
+      }
+
+      body { background: white; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>WILD SAPORIA</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=85"
+      alt="Golden buttery French croissants">
+  </div>
+
+  <h1>Classic French Croissants</h1>
+
+  <p class="intro">
+    Enjoy the taste of France with these golden,
+    buttery croissants. Their crisp outer layers
+    and soft, delicate centre make them a favourite
+    for breakfast and afternoon treats.
+  </p>
+
+  <div class="details">
+    <div class="detail">
+      <strong>40 Minutes</strong>
+      Prep Time
+    </div>
+
+    <div class="detail">
+      <strong>20 Minutes</strong>
+      Cook Time
+    </div>
+
+    <div class="detail">
+      <strong>3 Hours</strong>
+      Total Time
+    </div>
+
+    <div class="detail">
+      <strong>8</strong>
+      Servings
+    </div>
+  </div>
+
+  <section class="recipe-section">
+    <h2>Ingredients</h2>
+
+    <ul>
+      <li>3 cups (375 g) all-purpose flour</li>
+      <li>¼ cup (50 g) sugar</li>
+      <li>2 teaspoons instant yeast</li>
+      <li>1 teaspoon salt</li>
+      <li>¾ cup (180 ml) warm milk</li>
+      <li>2 tablespoons softened butter</li>
+      <li>200 g cold unsalted butter for layering</li>
+      <li>1 egg for egg wash</li>
+      <li>1 tablespoon milk for egg wash</li>
+    </ul>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Step-by-Step Instructions</h2>
+
+    <ol>
+      <li>
+        In a large bowl, combine flour, sugar,
+        instant yeast and salt.
+      </li>
+
+      <li>
+        Add warm milk and softened butter.
+        Mix until a dough forms.
+      </li>
+
+      <li>
+        Knead the dough for approximately
+        8–10 minutes until smooth.
+      </li>
+
+      <li>
+        Cover and refrigerate the dough for
+        about 30 minutes.
+      </li>
+
+      <li>
+        Place the cold butter between two sheets
+        of baking paper. Roll it into a flat square.
+      </li>
+
+      <li>
+        Roll out the chilled dough into a rectangle.
+        Place the butter in the centre and fold
+        the dough over it to seal.
+      </li>
+
+      <li>
+        Roll the dough into a long rectangle.
+        Fold it into thirds, wrap and refrigerate
+        for 20 minutes. Repeat this folding process
+        two more times, chilling between folds.
+      </li>
+
+      <li>
+        Roll the dough into a large rectangle
+        and cut it into long triangles.
+      </li>
+
+      <li>
+        Roll each triangle from the wide end
+        towards the tip to form a croissant shape.
+      </li>
+
+      <li>
+        Place on a lined baking tray and allow
+        to rise in a warm place until noticeably
+        puffy, approximately 1–2 hours.
+      </li>
+
+      <li>
+        Preheat the oven to 200°C.
+        Brush the croissants gently with
+        beaten egg mixed with milk.
+      </li>
+
+      <li>
+        Bake for approximately 15–20 minutes
+        until golden brown and cooked through.
+        Cool slightly before serving.
+      </li>
+    </ol>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Nutrition Information</h2>
+
+    <p>Approximate values per croissant:</p>
+
+    <div class="nutrition">
+      <div><strong>300</strong><br>Calories</div>
+      <div><strong>6g</strong><br>Protein</div>
+      <div><strong>35g</strong><br>Carbs</div>
+      <div><strong>16g</strong><br>Fat</div>
+    </div>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Serving Suggestions</h2>
+
+    <p>
+      Serve warm croissants with butter, jam,
+      honey or chocolate spread. They also pair
+      beautifully with coffee or tea.
+    </p>
+  </section>
+
+  <section class="recipe-section">
+    <h2>Baking Tips</h2>
+
+    <ul>
+      <li>Keep the butter cold while preparing the layers.</li>
+      <li>Chill the dough between folds to prevent the butter from melting.</li>
+      <li>Allow enough time for the croissants to rise before baking.</li>
+      <li>Do not open the oven frequently while baking.</li>
+    </ul>
+  </section>
+
+  <div class="buttons">
+    <button onclick="window.print()">
+      Print / Save as PDF
+    </button>
+
+    <button onclick="window.location.href='../index.html'">
+      Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WILD SAPORIA | A WORLD OF FLAVORS</p>
+</footer>
+
+</body>
+</html>
