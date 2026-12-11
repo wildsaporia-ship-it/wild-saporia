@@ -1,0 +1,288 @@
+{
+  "source": "Wikimedia Commons",
+  "license_filter": "CC0, public domain, CC BY, CC BY-SA and GFDL only; non-commercial and no-derivatives excluded",
+  "countries": [
+    {
+      "country": "kazakhstan",
+      "region": "central-asia",
+      "candidates": 6,
+      "images_added": 0,
+      "skipped": [
+        {
+          "dish": "Beshbarmak",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kazy",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kuyrdak",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Baursak",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kazakh Plov",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Shelpek",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "kyrgyzstan",
+      "region": "central-asia",
+      "candidates": 6,
+      "images_added": 0,
+      "skipped": [
+        {
+          "dish": "Beshbarmak",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kyrgyz Lagman",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kyrgyz Manty",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Samsa",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kuurdak",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Boorsok",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "tajikistan",
+      "region": "central-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "turkmenistan",
+      "region": "central-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "uzbekistan",
+      "region": "central-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "armenia",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "azerbaijan",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "bahrain",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "cyprus",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "georgia",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "iraq",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "israel",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "jordan",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "kuwait",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "lebanon",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "oman",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "palestine",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "qatar",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "saudi-arabia",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "syria",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "turkiye",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "united-arab-emirates",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "yemen",
+      "region": "west-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    },
+    {
+      "country": "russia",
+      "region": "north-asia",
+      "candidates": 0,
+      "images_added": 0,
+      "skipped": []
+    }
+  ],
+  "images_added": 0,
+  "recipes_without_verified_image": [
+    {
+      "country": "kazakhstan",
+      "dish": "Beshbarmak",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kazakhstan",
+      "dish": "Kazy",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kazakhstan",
+      "dish": "Kuyrdak",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kazakhstan",
+      "dish": "Baursak",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kazakhstan",
+      "dish": "Kazakh Plov",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kazakhstan",
+      "dish": "Shelpek",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Beshbarmak",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Kyrgyz Lagman",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Kyrgyz Manty",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Samsa",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Kuurdak",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Boorsok",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    }
+  ],
+  "recipes_without_verified_image_count": 12
+}
