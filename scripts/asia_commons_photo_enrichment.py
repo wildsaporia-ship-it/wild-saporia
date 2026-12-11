@@ -9,7 +9,7 @@ UA="WildSaporiaPhotoEnrichment/1.0 (https://wildsaporia-ship-it.github.io/wild-s
 REGIONS=("central-asia","west-asia","north-asia")
 ALIASES={
 "kazakhstan":["Kazakhstan","Kazakh"],"kyrgyzstan":["Kyrgyzstan","Kyrgyz"],"tajikistan":["Tajikistan","Tajik"],
-"turkmenistan":["Turkmenistan","Turkmen"],"uzbekistan":["Uzbekistan","Uzbek"],"russia":["Russia","Russian","Siberia","Siberian"],
+"turkmenistan":["Turkmenistan","Turkmen"],"uzbekistan":["Uzbekistan","Uzbek"],"russia":["Russia","Russian","Siberia","Siberian","Buryatia","Buryat"],
 "armenia":["Armenia","Armenian"],"azerbaijan":["Azerbaijan","Azerbaijani"],"bahrain":["Bahrain","Bahraini"],
 "cyprus":["Cyprus","Cypriot"],"georgia":["Georgia","Georgian"],"iraq":["Iraq","Iraqi"],"israel":["Israel","Israeli"],
 "jordan":["Jordan","Jordanian"],"kuwait":["Kuwait","Kuwaiti"],"lebanon":["Lebanon","Lebanese"],"oman":["Oman","Omani"],
@@ -37,8 +37,7 @@ SYNONYMS={
 "khanfaroush":["Khanfaroosh","Bahraini cake","Khanfaroush"],
 "muhammar":["Bahraini sweet rice","Muhamar","Muhammar"],
 "salona-dajaj":["Chicken salona","Salona dajaj","Salona"],
-"afel ia":["Afelia","Cypriot pork afelia"],
-"afel ia":["Afelia","Cypriot afelia"],
+"afelia":["Afelia","Cypriot pork afelia","Cypriot afelia"],
 "kolokotes":["Kolokotes pumpkin pastry","Kolokotes"],
 "ofto-kleftiko":["Cypriot kleftiko","Kleftiko","Ofto kleftiko"],
 "kubbat-mosul":["Kibbeh Mosul","Mosul kubba","Kubbat Mosul"],
@@ -117,7 +116,7 @@ def score(dish,country,page):
   value=0
   if len(tokens)==1:
    if titles and (tokens[0] not in GENERIC or cm):value=7 if cm else (4 if tokens[0] not in GENERIC else 0)
-  elif len(matches)==len(tokens):value=8 if cm else 6
+  elif len(matches)==len(tokens):value=8 if cm else (4 if all(x not in GENERIC for x in tokens) else 0)
   elif titles and cm and matches:value=6
   elif len(matches)>=2 and cm:value=5
   best=max(best,value)
