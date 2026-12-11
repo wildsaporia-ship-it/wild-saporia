@@ -102,6 +102,7 @@ nav a:hover {
 }
 
 .hero {
+  position:relative;
   min-height:590px;
   display:flex;
   align-items:center;
@@ -109,12 +110,25 @@ nav a:hover {
   color:white;
   background:
     linear-gradient(90deg,rgba(3,31,24,.93),rgba(3,31,24,.25)),
-    url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_food.JPG/1280px-Italian_food.JPG') center/cover;
+    url('https://images.unsplash.com/photo-1771339140250-7450e666818e?auto=format&fit=crop&w=2000&q=85') center/cover;
 }
 
 .hero-content {
   max-width:650px;
+  position:relative;
+  z-index:1;
 }
+
+.hero-photo-credit {
+  position:absolute;
+  right:22px;
+  bottom:14px;
+  z-index:2;
+  color:rgba(255,255,255,.88);
+  font-size:11px;
+  text-shadow:0 1px 5px rgba(0,0,0,.8);
+}
+.hero-photo-credit a { color:inherit; }
 
 .eyebrow {
   color:var(--gold);
@@ -389,7 +403,7 @@ footer h2 {
   }
 }
 </style>
-<link rel="icon" type="image/svg+xml" href="/wild-saporia/favicon.svg"><meta name="theme-color" content="#031f18"><meta property="og:type" content="website"><meta property="og:site_name" content="Wild Saporia"><meta property="og:title" content="Wild Saporia | Discover Food from Around the World"><meta property="og:description" content="Explore food cultures, traditional dishes and practical home-cooking recipes from around the world."><meta property="og:url" content="https://wildsaporia-ship-it.github.io/wild-saporia/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Wild Saporia | Discover Food from Around the World"><meta name="twitter:description" content="Explore food cultures, traditional dishes and practical home-cooking recipes from around the world."></head>
+<link rel="icon" type="image/svg+xml" href="/wild-saporia/favicon.svg"><meta name="theme-color" content="#031f18"><meta property="og:type" content="website"><meta property="og:image" content="https://images.unsplash.com/photo-1771339140250-7450e666818e?auto=format&fit=crop&w=2000&q=85"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="Wild Saporia"><meta property="og:title" content="Wild Saporia | Discover Food from Around the World"><meta property="og:description" content="Explore food cultures, traditional dishes and practical home-cooking recipes from around the world."><meta property="og:url" content="https://wildsaporia-ship-it.github.io/wild-saporia/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Wild Saporia | Discover Food from Around the World"><meta name="twitter:description" content="Explore food cultures, traditional dishes and practical home-cooking recipes from around the world."></head>
 
 <body>
 
@@ -421,6 +435,7 @@ footer h2 {
     <p>Explore delicious recipes, discover beautiful food traditions and bring inspiration to your kitchen.</p>
     <a class="btn" href="#recipes">EXPLORE RECIPES</a>
   </div>
+  <div class="hero-photo-credit">Photo by <a href="https://unsplash.com/photos/a-table-laden-with-food-and-drinks-ifYlaW32DTU" target="_blank" rel="noopener noreferrer">wang binghua on Unsplash</a></div>
 </div>
 
 <!-- 2. TOP 10 FAMOUS FOODS -->
