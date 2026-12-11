@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   enrich:
@@ -23,9 +22,7 @@ jobs:
           fetch-depth: 0
       - name: Run licensed image discovery and enrichment
         run: python3 scripts/asia_commons_photo_enrichment.py
-      - name: Open a reviewable pull request
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push the generated audit and image changes for review
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No verified image changes or report updates."
@@ -38,6 +35,4 @@ jobs:
           git add -A
           git commit -m "Add verified Wikimedia Commons food photos to Asian recipes"
           git push origin "$BRANCH"
-          gh pr create --base main --head "$BRANCH" \
-            --title "Add verified licensed photos to Central, West and North Asian recipes" \
-            --body "Adds only dish-matched Wikimedia Commons images with commercial-use-compatible licenses, visible attribution and license links. Uncertain matches are skipped and listed in reports/asia-photo-enrichment.json."
+          echo "Review branch created: $BRANCH"
