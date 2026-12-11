@@ -20,6 +20,8 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - name: Validate enrichment script syntax
+        run: python3 -m py_compile scripts/asia_commons_photo_enrichment.py
       - name: Run licensed image discovery and enrichment
         run: python3 scripts/asia_commons_photo_enrichment.py
       - name: Push the generated audit and image changes for review

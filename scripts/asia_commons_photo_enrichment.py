@@ -90,7 +90,7 @@ def commons_files(dish,country):
  terms=list(dict.fromkeys([core]+SYNONYMS.get(slug(core),[])))[:4]
  last=[]
  for term in terms:
-  for alias in aliases[:2]+[""]:
+  for alias in [aliases[0],""]:
    q='"'+term.replace('"',"")+'"'+((" "+alias) if alias else "")
    try:
     data=api({"action":"query","generator":"search","gsrsearch":q,"gsrnamespace":6,"gsrlimit":20,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200,"format":"json","formatversion":2})
@@ -196,6 +196,10 @@ def update_hub(doc,photos):
   doc=add_css(doc);first=next(iter(photos.values()))
   tag='<meta property="og:image" content="'+html.escape(first["url"],quote=True)+'">'
   doc=re.sub(r'<meta\s+property=["\']og:image["\'][^>]*>',tag,doc,count=1,flags=re.I) if re.search(r'property=["\']og:image["\']',doc,re.I) else doc.replace("</head>",tag+"</head>",1)
+  alt='<meta property="og:image:alt" content="'+html.escape(first["alt"],quote=True)+'">'
+  doc=re.sub(r'<meta\s+property=["\']og:image:alt["\'][^>]*>',alt,doc,count=1,flags=re.I) if re.search(r'property=["\']og:image:alt["\']',doc,re.I) else doc.replace("</head>",alt+"</head>",1)
+  tw='<meta name="twitter:image" content="'+html.escape(first["url"],quote=True)+'">'
+  doc=re.sub(r'<meta\s+name=["\']twitter:image["\'][^>]*>',tw,doc,count=1,flags=re.I) if re.search(r'name=["\']twitter:image["\']',doc,re.I) else doc.replace("</head>",tw+"</head>",1)
  return doc
 def main():
  report={"source":"Wikimedia Commons","license_filter":"CC0, public domain, CC BY, CC BY-SA and GFDL only; non-commercial and no-derivatives excluded","countries":[],"images_added":0,"existing_images":0,"hub_card_images_added":0,"recipes_without_verified_image":[]}
@@ -224,7 +228,7 @@ def main():
     if re.search(r'url\(\s*["\']?https?://',page,re.I):continue
     if dish:recipes.append({"dish":dish,"href":path.name,"path":path,"html":page})
    result={"country":country,"region":region,"candidates":len(recipes),"existing_images":len(photos),"images_added":0,"hub_card_images_added":0,"skipped":[]}
-   used=set()
+   used={urllib.parse.unquote(p["source"].rsplit("/",1)[-1]).replace("_"," ") for p in photos.values()}
    for recipe in recipes:
     candidates=commons_files(recipe["dish"],country)
     ranked=sorted(((score(recipe["dish"],country,p),p) for p in candidates),key=lambda x:x[0],reverse=True)
