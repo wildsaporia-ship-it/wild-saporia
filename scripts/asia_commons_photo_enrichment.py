@@ -17,7 +17,7 @@ ALIASES={
 "syria":["Syria","Syrian"],"turkiye":["Türkiye","Turkey","Turkish"],"united-arab-emirates":["United Arab Emirates","Emirati","UAE"],
 "yemen":["Yemen","Yemeni"]}
 STOP={"and","the","with","from","traditional","recipe","food","dish","style","home","cooked","cooking","of","in","on","for","kazakh","kyrgyz","tajik","turkmen","uzbek","armenian","azerbaijani","bahraini","cypriot","georgian","iraqi","israeli","jordanian","kuwaiti","lebanese","omani","palestinian","qatari","saudi","syrian","turkish","emirati","yemeni","russian","siberian"}
-GENERIC={"rice","soup","bread","flatbread","salad","curry","dumpling","dumplings","meat","chicken","fish","cake","pastry","plov","pilaf","noodles","stew","porridge","kebab","harissa","manti","manty","samsa","dolma","sarma","khash","machboos","majboos","harees","thareed","tharid","falafel","baklava","kibbeh","maftoul","knafeh","kunafa","mishkak","shuwa","jareesh"}
+GENERIC={"rice","soup","bread","flatbread","salad","curry","dumpling","dumplings","meat","chicken","fish","cake","pastry","plov","pilaf","noodles","stew","porridge","kebab","harissa","manti","manty","samsa","dolma","sarma","khash","machboos","majboos","harees","thareed","tharid","falafel","baklava","kibbeh","maftoul","knafeh","kunafa","mishkak","shuwa","jareesh","shorbat","shorabet","adas","pirozhki","buuz","luqaimat","yabrak","yaprak","mujaddara","mujadara","mujaddarah","tabbouleh","shawarma","kabsa","mandi"}
 SYNONYMS={
 "kazakh-plov":["Kazakh pilaf","Kazakh palaw","plov"],
 "kuyrdak":["Kuurdak","Kuyrdak"],
