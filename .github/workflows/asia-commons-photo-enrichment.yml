@@ -35,7 +35,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BRANCH="auto/asia-commons-images-$GITHUB_RUN_ID"
           git checkout -b "$BRANCH"
-          git add assets/images/asia continents/regions reports/asia-photo-enrichment.json
+          git add -A
           git commit -m "Add verified Wikimedia Commons food photos to Asian recipes"
           git push origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" \

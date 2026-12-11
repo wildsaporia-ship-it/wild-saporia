@@ -17,7 +17,7 @@ ALIASES={
 "syria":["Syria","Syrian"],"turkiye":["Türkiye","Turkey","Turkish"],"united-arab-emirates":["United Arab Emirates","Emirati","UAE"],
 "yemen":["Yemen","Yemeni"]}
 STOP={"and","the","with","from","traditional","recipe","food","dish","style","home","cooked","cooking","of","in","on","for"}
-GENERIC={"rice","soup","bread","flatbread","salad","curry","dumpling","dumplings","meat","chicken","fish","cake","pastry","plov","pilaf","noodles","stew","porridge","kebab"}
+GENERIC={"rice","soup","bread","flatbread","salad","curry","dumpling","dumplings","meat","chicken","fish","cake","pastry","plov","pilaf","noodles","stew","porridge","kebab","harissa","manti","manty","samsa","dolma","sarma","khash"}
 def plain(s):return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",s or ""))).strip()
 def norm(s):
  s=plain(s).lower().translate(str.maketrans({"ı":"i","ş":"s","ğ":"g","ü":"u","ö":"o","ç":"c"}))
