@@ -8,6 +8,16 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://wildsaporia-ship-it.github.io/wild-saporia/">
 <title>WILD SAPORIA | A World of Flavors</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wild Saporia">
+<meta property="og:title" content="Wild Saporia | A World of Flavors">
+<meta property="og:description" content="Explore recipes, food traditions and practical home-cooking inspiration from around the world.">
+<meta property="og:url" content="https://wildsaporia-ship-it.github.io/wild-saporia/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1771339140250-7450e666818e?auto=format&fit=crop&w=2000&q=85">
+<meta property="og:image:alt" content="A table laden with food and drinks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1771339140250-7450e666818e?auto=format&fit=crop&w=2000&q=85">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wildsaporia-ship-it.github.io/wild-saporia/#organization","name":"Wild Saporia","url":"https://wildsaporia-ship-it.github.io/wild-saporia/","email":"wildsaporia@gmail.com"},{"@type":"WebSite","@id":"https://wildsaporia-ship-it.github.io/wild-saporia/#website","name":"Wild Saporia","url":"https://wildsaporia-ship-it.github.io/wild-saporia/","description":"Explore recipes, food traditions and practical home-cooking inspiration from around the world.","inLanguage":"en","publisher":{"@id":"https://wildsaporia-ship-it.github.io/wild-saporia/#organization"}}]}</script>
 <style>
 :root {
   --green: #031f18;
@@ -108,15 +118,15 @@ nav a:hover {
   align-items:center;
   padding:70px 9%;
   color:white;
-  background:
-    linear-gradient(90deg,rgba(3,31,24,.93),rgba(3,31,24,.25)),
-    url('https://images.unsplash.com/photo-1771339140250-7450e666818e?auto=format&fit=crop&w=2000&q=85') center/cover;
+  background:#031f18; overflow:hidden;
 }
 
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,31,24,.93),rgba(3,31,24,.25));z-index:1;pointer-events:none}
 .hero-content {
   max-width:650px;
   position:relative;
-  z-index:1;
+  z-index:2;
 }
 
 .hero-photo-credit {
@@ -429,6 +439,7 @@ footer h2 {
 
 <!-- 1. HOME / HERO -->
 <div class="hero" id="home">
+  <img class="hero-image" src="https://images.unsplash.com/photo-1771339140250-7450e666818e?auto=format&fit=crop&w=2000&q=85" alt="A table laden with food and drinks, photographed for Wild Saporia's global food guide" width="2000" height="1200" fetchpriority="high" decoding="async">
   <div class="hero-content">
     <div class="eyebrow">A WORLD OF FLAVORS</div>
     <h1>Where Every Meal Tells a Story</h1>
