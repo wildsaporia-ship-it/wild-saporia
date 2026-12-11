@@ -9,15 +9,66 @@ UA="WildSaporiaPhotoEnrichment/1.0 (https://wildsaporia-ship-it.github.io/wild-s
 REGIONS=("central-asia","west-asia","north-asia")
 ALIASES={
 "kazakhstan":["Kazakhstan","Kazakh"],"kyrgyzstan":["Kyrgyzstan","Kyrgyz"],"tajikistan":["Tajikistan","Tajik"],
-"turkmenistan":["Turkmenistan","Turkmen"],"uzbekistan":["Uzbekistan","Uzbek"],"russia":["Russia","Russian","Siberia","Siberian"],
+"turkmenistan":["Turkmenistan","Turkmen"],"uzbekistan":["Uzbekistan","Uzbek"],"russia":["Russia","Russian","Siberia","Siberian","Buryatia","Buryat"],
 "armenia":["Armenia","Armenian"],"azerbaijan":["Azerbaijan","Azerbaijani"],"bahrain":["Bahrain","Bahraini"],
 "cyprus":["Cyprus","Cypriot"],"georgia":["Georgia","Georgian"],"iraq":["Iraq","Iraqi"],"israel":["Israel","Israeli"],
 "jordan":["Jordan","Jordanian"],"kuwait":["Kuwait","Kuwaiti"],"lebanon":["Lebanon","Lebanese"],"oman":["Oman","Omani"],
 "palestine":["Palestine","Palestinian"],"qatar":["Qatar","Qatari"],"saudi-arabia":["Saudi Arabia","Saudi"],
 "syria":["Syria","Syrian"],"turkiye":["Türkiye","Turkey","Turkish"],"united-arab-emirates":["United Arab Emirates","Emirati","UAE"],
 "yemen":["Yemen","Yemeni"]}
-STOP={"and","the","with","from","traditional","recipe","food","dish","style","home","cooked","cooking","of","in","on","for"}
-GENERIC={"rice","soup","bread","flatbread","salad","curry","dumpling","dumplings","meat","chicken","fish","cake","pastry","plov","pilaf","noodles","stew","porridge","kebab","harissa","manti","manty","samsa","dolma","sarma","khash"}
+STOP={"and","the","with","from","traditional","recipe","food","dish","style","home","cooked","cooking","of","in","on","for","kazakh","kyrgyz","tajik","turkmen","uzbek","armenian","azerbaijani","bahraini","cypriot","georgian","iraqi","israeli","jordanian","kuwaiti","lebanese","omani","palestinian","qatari","saudi","syrian","turkish","emirati","yemeni","russian","siberian"}
+GENERIC={"rice","soup","bread","flatbread","salad","curry","dumpling","dumplings","meat","chicken","fish","cake","pastry","plov","pilaf","noodles","stew","porridge","kebab","harissa","manti","manty","samsa","dolma","sarma","khash","machboos","majboos","harees","thareed","tharid","falafel","baklava","kibbeh","maftoul","knafeh","kunafa","mishkak","shuwa","jareesh","shorbat","shorabet","adas","pirozhki","buuz","luqaimat","yabrak","yaprak","mujaddara","mujadara","mujaddarah","tabbouleh","shawarma","kabsa","mandi"}
+SYNONYMS={
+"kazakh-plov":["Kazakh pilaf","Kazakh palaw","plov"],
+"kuyrdak":["Kuurdak","Kuyrdak"],
+"boorsok":["Boorsok bread","Boorsok"],
+"kuurdak":["Kuyrdak","Kuurdak"],
+"kyrgyz-lagman":["Lagman","Laghman"],
+"kyrgyz-manty":["Manty","Manti"],
+"shurbo":["Shurpa","Shorba","Shurbo"],
+"dogroma":["Dograma soup","Dograma"],
+"gutap":["Turkmen gutap","Gutap pie","Gutap"],
+"ishlekli":["Ishlekli meat pie","Ishlekli"],
+"pishme":["Pishme sweet","Pişme","Pishme"],
+"turkmen-plov":["Turkmen pilaf","Turkmen palaw","Plov"],
+"achichuk":["Achik-chuchuk","Uzbek tomato salad","Achichuk"],
+"yarpaq-dolma":["Azerbaijani grape-leaf dolma","Yarpaq dolma","Dolma"],
+"bahraini-machboos":["Machboos","Majboos","Bahraini rice"],
+"khanfaroush":["Khanfaroosh","Bahraini cake","Khanfaroush"],
+"muhammar":["Bahraini sweet rice","Muhamar","Muhammar"],
+"salona-dajaj":["Chicken salona","Salona dajaj","Salona"],
+"afelia":["Afelia","Cypriot pork afelia","Cypriot afelia"],
+"kolokotes":["Kolokotes pumpkin pastry","Kolokotes"],
+"ofto-kleftiko":["Cypriot kleftiko","Kleftiko","Ofto kleftiko"],
+"kubbat-mosul":["Kibbeh Mosul","Mosul kubba","Kubbat Mosul"],
+"shorabet-adas":["Shorbat Adas","Shorbet Adas","Jordanian lentil soup"],
+"gers-ogaily":["Gers Ogaili","Kuwaiti saffron cake","Gers Ogaily"],
+"jireesh":["Jareesh","Kuwaiti cracked wheat","Jireesh"],
+"margoog":["Marqooq","Marqouq","Margoog"],
+"mutabbaq-samak":["Kuwaiti fish rice","Mutabbaq Samak"],
+"kibbeh-bil-sayniyeh":["Baked kibbeh","Kibbeh bil sayniyeh"],
+"mashuai":["Omani kingfish","Mashuai"],
+"mishkak":["Omani grilled skewers","Mishkak"],
+"omani-majboos":["Omani rice","Majboos","Machboos"],
+"omani-shuwa":["Omani Shuwa","Shuwa"],
+"knafeh-nabulsi":["Nabulsi knafeh","Nabulsi kunafa","Knafeh"],
+"maftoul":["Palestinian couscous","Maftoul"],
+"sumagiyyeh":["Gaza sumac stew","Sumac stew","Sumagiyyeh"],
+"luqaimat":["Luqaimat dessert","Luqaimat"],
+"qatari-machboos":["Qatari rice","Machboos","Majboos"],
+"thareed":["Tharid","Thareed"],
+"jareesh":["Saudi cracked wheat","Jareesh"],
+"klija":["Kleicha","Qassim date cookies","Klija"],
+"marqooq":["Marqouq","Saudi flatbread stew","Marqooq"],
+"saudi-kabsa":["Saudi kabsa","Chicken kabsa","Kabsa"],
+"yabrak":["Yaprak","Stuffed vine leaves","Yabrak"],
+"emirati-harees":["Harees","Emirati harees"],
+"emirati-machboos":["Emirati rice","Machboos","Majboos"],
+"regag-bread":["Rigag","Emirati regag","Regag"],
+"saltah":["Yemeni saltah","Salta","Saltah"],
+"buryat-buuz":["Buryat dumplings","Buuz","Buryat buuz"],
+"siberian-pirozhki":["Pirozhki","Piroshki","Siberian pirozhki"]
+}
 def plain(s):return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",s or ""))).strip()
 def norm(s):
  s=plain(s).lower().translate(str.maketrans({"ı":"i","ş":"s","ğ":"g","ü":"u","ö":"o","ç":"c"}))
@@ -36,33 +87,40 @@ def allowed(lic):
 def commons_files(dish,country):
  aliases=ALIASES.get(country,[country.replace("-"," ")])
  core=dish.split("(")[0].strip()
- queries=['"'+core.replace('"',"")+'" '+aliases[0],'"'+core.replace('"',"")+'"']
+ terms=list(dict.fromkeys([core]+SYNONYMS.get(slug(core),[])))[:4]
  last=[]
- for q in queries:
-  try:
-   data=api({"action":"query","generator":"search","gsrsearch":q,"gsrnamespace":6,"gsrlimit":20,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200,"format":"json","formatversion":2})
-   pages=data.get("query",{}).get("pages",[])
-   pages=pages if isinstance(pages,list) else list(pages.values())
-   last=pages
-   if any(score(dish,country,p)>=4 for p in pages):return pages
-  except Exception as e:print("Commons search failed:",country,dish,str(e))
-  time.sleep(.15)
+ for term in terms:
+  for alias in [aliases[0],""]:
+   q='"'+term.replace('"',"")+'"'+((" "+alias) if alias else "")
+   try:
+    data=api({"action":"query","generator":"search","gsrsearch":q,"gsrnamespace":6,"gsrlimit":20,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200,"format":"json","formatversion":2})
+    pages=data.get("query",{}).get("pages",[])
+    pages=pages if isinstance(pages,list) else list(pages.values())
+    last=pages
+    if any(score(dish,country,p)>=4 for p in pages):return pages
+   except Exception as e:print("Commons search failed:",country,dish,str(e))
+   time.sleep(.12)
  return last
 def score(dish,country,page):
  info=(page.get("imageinfo") or [{}])[0];meta=info.get("extmetadata",{})
  combined=norm(page.get("title","")+" "+val(meta,"ImageDescription"));title=norm(page.get("title",""))
  aliases=ALIASES.get(country,[country.replace("-"," ")])
  cm=any(norm(a) in combined for a in aliases)
- tokens=[x for x in norm(dish.split("(")[0]).split() if x not in STOP and len(x)>2]
- if not tokens:return 0
- matches=[x for x in tokens if x in combined];titles=[x for x in tokens if x in title]
- if len(tokens)==1:
-  if not titles or (tokens[0] in GENERIC and not cm):return 0
-  return 7 if cm else (4 if tokens[0] not in GENERIC else 0)
- if len(matches)==len(tokens):return 8 if cm else 6
- if titles and cm and matches:return 6
- if len(matches)>=2 and cm:return 5
- return 0
+ core=dish.split("(")[0].strip()
+ terms=[core]+SYNONYMS.get(slug(core),[])
+ best=0
+ for term in terms:
+  tokens=[x for x in norm(term).split() if x not in STOP and len(x)>2]
+  if not tokens:continue
+  matches=[x for x in tokens if x in combined];titles=[x for x in tokens if x in title]
+  value=0
+  if len(tokens)==1:
+   if titles and (tokens[0] not in GENERIC or cm):value=7 if cm else (4 if tokens[0] not in GENERIC else 0)
+  elif len(matches)==len(tokens):value=8 if cm else (4 if all(x not in GENERIC for x in tokens) else 0)
+  elif titles and cm and matches:value=6
+  elif len(matches)>=2 and cm:value=5
+  best=max(best,value)
+ return best
 def fetch_photo(page,country,recipe_path,dish):
  info=(page.get("imageinfo") or [{}])[0];meta=info.get("extmetadata",{})
  lic=val(meta,"LicenseShortName")
@@ -123,21 +181,28 @@ def update_recipe(doc,p):
    doc=doc[:m.start()]+m.group(1)+json.dumps(d,ensure_ascii=False,separators=(",",":"))+m.group(3)+doc[m.end():];break
  return doc
 def update_hub(doc,photos):
+ by_stem={slug(Path(name).stem):photo for name,photo in photos.items()}
  def replace_section(m):
-  sec=m.group(0);link=re.search(r'<a\b[^>]*href=["\']([^"\']+\.html)["\'][^>]*>',sec,re.I)
-  if not link:return sec
-  href=Path(urllib.parse.unquote(link.group(1))).name;p=photos.get(href)
-  if not p or "recipe-card-photo" in sec:return sec
-  h2=re.search(r'</h2>',sec,re.I)
-  return sec[:h2.end()]+"\n"+figure(p,"recipe-card-photo")+sec[h2.end():] if h2 else sec
+  sec=m.group(0)
+  if "recipe-card-photo" in sec:return sec
+  h2=re.search(r'<h2[^>]*>([\s\S]*?)</h2>',sec,re.I)
+  if not h2:return sec
+  key=slug(plain(h2.group(1)).split("(")[0])
+  photo=by_stem.get(key)
+  if not photo:return sec
+  return sec[:h2.end()]+"\n"+figure(photo,"recipe-card-photo")+sec[h2.end():]
  doc=re.sub(r'<section\b[^>]*class=["\'][^"\']*\brecipe\b[^"\']*["\'][^>]*>[\s\S]*?</section>',replace_section,doc,flags=re.I)
  if photos:
   doc=add_css(doc);first=next(iter(photos.values()))
   tag='<meta property="og:image" content="'+html.escape(first["url"],quote=True)+'">'
   doc=re.sub(r'<meta\s+property=["\']og:image["\'][^>]*>',tag,doc,count=1,flags=re.I) if re.search(r'property=["\']og:image["\']',doc,re.I) else doc.replace("</head>",tag+"</head>",1)
+  alt='<meta property="og:image:alt" content="'+html.escape(first["alt"],quote=True)+'">'
+  doc=re.sub(r'<meta\s+property=["\']og:image:alt["\'][^>]*>',alt,doc,count=1,flags=re.I) if re.search(r'property=["\']og:image:alt["\']',doc,re.I) else doc.replace("</head>",alt+"</head>",1)
+  tw='<meta name="twitter:image" content="'+html.escape(first["url"],quote=True)+'">'
+  doc=re.sub(r'<meta\s+name=["\']twitter:image["\'][^>]*>',tw,doc,count=1,flags=re.I) if re.search(r'name=["\']twitter:image["\']',doc,re.I) else doc.replace("</head>",tw+"</head>",1)
  return doc
 def main():
- report={"source":"Wikimedia Commons","license_filter":"CC0, public domain, CC BY, CC BY-SA and GFDL only; non-commercial and no-derivatives excluded","countries":[],"images_added":0,"recipes_without_verified_image":[]}
+ report={"source":"Wikimedia Commons","license_filter":"CC0, public domain, CC BY, CC BY-SA and GFDL only; non-commercial and no-derivatives excluded","countries":[],"images_added":0,"existing_images":0,"hub_card_images_added":0,"recipes_without_verified_image":[]}
  for region in REGIONS:
   root=ROOT/"continents"/"regions"/region/"countries"
   if not root.exists():continue
@@ -145,18 +210,25 @@ def main():
    country=hub_path.parent.name
    if hub_path.name!=country+".html":continue
    hub=hub_path.read_text(encoding="utf-8")
-   recipes=[]
+   recipes=[];photos={}
    for path in sorted(hub_path.parent.glob("*.html")):
     if path==hub_path:continue
     page=path.read_text(encoding="utf-8")
-    if re.search(r'<img\b',page,re.I) or re.search(r'url\(\s*["\']?https?://',page,re.I):continue
     match=re.search(r'<h1[^>]*>([\s\S]*?)</h1>',page,re.I)
     dish=plain(match.group(1)) if match else plain(path.stem.replace("-"," "))
+    img=re.search(r'<img\b([^>]*)>',page,re.I)
+    if img:
+     attrs=img.group(1)
+     src=re.search(r'\bsrc=["\']([^"\']+)["\']',attrs,re.I)
+     cap=re.search(r'<figcaption>Photo by ([\s\S]*?) via <a href=["\']([^"\']+)["\'][^>]*>Wikimedia Commons</a>; <a href=["\']([^"\']+)["\'][^>]*>([\s\S]*?)</a>',page,re.I)
+     if src and cap:
+      photos[path.name]={"url":src.group(1),"source":cap.group(2),"license_url":cap.group(3),"license":plain(cap.group(4)),"author":plain(cap.group(1)),"width":int(re.search(r'\bwidth=["\'](\d+)',attrs,re.I).group(1)) if re.search(r'\bwidth=["\'](\d+)',attrs,re.I) else 0,"height":int(re.search(r'\bheight=["\'](\d+)',attrs,re.I).group(1)) if re.search(r'\bheight=["\'](\d+)',attrs,re.I) else 0,"alt":re.search(r'\balt=["\']([^"\']+)',attrs,re.I).group(1) if re.search(r'\balt=["\']([^"\']+)',attrs,re.I) else dish}
+      report["existing_images"]+=1
+     continue
+    if re.search(r'url\(\s*["\']?https?://',page,re.I):continue
     if dish:recipes.append({"dish":dish,"href":path.name,"path":path,"html":page})
-   result={"country":country,"region":region,"candidates":len(recipes),"images_added":0,"skipped":[]}
-   if not recipes:
-    report["countries"].append(result);continue
-   used=set();photos={}
+   result={"country":country,"region":region,"candidates":len(recipes),"existing_images":len(photos),"images_added":0,"hub_card_images_added":0,"skipped":[]}
+   used={urllib.parse.unquote(p["source"].rsplit("/",1)[-1]).replace("_"," ") for p in photos.values()}
    for recipe in recipes:
     candidates=commons_files(recipe["dish"],country)
     ranked=sorted(((score(recipe["dish"],country,p),p) for p in candidates),key=lambda x:x[0],reverse=True)
@@ -171,11 +243,16 @@ def main():
     recipe["path"].write_text(update_recipe(recipe["html"],photo),encoding="utf-8")
     photos[recipe["href"]]=photo
     result["images_added"]+=1;report["images_added"]+=1
-   if photos:hub_path.write_text(update_hub(hub,photos),encoding="utf-8")
+   before=hub.count('class="recipe-card-photo"')
+   if photos:
+    hub_updated=update_hub(hub,photos)
+    result["hub_card_images_added"]=max(0,hub_updated.count('class="recipe-card-photo"')-before)
+    report["hub_card_images_added"]+=result["hub_card_images_added"]
+    if hub_updated!=hub:hub_path.write_text(hub_updated,encoding="utf-8")
    report["countries"].append(result)
-   print(country,":",result["images_added"],"photos added;",len(result["skipped"]),"skipped")
+   print(country,":",result["existing_images"],"existing;",result["images_added"],"new;",result["hub_card_images_added"],"hub photos;",len(result["skipped"]),"still missing")
  report["recipes_without_verified_image_count"]=len(report["recipes_without_verified_image"])
  out=ROOT/"reports"/"asia-photo-enrichment.json";out.parent.mkdir(parents=True,exist_ok=True)
  out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
- print("Total photos:",report["images_added"],"Missing verified photos:",report["recipes_without_verified_image_count"])
+ print("Total existing:",report["existing_images"],"new:",report["images_added"],"hub cards:",report["hub_card_images_added"],"missing:",report["recipes_without_verified_image_count"])
 if __name__=="__main__":main()
