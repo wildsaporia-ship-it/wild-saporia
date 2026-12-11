@@ -1,0 +1,43 @@
+name: Enrich Asian recipe photos from Wikimedia Commons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/asia_commons_photo_enrichment.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the latest main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Run licensed image discovery and enrichment
+        run: python3 scripts/asia_commons_photo_enrichment.py
+      - name: Open a reviewable pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No verified image changes or report updates."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="auto/asia-commons-images-$GITHUB_RUN_ID"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "Add verified Wikimedia Commons food photos to Asian recipes"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Add verified licensed photos to Central, West and North Asian recipes" \
+            --body "Adds only dish-matched Wikimedia Commons images with commercial-use-compatible licenses, visible attribution and license links. Uncertain matches are skipped and listed in reports/asia-photo-enrichment.json."
