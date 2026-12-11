@@ -67,7 +67,8 @@ def fetch_photo(page,country,recipe_path,dish):
  try:
   req=urllib.request.Request(url,headers={"User-Agent":UA})
   with urllib.request.urlopen(req,timeout=45) as res:data=res.read();mime=res.headers.get("Content-Type","").split(";")[0].lower()
-  if not data or len(data)>8_000_000 or not mime.startswith("image/"):return None
+  if not data or len(data)>8_000_000 or mime not in ("image/jpeg","image/png","image/webp"):return None
+  if int(info.get("thumbwidth",0))<480 or int(info.get("thumbheight",0))<320:return None
   ext=mimetypes.guess_extension(mime) or Path(urllib.parse.urlparse(url).path).suffix or ".jpg"
   if ext==".jpe":ext=".jpg"
   rel=Path("assets/images/asia")/country/(slug(Path(recipe_path).stem)+ext)
