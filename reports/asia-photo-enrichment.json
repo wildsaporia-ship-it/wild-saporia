@@ -1,0 +1,657 @@
+{
+  "source": "Wikimedia Commons",
+  "license_filter": "CC0, public domain, CC BY, CC BY-SA and GFDL only; non-commercial and no-derivatives excluded",
+  "countries": [
+    {
+      "country": "kazakhstan",
+      "region": "central-asia",
+      "candidates": 6,
+      "images_added": 4,
+      "skipped": [
+        {
+          "dish": "Kazakh Plov",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kuyrdak",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "kyrgyzstan",
+      "region": "central-asia",
+      "candidates": 6,
+      "images_added": 2,
+      "skipped": [
+        {
+          "dish": "Boorsok",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kuurdak",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kyrgyz Lagman",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kyrgyz Manty",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "tajikistan",
+      "region": "central-asia",
+      "candidates": 6,
+      "images_added": 5,
+      "skipped": [
+        {
+          "dish": "Shurbo",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "turkmenistan",
+      "region": "central-asia",
+      "candidates": 6,
+      "images_added": 1,
+      "skipped": [
+        {
+          "dish": "Dogroma",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Gutap",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Ishlekli",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Pishme",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Turkmen Plov",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "uzbekistan",
+      "region": "central-asia",
+      "candidates": 6,
+      "images_added": 5,
+      "skipped": [
+        {
+          "dish": "Achichuk (Tashkent Tomato Salad)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "armenia",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 6,
+      "skipped": []
+    },
+    {
+      "country": "azerbaijan",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 5,
+      "skipped": [
+        {
+          "dish": "Yarpaq Dolma (Grape-Leaf Dolma)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "bahrain",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 2,
+      "skipped": [
+        {
+          "dish": "Bahraini Machboos",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Khanfaroush",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Muhammar (Sweet Bahraini Rice)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Salona Dajaj (Chicken Salona)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "cyprus",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 3,
+      "skipped": [
+        {
+          "dish": "Afelia (Pork with Red Wine and Coriander)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kolokotes (Pumpkin and Raisin Pastries)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Ofto Kleftiko",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "georgia",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 6,
+      "skipped": []
+    },
+    {
+      "country": "iraq",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 5,
+      "skipped": [
+        {
+          "dish": "Kubbat Mosul (Mosul Kubba)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "israel",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 6,
+      "skipped": []
+    },
+    {
+      "country": "jordan",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 5,
+      "skipped": [
+        {
+          "dish": "Shorabet Adas (Jordanian Lentil Soup)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "kuwait",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 1,
+      "skipped": [
+        {
+          "dish": "Gers Ogaily (Saffron and Cardamom Cake)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Jireesh (Kuwaiti Cracked Wheat)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Kuwaiti Machboos",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Margoog",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Mutabbaq Samak (Kuwaiti Fish and Rice)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "lebanon",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 5,
+      "skipped": [
+        {
+          "dish": "Kibbeh Bil Sayniyeh (Baked Kibbeh)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "oman",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 2,
+      "skipped": [
+        {
+          "dish": "Mashuai (Omani Kingfish with Lemon Rice)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Mishkak (Omani Grilled Skewers)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Omani Majboos",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Omani Shuwa",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "palestine",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 3,
+      "skipped": [
+        {
+          "dish": "Knafeh Nabulsi",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Maftoul",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Sumagiyyeh (Gaza Sumac Stew)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "qatar",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 3,
+      "skipped": [
+        {
+          "dish": "Luqaimat",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Qatari Machboos",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Thareed",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "saudi-arabia",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 2,
+      "skipped": [
+        {
+          "dish": "Jareesh",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Klija (Qassim Date Cookies)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Marqooq",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Saudi Kabsa",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "syria",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 5,
+      "skipped": [
+        {
+          "dish": "Yabrak (Stuffed Vine Leaves)",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "turkiye",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 6,
+      "skipped": []
+    },
+    {
+      "country": "united-arab-emirates",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 2,
+      "skipped": [
+        {
+          "dish": "Emirati Harees",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Emirati Machboos",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Regag Bread",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Thareed",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "yemen",
+      "region": "west-asia",
+      "candidates": 6,
+      "images_added": 5,
+      "skipped": [
+        {
+          "dish": "Saltah",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    },
+    {
+      "country": "russia",
+      "region": "north-asia",
+      "candidates": 6,
+      "images_added": 4,
+      "skipped": [
+        {
+          "dish": "Buryat Buuz",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        },
+        {
+          "dish": "Siberian Pirozhki",
+          "reason": "No confident dish-specific Commons image with an approved license"
+        }
+      ]
+    }
+  ],
+  "images_added": 93,
+  "recipes_without_verified_image": [
+    {
+      "country": "kazakhstan",
+      "dish": "Kazakh Plov",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kazakhstan",
+      "dish": "Kuyrdak",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Boorsok",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Kuurdak",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Kyrgyz Lagman",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kyrgyzstan",
+      "dish": "Kyrgyz Manty",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "tajikistan",
+      "dish": "Shurbo",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "turkmenistan",
+      "dish": "Dogroma",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "turkmenistan",
+      "dish": "Gutap",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "turkmenistan",
+      "dish": "Ishlekli",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "turkmenistan",
+      "dish": "Pishme",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "turkmenistan",
+      "dish": "Turkmen Plov",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "uzbekistan",
+      "dish": "Achichuk (Tashkent Tomato Salad)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "azerbaijan",
+      "dish": "Yarpaq Dolma (Grape-Leaf Dolma)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "bahrain",
+      "dish": "Bahraini Machboos",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "bahrain",
+      "dish": "Khanfaroush",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "bahrain",
+      "dish": "Muhammar (Sweet Bahraini Rice)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "bahrain",
+      "dish": "Salona Dajaj (Chicken Salona)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "cyprus",
+      "dish": "Afelia (Pork with Red Wine and Coriander)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "cyprus",
+      "dish": "Kolokotes (Pumpkin and Raisin Pastries)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "cyprus",
+      "dish": "Ofto Kleftiko",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "iraq",
+      "dish": "Kubbat Mosul (Mosul Kubba)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "jordan",
+      "dish": "Shorabet Adas (Jordanian Lentil Soup)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kuwait",
+      "dish": "Gers Ogaily (Saffron and Cardamom Cake)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kuwait",
+      "dish": "Jireesh (Kuwaiti Cracked Wheat)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kuwait",
+      "dish": "Kuwaiti Machboos",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kuwait",
+      "dish": "Margoog",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "kuwait",
+      "dish": "Mutabbaq Samak (Kuwaiti Fish and Rice)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "lebanon",
+      "dish": "Kibbeh Bil Sayniyeh (Baked Kibbeh)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "oman",
+      "dish": "Mashuai (Omani Kingfish with Lemon Rice)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "oman",
+      "dish": "Mishkak (Omani Grilled Skewers)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "oman",
+      "dish": "Omani Majboos",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "oman",
+      "dish": "Omani Shuwa",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "palestine",
+      "dish": "Knafeh Nabulsi",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "palestine",
+      "dish": "Maftoul",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "palestine",
+      "dish": "Sumagiyyeh (Gaza Sumac Stew)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "qatar",
+      "dish": "Luqaimat",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "qatar",
+      "dish": "Qatari Machboos",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "qatar",
+      "dish": "Thareed",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "saudi-arabia",
+      "dish": "Jareesh",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "saudi-arabia",
+      "dish": "Klija (Qassim Date Cookies)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "saudi-arabia",
+      "dish": "Marqooq",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "saudi-arabia",
+      "dish": "Saudi Kabsa",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "syria",
+      "dish": "Yabrak (Stuffed Vine Leaves)",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "united-arab-emirates",
+      "dish": "Emirati Harees",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "united-arab-emirates",
+      "dish": "Emirati Machboos",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "united-arab-emirates",
+      "dish": "Regag Bread",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "united-arab-emirates",
+      "dish": "Thareed",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "yemen",
+      "dish": "Saltah",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "russia",
+      "dish": "Buryat Buuz",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    },
+    {
+      "country": "russia",
+      "dish": "Siberian Pirozhki",
+      "reason": "No confident dish-specific Commons image with an approved license"
+    }
+  ],
+  "recipes_without_verified_image_count": 51
+}
