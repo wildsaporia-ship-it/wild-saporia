@@ -33,16 +33,21 @@ def allowed(lic):
  x=(lic or "").lower()
  if any(v in x for v in ("noncommercial","non-commercial","cc by-nc","cc by-nd","no derivatives")):return False
  return any(v in x for v in ("cc0","public domain","cc by ","cc by-sa","gfdl"))
-def commons_files(country,dishes):
+def commons_files(dish,country):
  aliases=ALIASES.get(country,[country.replace("-"," ")])
- terms=list(dict.fromkeys(d.split("(")[0].strip() for d in dishes if d.strip()))
- q="("+" OR ".join('"'+x.replace('"',"")+'"' for x in terms)+") "+" OR ".join('"'+x+'"' for x in aliases)
- try:
-  data=api({"action":"query","generator":"search","gsrsearch":q,"gsrnamespace":6,"gsrlimit":50,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200,"format":"json","formatversion":2})
-  pages=data.get("query",{}).get("pages",[])
-  return pages if isinstance(pages,list) else list(pages.values())
- except Exception as e:
-  print("Commons search failed:",country,str(e));return []
+ core=dish.split("(")[0].strip()
+ queries=['"'+core.replace('"',"")+'" '+aliases[0],'"'+core.replace('"',"")+'"']
+ last=[]
+ for q in queries:
+  try:
+   data=api({"action":"query","generator":"search","gsrsearch":q,"gsrnamespace":6,"gsrlimit":20,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200,"format":"json","formatversion":2})
+   pages=data.get("query",{}).get("pages",[])
+   pages=pages if isinstance(pages,list) else list(pages.values())
+   last=pages
+   if any(score(dish,country,p)>=4 for p in pages):return pages
+  except Exception as e:print("Commons search failed:",country,dish,str(e))
+  time.sleep(.15)
+ return last
 def score(dish,country,page):
  info=(page.get("imageinfo") or [{}])[0];meta=info.get("extmetadata",{})
  combined=norm(page.get("title","")+" "+val(meta,"ImageDescription"));title=norm(page.get("title",""))
@@ -139,30 +144,38 @@ def main():
   for hub_path in sorted(root.glob("*/*.html")):
    country=hub_path.parent.name
    if hub_path.name!=country+".html":continue
-   hub=hub_path.read_text(encoding="utf-8");recipes=[]
-   for m in re.finditer(r'<section\b[^>]*class=["\'][^"\']*\brecipe\b[^"\']*["\'][^>]*>[\s\S]*?</section>',hub,re.I):
-    sec=m.group(0);h2=re.search(r'<h2[^>]*>([\s\S]*?)</h2>',sec,re.I);link=re.search(r'<a\b[^>]*href=["\']([^"\']+\.html)["\'][^>]*>',sec,re.I)
-    if not h2 or not link:continue
-    dish=plain(h2.group(1));href=Path(urllib.parse.unquote(link.group(1))).name;path=hub_path.parent/href
-    if not path.exists():continue
+   hub=hub_path.read_text(encoding="utf-8")
+   recipes=[]
+   for path in sorted(hub_path.parent.glob("*.html")):
+    if path==hub_path:continue
     page=path.read_text(encoding="utf-8")
     if re.search(r'<img\b',page,re.I) or re.search(r'url\(\s*["\']?https?://',page,re.I):continue
-    recipes.append({"dish":dish,"href":href,"path":path,"html":page})
+    match=re.search(r'<h1[^>]*>([\s\S]*?)</h1>',page,re.I)
+    dish=plain(match.group(1)) if match else plain(path.stem.replace("-"," "))
+    if dish:recipes.append({"dish":dish,"href":path.name,"path":path,"html":page})
    result={"country":country,"region":region,"candidates":len(recipes),"images_added":0,"skipped":[]}
-   if not recipes:report["countries"].append(result);continue
-   candidates=commons_files(country,[r["dish"] for r in recipes]);time.sleep(.3);used=set();photos={}
+   if not recipes:
+    report["countries"].append(result);continue
+   used=set();photos={}
    for recipe in recipes:
+    candidates=commons_files(recipe["dish"],country)
     ranked=sorted(((score(recipe["dish"],country,p),p) for p in candidates),key=lambda x:x[0],reverse=True)
     candidate=next((p for s,p in ranked if s>=4 and p.get("title") not in used and allowed(val((p.get("imageinfo") or [{}])[0].get("extmetadata",{}),"LicenseShortName"))),None)
     photo=fetch_photo(candidate,country,str(recipe["path"].relative_to(ROOT)),recipe["dish"]) if candidate else None
     if not photo:
      reason="No confident dish-specific Commons image with an approved license"
-     result["skipped"].append({"dish":recipe["dish"],"reason":reason});report["recipes_without_verified_image"].append({"country":country,"dish":recipe["dish"],"reason":reason});continue
-    used.add(candidate.get("title",""));recipe["path"].write_text(update_recipe(recipe["html"],photo),encoding="utf-8")
-    photos[recipe["href"]]=photo;result["images_added"]+=1;report["images_added"]+=1
+     result["skipped"].append({"dish":recipe["dish"],"reason":reason})
+     report["recipes_without_verified_image"].append({"country":country,"dish":recipe["dish"],"reason":reason})
+     continue
+    used.add(candidate.get("title",""))
+    recipe["path"].write_text(update_recipe(recipe["html"],photo),encoding="utf-8")
+    photos[recipe["href"]]=photo
+    result["images_added"]+=1;report["images_added"]+=1
    if photos:hub_path.write_text(update_hub(hub,photos),encoding="utf-8")
-   report["countries"].append(result);print(country,":",result["images_added"],"photos added;",len(result["skipped"]),"skipped")
+   report["countries"].append(result)
+   print(country,":",result["images_added"],"photos added;",len(result["skipped"]),"skipped")
  report["recipes_without_verified_image_count"]=len(report["recipes_without_verified_image"])
- out=ROOT/"reports"/"asia-photo-enrichment.json";out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+ out=ROOT/"reports"/"asia-photo-enrichment.json";out.parent.mkdir(parents=True,exist_ok=True)
+ out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  print("Total photos:",report["images_added"],"Missing verified photos:",report["recipes_without_verified_image_count"])
 if __name__=="__main__":main()
