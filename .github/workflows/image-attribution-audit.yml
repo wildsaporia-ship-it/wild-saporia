@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/image-attribution-audit.yml"
+      - "**/*.html"
   workflow_dispatch:
 permissions:
   contents: read
