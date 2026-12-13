@@ -237,6 +237,58 @@ section {
   gap:27px;
 }
 
+/* Continent cards: fixed reading order and clean, consistent layout */
+.continents .food-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:28px;
+}
+.continents .continent-card {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+.continents .continent-link {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  color:inherit;
+  text-decoration:none;
+}
+.continents .continent-link img {
+  display:block;
+  width:100%;
+  height:220px;
+  flex:none;
+  object-fit:cover;
+  border-radius:0;
+}
+.continents .continent-link .food-info { flex:1; }
+.continents .continent-card .photo-credit-details {
+  padding:0 20px 16px;
+  color:#666;
+  font-size:10px;
+  line-height:1.5;
+}
+.continents .photo-credit-details summary {
+  cursor:pointer;
+  color:#6b551e;
+  font-size:10px;
+  text-decoration:underline;
+}
+.continents .photo-credit-details p { margin-top:7px; overflow-wrap:anywhere; }
+.continents .photo-credit-details a { color:#57420e; }
+@media(max-width:900px) {
+  .continents .food-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+  .continents .food-grid { grid-template-columns:1fr; }
+}
+
 .card,
 .food-card {
   background:white;
@@ -642,7 +694,6 @@ footer h2 {
 
 <!-- 5. EXPLORE BY CONTINENT -->
 <section class="continents" id="continents">
-
   <div class="section-heading">
     <span>DISCOVER THE WORLD</span>
     <h2>Explore by Continent</h2>
@@ -650,62 +701,52 @@ footer h2 {
   </div>
 
   <div class="food-grid">
+    <article class="continent-card">
+      <a href="continents/asia.html" class="continent-link">
+        <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pad_Thai_in_Thailand.jpg" alt="Pad Thai, a popular Southeast Asian dish">
+        <div class="food-info"><span>CONTINENT 01</span><h3>Asia</h3><p>Explore the rich flavours of rice dishes, curries, noodles and traditional Asian cuisine.</p><span class="recipe-link">EXPLORE ASIA →</span></div>
+      </a>
+      <details class="photo-credit-details"><summary>Photo credits &amp; licence</summary><p>Photo: Douglas Perkins · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Pad_Thai_in_Thailand.jpg" target="_blank" rel="noopener noreferrer">Original image</a>. Unmodified.</p></details>
+    </article>
 
-    <a href="continents/asia.html" class="food-card">
-      <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pad_Thai_in_Thailand.jpg" alt="Asian cuisine"><p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Pad_Thai_in_Thailand.jpg" rel="license noopener noreferrer" target="_blank">Douglas Perkins</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>. Image reused without modification.</p>
-      <div class="food-info">
-        <span>CONTINENT 01</span>
-        <h3>Asia</h3>
-        <p>Explore the rich flavours of rice dishes, curries, noodles and traditional Asian cuisine.</p>
-      </div>
-    </a>
+    <article class="continent-card">
+      <a href="continents/africa.html" class="continent-link">
+        <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Plate%20of%20jellof%20rice.jpg" alt="A plate of West African jollof rice">
+        <div class="food-info"><span>CONTINENT 02</span><h3>Africa</h3><p>Experience traditional African meals, colourful spices and wonderful food traditions.</p><span class="recipe-link">EXPLORE AFRICA →</span></div>
+      </a>
+      <details class="photo-credit-details"><summary>Photo credits &amp; licence</summary><p>Photo: Daniel Paullll · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Plate_of_jellof_rice.jpg" target="_blank" rel="noopener noreferrer">Original image</a>. Unmodified.</p></details>
+    </article>
 
-    <a href="continents/africa.html" class="food-card">
-      <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Plate%20of%20jellof%20rice.jpg" alt="African cuisine"><p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Plate_of_jellof_rice.jpg" rel="license noopener noreferrer" target="_blank">Daniel Paullll</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. Image reused without modification.</p>
-      <div class="food-info">
-        <span>CONTINENT 02</span>
-        <h3>Africa</h3>
-        <p>Experience traditional African meals, colourful spices and wonderful food traditions.</p>
-      </div>
-    </a>
+    <article class="continent-card">
+      <a href="continents/europe.html" class="continent-link">
+        <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Italian_food.JPG" alt="A selection of Italian food">
+        <div class="food-info"><span>CONTINENT 03</span><h3>Europe</h3><p>Discover Italian pasta, French pastries and many classic European dishes.</p><span class="recipe-link">EXPLORE EUROPE →</span></div>
+      </a>
+      <details class="photo-credit-details"><summary>Photo credits &amp; licence</summary><p>Photomontage contributors: ElfQrin (Valerio Capello), Ed Hawco, Solitude and Coffeegeek · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Italian_food.JPG" target="_blank" rel="noopener noreferrer">Original image</a>. Unmodified.</p></details>
+    </article>
 
-    <a href="continents/europe.html" class="food-card">
-      <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Italian_food.JPG" alt="European cuisine"><p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Italian_food.JPG" rel="license noopener noreferrer" target="_blank">Various: ElfQrin (Valerio Capello) for File:Eq it-na pizza-margherita sep2005 sml.jpg Ed Hawco for File:Classic-spaghetti-carbonara.jpg User:Solitude for File:Gelato.jpg Coffeegeek for File:Linea doubleespresso.jpg</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. Image reused without modification.</p>
-      <div class="food-info">
-        <span>CONTINENT 03</span>
-        <h3>Europe</h3>
-        <p>Discover Italian pasta, French pastries and many classic European dishes.</p>
-      </div>
-    </a>
+    <article class="continent-card">
+      <a href="continents/north-america.html" class="continent-link">
+        <img loading="lazy" decoding="async" width="700" height="220" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="A cheeseburger representing North American food">
+        <div class="food-info"><span>CONTINENT 04</span><h3>North America</h3><p>Enjoy burgers, barbecue, tacos and popular dishes from North America.</p><span class="recipe-link">EXPLORE NORTH AMERICA →</span></div>
+      </a>
+    </article>
 
-    <a href="continents/north-america.html" class="food-card">
-      <img loading="lazy" decoding="async" width="700" height="220" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="North American cuisine">
-      <div class="food-info">
-        <span>CONTINENT 04</span>
-        <h3>North America</h3>
-        <p>Enjoy burgers, barbecue, tacos and popular dishes from North America.</p>
-      </div>
-    </a>
+    <article class="continent-card">
+      <a href="continents/south-america.html" class="continent-link">
+        <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Brazilian_food_Feijoada.jpg" alt="Brazilian feijoada">
+        <div class="food-info"><span>CONTINENT 05</span><h3>South America</h3><p>Discover vibrant South American flavours, grilled dishes and traditional recipes.</p><span class="recipe-link">EXPLORE SOUTH AMERICA →</span></div>
+      </a>
+      <details class="photo-credit-details"><summary>Photo credits &amp; licence</summary><p>Photo: Wilfredo Rodríguez (Wilfredor) · Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>. <a href="https://commons.wikimedia.org/wiki/File:Brazilian_food_Feijoada.jpg" target="_blank" rel="noopener noreferrer">Original image</a>.</p></details>
+    </article>
 
-    <a href="continents/south-america.html" class="food-card">
-      <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Brazilian_food_Feijoada.jpg" alt="South American cuisine"><p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Brazilian_food_Feijoada.jpg" rel="license noopener noreferrer" target="_blank">Wilfredo Rodríguez (Wilfredor)</a> · Wikimedia Commons · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener noreferrer" target="_blank">CC0</a>. Image reused without modification.</p>
-      <div class="food-info">
-        <span>CONTINENT 05</span>
-        <h3>South America</h3>
-        <p>Discover vibrant South American flavours, grilled dishes and traditional recipes.</p>
-      </div>
-    </a>
-
-    <a href="continents/oceania.html" class="food-card">
-      <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kokodafood.jpg" alt="Oceanian cuisine"><p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Kokodafood.jpg" rel="license noopener noreferrer" target="_blank">yuko_ppp2501</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/2.0" rel="license noopener noreferrer" target="_blank">CC BY 2.0</a>. Image reused without modification.</p>
-      <div class="food-info">
-        <span>CONTINENT 06</span>
-        <h3>Oceania</h3>
-        <p>Explore Australian, New Zealand and Pacific Island food traditions.</p>
-      </div>
-    </a>
-
-
+    <article class="continent-card">
+      <a href="continents/oceania.html" class="continent-link">
+        <img loading="lazy" decoding="async" width="700" height="220" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kokodafood.jpg" alt="Kokoda, a traditional Pacific Island dish">
+        <div class="food-info"><span>CONTINENT 06</span><h3>Oceania</h3><p>Explore Australian, New Zealand and Pacific Island food traditions.</p><span class="recipe-link">EXPLORE OCEANIA →</span></div>
+      </a>
+      <details class="photo-credit-details"><summary>Photo credits &amp; licence</summary><p>Photo: yuko_ppp2501 · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Kokodafood.jpg" target="_blank" rel="noopener noreferrer">Original image</a>. Unmodified.</p></details>
+    </article>
   </div>
 </section>
 <!-- 6. ABOUT -->
