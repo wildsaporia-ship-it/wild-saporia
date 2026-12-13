@@ -1,0 +1,117 @@
+name: Repair Wikimedia Commons image attributions site-wide
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add file-specific creator and licence credits to Commons images
+        run: |
+          cat > /tmp/repair_commons.py <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote, urlencode, quote
+          from urllib.request import Request, urlopen
+          from html import unescape, escape
+          import re, json, time, subprocess
+
+          def plain(s):
+              return re.sub(r"\\s+", " ", unescape(re.sub(r"<[^>]+>", " ", s or "")).replace("\\xa0", " ")).strip()
+
+          def file_title(src):
+              u=urlparse(src); host=u.netloc.lower(); path=u.path
+              if "commons.wikimedia.org" in host and "/wiki/Special:FilePath/" in path:
+                  return "File:"+unquote(path.split("/wiki/Special:FilePath/",1)[1])
+              if "commons.wikimedia.org" in host and "/wiki/File:" in path:
+                  return unquote(path.split("/wiki/",1)[1])
+              if "upload.wikimedia.org" in host and "/wikipedia/commons/" in path:
+                  return "File:"+unquote(path.rsplit("/",1)[-1])
+              return ""
+
+          pages={}
+          titles=set()
+          for p in Path(".").rglob("*.html"):
+              try: html=p.read_text(encoding="utf-8")
+              except Exception: continue
+              matches=list(re.finditer(r"<img\\b[^>]*>",html,re.I|re.S))
+              for m in matches:
+                  sm=re.search(r"\\bsrc\\s*=\\s*['\\"]([^'\\"]+)",m.group(0),re.I)
+                  if not sm: continue
+                  title=file_title(unescape(sm.group(1)))
+                  if title:
+                      titles.add(title)
+                      pages.setdefault(str(p),[]).append((m.start(),m.end(),title))
+          print("COMMONS_IMAGE_TAGS",sum(map(len,pages.values())))
+          print("UNIQUE_COMMONS_FILES",len(titles))
+
+          def key(s): return unquote(s or "").replace("_"," ").strip().casefold()
+          metadata={}
+          ordered=sorted(titles)
+          for start in range(0,len(ordered),40):
+              batch=ordered[start:start+40]
+              params={"action":"query","format":"json","prop":"imageinfo","iiprop":"extmetadata","titles":"|".join(batch)}
+              url="https://commons.wikimedia.org/w/api.php?"+urlencode(params)
+              for attempt in range(5):
+                  try:
+                      req=Request(url,headers={"User-Agent":"GoldenRecipeSpoonAttributionRepair/1.0 (site-wide image attribution; contact via GitHub repository)"})
+                      with urlopen(req,timeout=45) as resp: data=json.load(resp)
+                      for page in data.get("query",{}).get("pages",{}).values():
+                          info=(page.get("imageinfo") or [{}])[0]
+                          metadata[key(page.get("title",""))]=info.get("extmetadata",{})
+                      break
+                  except Exception as e:
+                      print("API_RETRY",attempt+1,str(e))
+                      if attempt==4: raise
+                      time.sleep(5*(attempt+1))
+              time.sleep(3)
+
+          updated=0; skipped=0; unresolved=0
+          for rel, items in pages.items():
+              p=Path(rel); html=p.read_text(encoding="utf-8")
+              # Work backwards so insertion does not invalidate earlier offsets.
+              for start,end,title in sorted(items,reverse=True):
+                  md=metadata.get(key(title),{})
+                  author=plain((md.get("Attribution") or {}).get("value") or (md.get("Artist") or {}).get("value"))
+                  license_name=plain((md.get("LicenseShortName") or {}).get("value"))
+                  license_url=(md.get("LicenseUrl") or {}).get("value","").strip()
+                  if not author or not license_name:
+                      unresolved+=1
+                      continue
+                  file_page="https://commons.wikimedia.org/wiki/"+quote(title.replace(" ","_"),safe=":/")
+                  licence=(f' · <a href="{escape(license_url,quote=True)}" rel="license noopener noreferrer" target="_blank">{escape(license_name)}</a>' if license_url else " · "+escape(license_name))
+                  credit=(f'<p class="credit">Photo: <a href="{escape(file_page,quote=True)}" rel="license noopener noreferrer" target="_blank">{escape(author)}</a> · Wikimedia Commons{licence}. Image reused without modification.</p>')
+                  # Avoid duplicate valid credit immediately after the image.
+                  after=html[end:end+1400]
+                  if file_page in after and author.casefold() in plain(after).casefold() and license_name.casefold() in plain(after).casefold():
+                      skipped+=1
+                      continue
+                  # Remove the first existing credit paragraph before the next image, then replace it.
+                  next_img=re.search(r"<img\\b",after,re.I)
+                  limit=next_img.start() if next_img else min(len(after),1400)
+                  segment=after[:limit]
+                  old=re.search(r"<p\\b[^>]*class=['\\"][^'\\"]*credit[^'\\"]*['\\"][^>]*>.*?</p>",segment,re.I|re.S)
+                  if old:
+                      segment=segment[:old.start()]+credit+segment[old.end():]
+                      html=html[:end]+segment+after[limit:]+html[end+len(after):]
+                  else:
+                      html=html[:end]+credit+html[end:]
+                  updated+=1
+              p.write_text(html,encoding="utf-8")
+          print("ATTRIBUTION_CREDITS_ADDED_OR_REPLACED",updated)
+          print("ALREADY_VALID",skipped)
+          print("METADATA_UNRESOLVED",unresolved)
+          changed=subprocess.run(["git","status","--porcelain"],capture_output=True,text=True).stdout.strip()
+          if changed:
+              subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
+              subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
+              subprocess.run(["git","add","*.html"],check=True)
+              subprocess.run(["git","commit","-m","Add verified Wikimedia Commons photo attributions site-wide"],check=True)
+              subprocess.run(["git","push"],check=True)
+          else:
+              print("NO_FILE_CHANGES")
+          PY
+          python /tmp/repair_commons.py
