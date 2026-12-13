@@ -90,8 +90,10 @@ jobs:
               if not r["file_title"]:
                   status.append("NON_COMMONS_OR_UNRESOLVED_SOURCE_REQUIRES_MANUAL_REVIEW")
               else:
-                  md=metadata.get(title_key(r["file_title"]),{})\n              if not md and title_key(r["file_title"]) in api_failed:\n                  status.append("COMMONS_API_UNAVAILABLE_RETRY_LATER")
-                  if not md:
+                  md=metadata.get(title_key(r["file_title"]),{})
+                  if not md and title_key(r["file_title"]) in api_failed:
+                      status.append("COMMONS_API_UNAVAILABLE_RETRY_LATER")
+                  elif not md:
                       status.append("COMMONS_METADATA_NOT_FOUND")
                   else:
                       attr=plain((md.get("Attribution") or {}).get("value") or (md.get("Artist") or {}).get("value"))
