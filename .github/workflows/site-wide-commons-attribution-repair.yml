@@ -1,5 +1,9 @@
 name: Repair Wikimedia Commons image attributions site-wide
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/site-wide-commons-attribution-repair.yml"
   workflow_dispatch:
 permissions:
   contents: write
