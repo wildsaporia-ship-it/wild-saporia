@@ -22,20 +22,20 @@ jobs:
           import re, json, csv, time
           
           def plain(s):
-              return unescape(re.sub(r"<[^>]+>", " ", s or "")).replace("\\xa0"," ").strip()
+              return unescape(re.sub(r"<[^>]+>", " ", s or "")).replace("\xa0"," ").strip()
           
           records=[]
           titles=set()
           for p in Path(".").rglob("*.html"):
               try: html=p.read_text(encoding="utf-8")
               except Exception: continue
-              for m in re.finditer(r"<img\\b[^>]*>", html, re.I|re.S):
+              for m in re.finditer(r"<img\b[^>]*>", html, re.I|re.S):
                   tag=m.group(0)
-                  sm=re.search(r"\\bsrc\\s*=\\s*['\"]([^'\"]+)",tag,re.I)
+                  sm=re.search(r"\bsrc\s*=\s*['\"]([^'\"]+)",tag,re.I)
                   if not sm: continue
                   src=unescape(sm.group(1))
                   if not src.startswith(("http://","https://")): continue
-                  am=re.search(r"\\balt\\s*=\\s*['\"]([^'\"]*)",tag,re.I)
+                  am=re.search(r"\balt\s*=\s*['\"]([^'\"]*)",tag,re.I)
                   alt=unescape(am.group(1)) if am else ""
                   tail=html[m.end():m.end()+1800]
                   cm=re.search(r"<p[^>]*class=['\"][^'\"]*credit[^'\"]*['\"][^>]*>(.*?)</p>",tail,re.I|re.S)
