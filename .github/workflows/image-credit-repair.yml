@@ -60,31 +60,31 @@ jobs:
               if not p.exists():
                   raise SystemExit("Missing expected recipe page: "+rel)
               html=p.read_text(encoding="utf-8")
-              m=re.search(r"<img\\b[^>]*>",html,re.I|re.S)
+              m=re.search(r"<img\b[^>]*>",html,re.I|re.S)
               if not m:
                   raise SystemExit("No image tag found: "+rel)
               tag=m.group(0)
-              sm=re.search(r"\\bsrc\\s*=\\s*['\"]([^'\"]+)",tag,re.I)
+              sm=re.search(r"\bsrc\s*=\s*['\"]([^'\"]+)",tag,re.I)
               if not sm:
                   raise SystemExit("No image src found: "+rel)
               old=sm.group(1)
               if "remove" in meta:
                   html=html.replace(tag,'<div class="note"><p>'+meta["remove"]+'</p></div>',1)
-                  html=re.sub(r'<meta\\b[^>]*og:image[^>]*>','',html,count=1,flags=re.I)
-                  html=re.sub(r'"image"\\s*:\\s*\\[\\s*'+re.escape('"'+old+'"')+r'\\s*\\]\\s*,?','',html,count=1)
+                  html=re.sub(r'<meta\b[^>]*og:image[^>]*>','',html,count=1,flags=re.I)
+                  html=re.sub(r'"image"\s*:\s*\[\s*'+re.escape('"'+old+'"')+r'\s*\]\s*,?','',html,count=1)
                   html=html.replace("url('"+old+"')","linear-gradient(135deg,#031f18,#315c47)")
                   html=html.replace('url("'+old+'")',"linear-gradient(135deg,#031f18,#315c47)")
-                  html=re.sub(r'<p\\b[^>]*class=["\'][^"\']*credit[^"\']*["\'][^>]*>.*?</p>','',html,count=1,flags=re.I|re.S)
+                  html=re.sub(r'<p\b[^>]*class=["\'][^"\']*credit[^"\']*["\'][^>]*>.*?</p>','',html,count=1,flags=re.I|re.S)
               else:
                   new="https://commons.wikimedia.org/wiki/Special:FilePath/"+quote(meta["file"],safe="")
                   file_page="https://commons.wikimedia.org/wiki/File:"+quote(meta["file"],safe="")
                   html=html.replace(old,new)
-                  html=re.sub(r'(<img\\b[^>]*?\\balt=["\'])[^"\']*(["\'])',lambda x:x.group(1)+meta["alt"]+x.group(2),html,count=1,flags=re.I|re.S)
+                  html=re.sub(r'(<img\b[^>]*?\balt=["\'])[^"\']*(["\'])',lambda x:x.group(1)+meta["alt"]+x.group(2),html,count=1,flags=re.I|re.S)
                   licence=(' · <a href="'+meta["license_url"]+'" target="_blank" rel="license noopener noreferrer">'+meta["license"]+'</a>') if meta["license_url"] else (' · '+meta["license"])
                   credit='<p class="credit">Photo: <a href="'+file_page+'" target="_blank" rel="license noopener noreferrer">'+meta["author"]+'</a> · Wikimedia Commons'+licence+'. Image reused without modification.</p>'
-                  cr=re.compile(r'<p\\b[^>]*class=["\'][^"\']*credit[^"\']*["\'][^>]*>.*?</p>',re.I|re.S)
+                  cr=re.compile(r'<p\b[^>]*class=["\'][^"\']*credit[^"\']*["\'][^>]*>.*?</p>',re.I|re.S)
                   if cr.search(html): html=cr.sub(lambda _:credit,html,count=1)
-                  else: html=re.sub(r'<img\\b[^>]*>',lambda x:x.group(0)+credit,html,count=1,flags=re.I|re.S)
+                  else: html=re.sub(r'<img\b[^>]*>',lambda x:x.group(0)+credit,html,count=1,flags=re.I|re.S)
               p.write_text(html,encoding="utf-8")
               changed.append(rel)
           
