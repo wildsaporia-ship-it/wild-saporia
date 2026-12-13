@@ -18,13 +18,11 @@ jobs:
           from html.parser import HTMLParser
           from urllib.parse import urlsplit, unquote
           import posixpath, sys
-          
           BASE="/wild-saporia"
           html_files=sorted(Path(".").rglob("*.html"))
           known={p.as_posix() for p in Path(".").rglob("*") if p.is_file()}
           pages={}; issues=[]
           totals={"html":len(html_files),"links":0,"images":0,"css_duplicates":0,"missing_local":0,"missing_fragments":0,"missing_meta":0}
-          
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__(); self.ids=set(); self.refs=[]; self.title=False; self.description=False; self.in_title=False
@@ -39,7 +37,6 @@ jobs:
                   if tag=="title": self.in_title=False
               def handle_data(self,data):
                   if self.in_title and data.strip(): self.title=True
-          
           for file in html_files:
               rel=file.as_posix()
               try: content=file.read_text(encoding="utf-8")
@@ -48,19 +45,18 @@ jobs:
               try: page.feed(content)
               except Exception as e: issues.append((rel,"HTML_PARSE",str(e)))
               pages[rel]=page
-              if not page.title or not page.description:
+              if rel!="google1dc52aaf5518bf70.html" and (not page.title or not page.description):
                   totals["missing_meta"]+=1; issues.append((rel,"MISSING_META",f"title={page.title},description={page.description}"))
               if content.count("golden-recipe-spoon.css")>1:
                   totals["css_duplicates"]+=1; issues.append((rel,"DUPLICATE_BRAND_CSS",str(content.count("golden-recipe-spoon.css"))))
               for tag,key,raw in page.refs:
                   u=urlsplit(raw.strip())
                   if u.scheme or raw.startswith("//"): continue
-                  if not u.path and u.fragment:
-                      target=rel; frag=unquote(u.fragment)
+                  if not u.path and u.fragment: target=rel; frag=unquote(u.fragment)
                   else:
                       path=unquote(u.path)
                       if path.startswith(BASE+"/"): target=posixpath.normpath(path[len(BASE)+1:])
-                      elif path==BASE or path==BASE+"/": target=rel
+                      elif path==BASE or path==BASE+"/": target="index.html"
                       elif path.startswith("/"):
                           issues.append((rel,"ROOT_PATH_WITHOUT_PROJECT_PREFIX",raw)); target=posixpath.normpath(path.lstrip("/"))
                       else: target=posixpath.normpath(posixpath.join(posixpath.dirname(rel),path)) if path else rel
@@ -71,12 +67,10 @@ jobs:
                       totals["missing_local"]+=1; issues.append((rel,"MISSING_LOCAL_"+key,raw))
                   elif frag and target in pages and frag not in pages[target].ids:
                       totals["missing_fragments"]+=1; issues.append((rel,"MISSING_FRAGMENT",raw))
-          
           print("AUDIT_TOTALS",totals)
           for row in issues: print("ISSUE"," | ".join(row))
           print("ISSUE_COUNT",len(issues))
-          if totals["missing_local"] or totals["missing_fragments"] or totals["css_duplicates"] or totals["missing_meta"]:
-              sys.exit(1)
+          if totals["missing_local"] or totals["missing_fragments"] or totals["css_duplicates"] or totals["missing_meta"]: sys.exit(1)
           
           PY
           python /tmp/audit.py
