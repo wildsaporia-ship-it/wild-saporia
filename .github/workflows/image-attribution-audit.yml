@@ -1,4 +1,4 @@
-name: Image attribution and licence audit # Recheck after verified photo-credit repairs
+name: Image attribution and licence audit # Final recheck after verified photo-credit repairs
 on:
   push:
     branches: [main]
