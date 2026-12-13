@@ -19,7 +19,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import subprocess
-          files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\\0")
+          files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split(chr(0))
           updated = []
           marker = 'href="/wild-saporia/assets/css/golden-recipe-spoon.css"'
           tag = '<link rel="stylesheet" href="/wild-saporia/assets/css/golden-recipe-spoon.css">'
@@ -35,10 +35,11 @@ jobs:
                   continue
               if marker in original:
                   continue
-              if "</head>" not in original.lower():
+              lower = original.lower()
+              if "</head>" not in lower:
                   continue
-              index = original.lower().rfind("</head>")
-              changed = original[:index] + tag + "\\n" + original[index:]
+              index = lower.rfind("</head>")
+              changed = original[:index] + tag + chr(10) + original[index:]
               path.write_text(changed, encoding="utf-8")
               updated.append(item)
           print(f"Added shared Golden Recipe Spoon styling to {len(updated)} HTML pages.")
