@@ -53,8 +53,8 @@ jobs:
                   if not u.path and u.fragment: target=rel; frag=unquote(u.fragment)
                   else:
                       path=unquote(u.path)
-                      if path.startswith(BASE+"/"): target=posixpath.normpath(path[len(BASE)+1:])
-                      elif path==BASE or path==BASE+"/": target="index.html"
+                      if path==BASE or path==BASE+"/": target="index.html"
+                      elif path.startswith(BASE+"/"): target=posixpath.normpath(path[len(BASE)+1:])
                       elif path.startswith("/"):
                           issues.append((rel,"ROOT_PATH_WITHOUT_PROJECT_PREFIX",raw)); target=posixpath.normpath(path.lstrip("/"))
                       else: target=posixpath.normpath(posixpath.join(posixpath.dirname(rel),path)) if path else rel
