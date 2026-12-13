@@ -16,7 +16,7 @@ jobs:
         run: |
           cat > /tmp/audit.py <<'PY'
           from pathlib import Path
-          from urllib.parse import urlparse, unquote, urlencode
+          from urllib.parse import urlparse, unquote, urlencode, quote
           from urllib.request import Request, urlopen
           from html import unescape
           import re, json, csv, time
@@ -109,11 +109,16 @@ jobs:
                           status.append("LICENCE_METADATA_MISSING")
                       if "commons.wikimedia.org/wiki/File:" not in r["credit_html"]:
                           status.append("SOURCE_FILE_PAGE_LINK_MISSING")
-              output.append({**{k:r[k] for k in ("page","src","alt","file_title")}, "credit_text":credit, "status":";".join(status) if status else "PASS"})
+              md=metadata.get(title_key(r["file_title"]),{}) if r["file_title"] else {}
+              author=plain((md.get("Attribution") or {}).get("value") or (md.get("Artist") or {}).get("value"))
+              license_name=plain((md.get("LicenseShortName") or {}).get("value"))
+              license_url=(md.get("LicenseUrl") or {}).get("value","")
+              file_page=("https://commons.wikimedia.org/wiki/"+quote(r["file_title"].replace(" ","_"))) if r["file_title"] else ""
+              output.append({**{k:r[k] for k in ("page","src","alt","file_title")}, "credit_text":credit, "author":author, "license":license_name, "license_url":license_url, "file_page":file_page, "status":";".join(status) if status else "PASS"})
           
           Path("image-attribution-audit.json").write_text(json.dumps(output,indent=2,ensure_ascii=False),encoding="utf-8")
           with open("image-attribution-audit.csv","w",newline="",encoding="utf-8-sig") as f:
-              w=csv.DictWriter(f,fieldnames=["page","src","alt","file_title","credit_text","status"])
+              w=csv.DictWriter(f,fieldnames=["page","src","alt","file_title","credit_text","author","license","license_url","file_page","status"])
               w.writeheader(); w.writerows(output)
           counts={}
           for row in output:
