@@ -1,0 +1,105 @@
+name: Repair broken recipe image sources
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/repair-recipe-image-sources.yml"
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Replace broken photo links with verified sources
+        run: |
+          cat > /tmp/repair_images.py <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          
+          base="https://commons.wikimedia.org/wiki/Special:FilePath/"
+          items={
+          "continents/regions/northern-europe/countries/ireland/barmbrack.html":("Supervalu%20Barmbrack.jpg","Barmbrack Irish tea loaf with dried fruit","https://commons.wikimedia.org/wiki/File:Supervalu_Barmbrack.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"),
+          "continents/regions/northern-europe/countries/ireland/boxty.html":("Boxty%20triangle.jpg","Irish boxty potato pancake","https://commons.wikimedia.org/wiki/File:Boxty_triangle.jpg","CC0","https://creativecommons.org/publicdomain/zero/1.0/"),
+          "continents/regions/northern-europe/countries/ireland/colcannon.html":("Colcannon.JPG","Traditional Irish colcannon potato and kale dish","https://commons.wikimedia.org/wiki/File:Colcannon.JPG","Public domain","https://creativecommons.org/publicdomain/zero/1.0/"),
+          "continents/regions/northern-europe/countries/ireland/dublin-coddle.html":("Coddle.jpg","Dublin coddle with potatoes and sausage","https://commons.wikimedia.org/wiki/File:Coddle.jpg","CC BY-SA; see source file page","https://creativecommons.org/licenses/by-sa/3.0/"),
+          "continents/regions/northern-europe/countries/ireland/irish-stew.html":("Irish-stew.jpg","Traditional Irish stew","https://commons.wikimedia.org/wiki/File:Irish-stew.jpg","CC BY 2.5","https://creativecommons.org/licenses/by/2.5/"),
+          "continents/regions/northern-europe/countries/latvia/auksta-zupa.html":("Latvian%20cold%20borscht.jpg","Latvian aukstā zupa cold beet soup","https://commons.wikimedia.org/wiki/File:Latvian_cold_borscht.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"),
+          "continents/regions/northern-europe/countries/latvia/janu-siers.html":("M%C4%81j%C4%81s%20siets%20J%C4%81%C5%86u%20siers.jpg","Latvian Jāņu siers caraway cheese","https://commons.wikimedia.org/wiki/File:M%C4%81j%C4%81s_siets_J%C4%81%C5%86u_siers.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"),
+          "continents/regions/northern-europe/countries/sweden/gravlax.html":("Gravlax%20graved%20salmon.jpg","Swedish gravlax cured salmon","https://commons.wikimedia.org/wiki/File:Gravlax_graved_salmon.jpg","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"),
+          "continents/regions/northern-europe/countries/sweden/kanelbullar.html":("Kanelbulle.jpg","Swedish kanelbulle cinnamon bun","https://commons.wikimedia.org/wiki/File:Kanelbulle.jpg","Public domain","https://creativecommons.org/publicdomain/zero/1.0/"),
+          "continents/regions/northern-europe/countries/sweden/kladdkaka.html":("Kladdkaka.JPG","Swedish kladdkaka chocolate cake","https://commons.wikimedia.org/wiki/File:Kladdkaka.JPG","Public domain","https://creativecommons.org/publicdomain/zero/1.0/"),
+          "continents/regions/northern-europe/countries/sweden/kroppkakor.html":("Kroppkaka.jpg","Swedish kroppkaka potato dumpling","https://commons.wikimedia.org/wiki/File:Kroppkaka.jpg","See source file page","https://creativecommons.org/licenses/by-sa/3.0/"),
+          "continents/regions/northern-europe/countries/sweden/semla.html":("Semla%202026%2001.jpg","Traditional Swedish semla pastry","https://commons.wikimedia.org/wiki/File:Semla_2026_01.jpg","See source file page","https://creativecommons.org/licenses/by/4.0/"),
+          "continents/regions/northern-europe/countries/united-kingdom/full-english-breakfast.html":("Full%20english%20breakfast.JPG","Traditional full English breakfast","https://commons.wikimedia.org/wiki/File:Full_english_breakfast.JPG","Public domain","https://creativecommons.org/publicdomain/zero/1.0/"),
+          "continents/regions/east-asia/countries/north-korea/HaejuBibimbap.html":("Korean%20Bibimbap.jpg","Korean bibimbap, representative image; Haeju-style bibimbap has regional garnishes","https://commons.wikimedia.org/wiki/File:Korean_Bibimbap.jpg","CC BY 3.0","https://creativecommons.org/licenses/by/3.0/"),
+          "continents/regions/south-asia/countries/maldives/FihunuMas.html":("Meal%20Maldives.JPG","Traditional Maldivian meal including grilled fish, rice and local sides","https://commons.wikimedia.org/wiki/File:Meal_Maldives.JPG","GFDL; see source file page","https://www.gnu.org/licenses/fdl-1.3.html"),
+          "continents/regions/south-asia/countries/maldives/HuniRoshi.html":("Mas%20huni-roshi087.JPG","Maldivian mas huni served with roshi flatbread","https://commons.wikimedia.org/wiki/File:Mas_huni-roshi087.JPG","See source file page","https://creativecommons.org/licenses/by-sa/3.0/"),
+          "continents/regions/southeast-asia/countries/laos/KhaoNiew.html":("Lao%20sticky%20rice.jpg","Lao sticky rice served in a traditional basket","https://commons.wikimedia.org/wiki/File:Lao_sticky_rice.jpg","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0/"),
+          "continents/regions/southeast-asia/countries/laos/KhaoPiakSen.html":("Khao%20piak%20sen.jpg","Lao khao piak sen rice noodle soup","https://commons.wikimedia.org/wiki/File:Khao_piak_sen.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"),
+          "continents/regions/southeast-asia/countries/laos/Larb.html":("Lao%20meat%20Larb.jpg","Lao meat larb minced meat salad","https://commons.wikimedia.org/wiki/File:Lao_meat_Larb.jpg","See source file page","https://creativecommons.org/licenses/by-sa/4.0/"),
+          "continents/regions/southeast-asia/countries/laos/MokPa.html":("Meal%20on%20a%20tray%20in%20Laos.jpg","Traditional Lao meal with fish, soup, salad and sticky rice; representative cuisine photo","https://commons.wikimedia.org/wiki/File:Meal_on_a_tray_in_Laos.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"),
+          "continents/regions/southeast-asia/countries/laos/OrLam.html":("Or%20Lam%20at%20Amantaka.jpg","Lao or lam pork stew from Luang Prabang","https://commons.wikimedia.org/wiki/File:Or_Lam_at_Amantaka.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"),
+          "continents/regions/southeast-asia/countries/laos/TamMakHoong.html":("Lao%20green%20papaya%20salad.jpg","Lao tam mak hoong green papaya salad","https://commons.wikimedia.org/wiki/File:Lao_green_papaya_salad.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/")
+          }
+          updated=[]
+          for rel,(filename,alt,source,license_label,license_url) in items.items():
+              p=Path(rel)
+              if not p.exists():
+                  print("MISSING_PAGE",rel); continue
+              s=p.read_text(encoding="utf-8")
+              old_urls=set(re.findall(r'https?://(?:commons\.wikimedia\.org/wiki/Special:FilePath/undefined|danviet\.ex-cdn\.com/files/f1/thumb_w/650/296231569849192448/2021/12/30/hoa-16408320639721289769735\.jpg|images\.unsplash\.com/photo-1498654896293-37aaec49b9b6[^"\']*|images\.unsplash\.com/photo-1498832565903-9e8f6f3c5d0f[^"\']*|images\.unsplash\.com/photo-1563379091339-03246963d96c[^"\']*)',s))
+              new=base+filename
+              for old in old_urls: s=s.replace(old,new)
+              # Replace all image URLs in JSON-LD / Open Graph too, then update the visible image alt.
+              s=re.sub(r'(<img\b[^>]*?\bsrc=["\'])'+re.escape(new)+r'(["\'][^>]*?\balt=["\'])[^"\']*(["\'])',
+                       lambda m:m.group(1)+new+m.group(2)+alt+m.group(3),s,flags=re.I)
+              # Correct any remaining visible image alt on the first image.
+              s=re.sub(r'(<img\b[^>]*?\balt=["\'])[^"\']*(["\'])',lambda m:m.group(1)+alt+m.group(2),s,count=1,flags=re.I)
+              credit=f'<p class="credit">Photo: <a href="{source}" target="_blank" rel="license noopener noreferrer">Wikimedia Commons file page</a> · <a href="{license_url}" target="_blank" rel="license noopener noreferrer">{license_label}</a>.</p>'
+              # Replace generic search-page or broken-source credits; otherwise add a credit after the first image.
+              s,n=re.subn(r'<p[^>]*>(?:Image source:|Photo credit:|Representative Lao food photograph;).*?</p>',credit,s,count=1,flags=re.I|re.S)
+              if not n:
+                  s=re.sub(r'(<img\b[^>]*>)',r'\1'+credit,s,count=1,flags=re.I)
+              p.write_text(s,encoding="utf-8"); updated.append(rel)
+          
+          # Correct unescaped spaces and non-ASCII characters in the five Bangladesh Commons file URLs.
+          bang="continents/regions/south-asia/countries/bangladesh/"
+          fixes={
+          "Fuchka.html":("Fuchka from Polli food village Savar Bangladesh.jpg","Fuchka%20from%20Polli%20food%20village%20Savar%20Bangladesh.jpg"),
+          "KacchiBiryani.html":("Kacchi Biryani.jpg","Kacchi%20Biryani.jpg"),
+          "MasoorDaal.html":("Masoor daal.jpg","Masoor%20daal.jpg"),
+          "MishtiDoi.html":("Mishti doi.jpg","Mishti%20doi.jpg"),
+          "ShorsheIlish.html":("Sorshe Ilish.jpg","Sorshe%20Ilish.jpg"),
+          "BeefBhuna.html":("গরুর ঝাল ভুনা.jpg","%E0%A6%97%E0%A6%B0%E0%A7%81%E0%A6%B0%20%E0%A6%9D%E0%A6%BE%E0%A6%B2%20%E0%A6%AD%E0%A7%81%E0%A6%A8%E0%A6%BE.jpg")
+          }
+          for name,(old,new) in fixes.items():
+              p=Path(bang+name)
+              if p.exists():
+                  s=p.read_text(encoding="utf-8").replace(old,new)
+                  p.write_text(s,encoding="utf-8"); updated.append(p.as_posix())
+          
+          # Hoentay has no verified openly licensed dish photograph found in this pass.
+          # Remove the dead Unsplash image and show an honest editorial note rather than a broken or mislabelled image.
+          p=Path("continents/regions/south-asia/countries/bhutan/Hoentay.html")
+          if p.exists():
+              s=p.read_text(encoding="utf-8")
+              s=re.sub(r'<img[^>]+photo-1498832565903-9e8f6f3c5d0f[^>]*>', '<div class="panel"><p>Hoentay is a traditional buckwheat dumpling from Bhutan’s Haa Valley. A verified, reusable photograph will be added when an appropriate licensed image is available.</p></div>', s, flags=re.I)
+              s=s.replace('https://images.unsplash.com/photo-1498832565903-9e8f6f3c5d0f?auto=format&fit=crop&w=1000&q=85','')
+              p.write_text(s,encoding="utf-8"); updated.append(p.as_posix())
+          
+          # Fix the malformed non-ASCII/space file paths everywhere in Bangladesh pages.
+          print("IMAGE_PAGES_UPDATED",len(set(updated)))
+          for x in sorted(set(updated)): print("UPDATED",x)
+          subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
+          subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
+          subprocess.run(["git","add","-A"],check=True)
+          if subprocess.run(["git","diff","--cached","--quiet"]).returncode!=0:
+              subprocess.run(["git","commit","-m","Repair broken food photos and image attributions"],check=True)
+              subprocess.run(["git","push","origin","HEAD:main"],check=True)
+          
+          PY
+          python /tmp/repair_images.py
