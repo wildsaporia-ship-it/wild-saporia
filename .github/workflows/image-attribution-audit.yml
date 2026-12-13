@@ -39,7 +39,9 @@ jobs:
                   am=re.search(r"\balt\s*=\s*['\"]([^'\"]*)",tag,re.I)
                   alt=unescape(am.group(1)) if am else ""
                   tail=html[m.end():m.end()+1800]
-                  cm=re.search(r"<p[^>]*class=['\"][^'\"]*credit[^'\"]*['\"][^>]*>(.*?)</p>",tail,re.I|re.S)
+                  cm=re.search(r"<figcaption\b[^>]*>.*?</figcaption>",tail,re.I|re.S)
+                  if not cm:
+                      cm=re.search(r"<p[^>]*class=['\"][^'\"]*credit[^'\"]*['\"][^>]*>(.*?)</p>",tail,re.I|re.S)
                   if not cm:
                       cm=re.search(r"<p[^>]*>(?:(?!<p).){0,700}(?:Image source:|Photo:|Photo credit:|Wikimedia Commons).{0,700}?</p>",tail,re.I|re.S)
                   credit=(cm.group(1) if cm and cm.lastindex else (cm.group(0) if cm else ""))
