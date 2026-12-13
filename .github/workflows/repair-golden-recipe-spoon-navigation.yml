@@ -1,0 +1,102 @@
+name: Repair Golden Recipe Spoon navigation
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/repair-golden-recipe-spoon-navigation.yml"
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Repair verified internal navigation issues
+        run: |
+          cat > /tmp/repair.py <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          import posixpath, re, subprocess
+          
+          root=Path(".")
+          changed=[]
+          recipe_map={1:"beshbarmak.html",2:"kazy.html",3:"kuyrdak.html",4:"baursak.html",5:"kazakh-plov.html",6:"shelpek.html"}
+          
+          for file in root.rglob("*.html"):
+              if ".git" in file.parts: continue
+              rel=file.as_posix()
+              try: original=file.read_text(encoding="utf-8")
+              except Exception: continue
+              content=original
+          
+              # Correct six Kazakhstan recipe index links: each recipe must open its own sibling page.
+              if "/kazakhstan/" in rel:
+                  content=re.sub(
+                      r'href="#dish-([1-6])"\s+target="_blank"\s+rel="noopener noreferrer"',
+                      lambda m: 'href="'+recipe_map[int(m.group(1))]+'"',
+                      content
+                  )
+          
+              # Replace non-existent region anchors with the actual regional country guide.
+              if rel=="continents/north-america.html":
+                  content=content.replace('href="#northern-america"','href="regions/north-america/north-america-regions.html"')
+              if rel=="continents/south-america.html":
+                  for anchor in ("northern-south-america","eastern-south-america","southern-south-america"):
+                      content=content.replace(f'href="#{anchor}"','href="regions/south-america/south-america-regions.html"')
+          
+              # Repair known incorrect region-to-continent links.
+              if rel=="continents/regions/east-asia/east-asia.html":
+                  content=content.replace('href="../../index.html"','href="../../../index.html"')
+                  content=content.replace('href="../asia.html"','href="../../asia.html"')
+              if rel=="continents/regions/southeast-asia/southeast-asia.html":
+                  content=content.replace('href="../../index.html"','href="../../../index.html"')
+          
+              # Correct root-home links whose relative depth was one directory short.
+              # Only rewrite when the currently resolved destination does not exist.
+              def fix_href(match):
+                  quote, raw = match.group(1), match.group(2)
+                  u=urlsplit(raw)
+                  if u.scheme or raw.startswith("//") or not u.path: return match.group(0)
+                  p=unquote(u.path)
+                  if p.startswith("/wild-saporia/") or p=="/wild-saporia/": return match.group(0)
+                  if p.endswith("index.html"):
+                      candidate=posixpath.normpath(posixpath.join(posixpath.dirname(rel),p))
+                      if not (root/candidate).is_file():
+                          corrected=posixpath.relpath("index.html",posixpath.dirname(rel) or ".")
+                          return "href="+quote+corrected+quote
+                  return match.group(0)
+              content=re.sub(r'href=(["\'])(.*?)\1',fix_href,content)
+          
+              # A copied image caption was mistakenly placed in a licence hyperlink.
+              if rel=="continents/regions/south-asia/countries/bangladesh/bangladesh.html":
+                  content=content.replace(
+                      'href="A serving of Dhaka-style kacchi biryani with rice and meat"',
+                      'href="https://creativecommons.org/licenses/by-sa/4.0/"'
+                  )
+          
+              # Give the custom 404 page a useful search/social description while keeping noindex.
+              if rel=="404.html" and 'name="description"' not in content:
+                  content=content.replace(
+                      '<meta name="robots" content="noindex,follow">',
+                      '<meta name="robots" content="noindex,follow"><meta name="description" content="The page could not be found. Return to Golden Recipe Spoon to explore food guides and recipes from around the world.">'
+                  )
+          
+              if content!=original:
+                  file.write_text(content,encoding="utf-8")
+                  changed.append(rel)
+          
+          print("REPAIRED_HTML_FILES",len(changed))
+          for p in changed: print("UPDATED",p)
+          if changed:
+              subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
+              subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
+              subprocess.run(["git","add","-A"],check=True)
+              subprocess.run(["git","commit","-m","Repair broken navigation across recipe pages"],check=True)
+              subprocess.run(["git","push","origin","HEAD:main"],check=True)
+          
+          PY
+          python /tmp/repair.py
