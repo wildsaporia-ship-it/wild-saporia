@@ -48,7 +48,7 @@ jobs:
             "continents/regions/western-europe/countries/netherlands/Bitterballen.html": {"file":"Bitterballen.jpeg","author":"Tnarik","license":"CC BY-SA 2.0","license_url":"https://creativecommons.org/licenses/by-sa/2.0/","alt":"Dutch bitterballen crispy ragout snacks"},
             "continents/regions/western-europe/countries/switzerland/CheeseFondue.html": {"file":"Cheese_fondue.jpg","author":"Flickr user AMagill","license":"CC BY 2.0","license_url":"https://creativecommons.org/licenses/by/2.0/","alt":"Swiss cheese fondue served with bread"},
             "continents/regions/western-europe/countries/switzerland/ZurcherGeschnetzeltes.html": {"file":"Zürcher Geschnetzeltes.jpg","author":"Xocolatl","license":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0/","alt":"Zürcher Geschnetzeltes veal in creamy sauce"},
-            "continents/regions/western-europe/countries/switzerland/Roesti.html": {"file":"Roesti.jpg","author":"Mussklprozz","license":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0/","alt":"Swiss rösti crisp grated potato cake"},
+            "continents/regions/western-europe/countries/switzerland/Roesti.html": {"file":"Roesti.jpg","author":"Benutzer:Mussklprozz","license":"CC BY-SA 3.0","license_url":"http://creativecommons.org/licenses/by-sa/3.0/","alt":"Swiss rösti crisp grated potato cake"},
             "continents/regions/western-europe/countries/switzerland/Raclette.html": {"file":"Raclette Dish.jpg","author":"Alex Toulemonde","license":"CC BY 2.0","license_url":"https://creativecommons.org/licenses/by/2.0/","alt":"Swiss raclette melted cheese served with boiled potatoes"},
             "continents/regions/western-europe/countries/switzerland/Birchermuesli.html": {"file":"Birchermuesli_TLodico.jpg","author":"Bricetofly","license":"CC0","license_url":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","alt":"Swiss Birchermüesli oats, apple and fruit"},
             "continents/regions/western-europe/countries/switzerland/BaslerLackerli.html": {"file":"Leckerli.jpg","author":"Velq1958","license":"CC BY 3.0","license_url":"https://creativecommons.org/licenses/by/3.0/","alt":"Basler Läckerli traditional Basel spiced biscuits"}
@@ -62,6 +62,9 @@ jobs:
               html=p.read_text(encoding="utf-8")
               m=re.search(r"<img\b[^>]*>",html,re.I|re.S)
               if not m:
+                  if "remove" in meta and "verified reusable photograph" in html:
+                      changed.append(rel)
+                      continue
                   raise SystemExit("No image tag found: "+rel)
               tag=m.group(0)
               sm=re.search(r"\bsrc\s*=\s*['\"]([^'\"]+)",tag,re.I)
