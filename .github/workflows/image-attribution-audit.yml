@@ -22,7 +22,7 @@ jobs:
           import re, json, csv, time
           
           def plain(s):
-              return unescape(re.sub(r"<[^>]+>", " ", s or "")).replace("\xa0"," ").strip()
+              return re.sub(r"\\s+"," ",unescape(re.sub(r"<[^>]+>", " ", s or "")).replace("\\xa0"," ")).strip()
           
           records=[]
           titles=set()
