@@ -55,21 +55,32 @@ jobs:
                   if file_title: titles.add(file_title)
                   records.append({"page":p.as_posix(),"src":src,"alt":alt,"file_title":file_title,"credit_html":credit})
           
+          def title_key(s):
+              return unquote(s or "").replace("_"," ").strip().casefold()
+          
           metadata={}
+          api_failed=set()
           title_list=sorted(titles)
-          for start in range(0,len(title_list),20):
-              batch=title_list[start:start+20]
+          for start in range(0,len(title_list),50):
+              batch=title_list[start:start+50]
               params={"action":"query","format":"json","prop":"imageinfo","iiprop":"extmetadata","titles":"|".join(batch)}
               url="https://commons.wikimedia.org/w/api.php?"+urlencode(params)
-              req=Request(url,headers={"User-Agent":"GoldenRecipeSpoonImageAudit/1.0 (recipe photo credit review)"})
-              try:
-                  with urlopen(req,timeout=30) as resp: data=json.load(resp)
-                  for page in data.get("query",{}).get("pages",{}).values():
-                      info=(page.get("imageinfo") or [{}])[0]
-                      metadata[page.get("title","")]=info.get("extmetadata",{})
-              except Exception as e:
-                  print("COMMONS_API_BATCH_ERROR",str(e))
-              time.sleep(1)
+              success=False
+              for attempt in range(5):
+                  req=Request(url,headers={"User-Agent":"GoldenRecipeSpoonImageAudit/1.0 (recipe photo credit review; polite metadata audit)"})
+                  try:
+                      with urlopen(req,timeout=45) as resp: data=json.load(resp)
+                      for page in data.get("query",{}).get("pages",{}).values():
+                          info=(page.get("imageinfo") or [{}])[0]
+                          metadata[title_key(page.get("title",""))]=info.get("extmetadata",{})
+                      success=True
+                      break
+                  except Exception as e:
+                      print("COMMONS_API_RETRY",attempt+1,str(e))
+                      time.sleep(min(30,5*(2**attempt)))
+              if not success:
+                  api_failed.update(title_key(x) for x in batch)
+              time.sleep(4)
           
           output=[]
           for r in records:
@@ -79,7 +90,7 @@ jobs:
               if not r["file_title"]:
                   status.append("NON_COMMONS_OR_UNRESOLVED_SOURCE_REQUIRES_MANUAL_REVIEW")
               else:
-                  md=metadata.get(r["file_title"],{})
+                  md=metadata.get(title_key(r["file_title"]),{})\n              if not md and title_key(r["file_title"]) in api_failed:\n                  status.append("COMMONS_API_UNAVAILABLE_RETRY_LATER")
                   if not md:
                       status.append("COMMONS_METADATA_NOT_FOUND")
                   else:
