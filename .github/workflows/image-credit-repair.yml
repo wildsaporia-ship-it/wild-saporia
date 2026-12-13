@@ -1,0 +1,100 @@
+name: Repair verified Western Europe recipe photo credits
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/image-credit-repair.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Replace unverified image credits with verified Commons attribution
+        run: |
+          cat > /tmp/repair.py <<'PY'
+          from pathlib import Path
+          from urllib.parse import quote
+          import re, subprocess
+          
+          entries = {
+            "continents/regions/western-europe/countries/monaco/Barbajuan.html": {"file":"Farandole_monégasque_5.jpg","author":"Mx. Granger","license":"CC0","license_url":"https://creativecommons.org/publicdomain/zero/1.0/","alt":"Monegasque Barbajuan pastries"},
+            "continents/regions/western-europe/countries/monaco/FougasseMonegasque.html": {"remove":"A verified reusable photograph for Monegasque sweet fougasse has not yet been confirmed. The recipe text remains available; a correctly licensed image will be added when one is verified."},
+            "continents/regions/western-europe/countries/monaco/Pissaladiere.html": {"file":"Pissaladière.jpg","author":"Cdg83","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","alt":"Traditional pissaladière onion tart"},
+            "continents/regions/western-europe/countries/monaco/Socca.html": {"file":"Socca.jpg","author":"Marc Giacone","license":"Public domain","license_url":"","alt":"Socca chickpea flatbread from the French Riviera"},
+            "continents/regions/western-europe/countries/monaco/Stocafi.html": {"remove":"A verified reusable photograph specifically showing Monegasque stocafi has not yet been confirmed. The recipe text remains available without a potentially misleading substitute image."},
+            "continents/regions/western-europe/countries/monaco/TarteAuxBlettes.html": {"file":"Tourte de blettes.jpg","author":"Assassas77","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","alt":"Tourte de blettes Mediterranean Swiss chard tart"},
+            "continents/regions/western-europe/countries/liechtenstein/Kasknoepfle.html": {"file":"Käsespäzle.jpg","author":"spentrails","license":"CC BY 2.0","license_url":"https://creativecommons.org/licenses/by/2.0/","alt":"Alpine cheese spaetzle, a related regional cheese-dumpling dish"},
+            "continents/regions/western-europe/countries/liechtenstein/Apfelkuechle.html": {"file":"AIMG 7804 Apfelküchle.jpg","author":"Xocolatl","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","alt":"Apfelküchle apple fritters"},
+            "continents/regions/western-europe/countries/liechtenstein/Ribel.html": {"file":"Rheintaler Ribelmais traditionell zubereitet.jpg","author":"Ribelmais","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","alt":"Traditional Rheintaler Ribelmais prepared dish"},
+            "continents/regions/western-europe/countries/liechtenstein/Gerstensuppe.html": {"file":"Bündner Gerstensuppe Schweizerhof Lenzerheide.jpg","author":"Benreis","license":"CC BY 3.0","license_url":"https://creativecommons.org/licenses/by/3.0/","alt":"Bündner barley soup, a traditional Alpine barley soup"},
+            "continents/regions/western-europe/countries/liechtenstein/Hafalaab.html": {"remove":"A verified reusable photograph specifically showing Liechtenstein Hafalaab has not yet been confirmed. The recipe text remains available without a potentially misleading substitute image."},
+            "continents/regions/western-europe/countries/liechtenstein/Rosti.html": {"file":"Roesti.jpg","author":"Mussklprozz","license":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0/","alt":"Swiss-style rösti potato cake"},
+            "continents/regions/western-europe/countries/luxembourg/Gromperekichelcher.html": {"file":"Gromperekichelcher.jpg","author":"Otets (lb.wikipedia)","license":"CC BY-SA 3.0 lu","license_url":"https://creativecommons.org/licenses/by-sa/3.0/lu/deed.en","alt":"Luxembourgish Gromperekichelcher potato fritters"},
+            "continents/regions/western-europe/countries/luxembourg/Quetschentaart.html": {"file":"Quetschentaart 02.jpg","author":"Joel Bez","license":"CC BY 2.5","license_url":"https://creativecommons.org/licenses/by/2.5/","alt":"Luxembourgish Quetschentaart plum tart"},
+            "continents/regions/western-europe/countries/luxembourg/JuddMatGaardebounen.html": {"file":"Judd mat Gaardebounen.jpg","author":"UnorthodoxY","license":"CC BY-SA 2.0","license_url":"https://creativecommons.org/licenses/by-sa/2.0/","alt":"Judd mat Gaardebounen, smoked pork collar with broad beans"},
+            "continents/regions/western-europe/countries/luxembourg/FrellAmRiesling.html": {"remove":"A verified reusable photograph specifically showing Luxembourg trout in Riesling sauce has not yet been confirmed. The recipe text remains available without a potentially misleading substitute image."},
+            "continents/regions/western-europe/countries/luxembourg/Rieslingspaschteit.html": {"file":"Rieslingspaschtéiten.jpg","author":"GilPe","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","alt":"Luxembourgish Rieslingspaschtéit pâté en croûte"},
+            "continents/regions/western-europe/countries/luxembourg/Bouneschlupp.html": {"file":"Bouneschlupp.jpg","author":"SITCK (lb.wikipedia)","license":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0/","alt":"Luxembourgish Bouneschlupp green bean soup"},
+            "continents/regions/western-europe/countries/netherlands/Stroopwafels.html": {"file":"Stroopwafel.jpg","author":"Jacques Renier (uploaded by Kwiki)","license":"Public domain","license_url":"","alt":"Dutch stroopwafel caramel-filled waffle biscuits"},
+            "continents/regions/western-europe/countries/netherlands/Poffertjes.html": {"file":"Poffertjes.jpg","author":"Peet Sneekes","license":"CC BY-SA 2.5","license_url":"https://creativecommons.org/licenses/by-sa/2.5/","alt":"Dutch poffertjes mini pancakes"},
+            "continents/regions/western-europe/countries/netherlands/Haring.html": {"file":"Herring sandwich.jpg","author":"Artem Ponomarenko","license":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0/","alt":"Dutch herring sandwich with onion and pickles"},
+            "continents/regions/western-europe/countries/netherlands/Stamppot.html": {"file":"Stamppot (cropped).jpg","author":"Dutch Ministry of Foreign Affairs","license":"CC BY-SA 2.0","license_url":"https://creativecommons.org/licenses/by-sa/2.0/","alt":"Dutch stamppot mashed potato and vegetable dish"},
+            "continents/regions/western-europe/countries/netherlands/Erwtensoep.html": {"file":"Kommeterwtensoep.JPG","author":"Hortensja Bukietowa","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","alt":"Traditional Dutch erwtensoep pea soup"},
+            "continents/regions/western-europe/countries/netherlands/Bitterballen.html": {"file":"Bitterballen.jpeg","author":"Tnarik","license":"CC BY-SA 2.0","license_url":"https://creativecommons.org/licenses/by-sa/2.0/","alt":"Dutch bitterballen crispy ragout snacks"},
+            "continents/regions/western-europe/countries/switzerland/CheeseFondue.html": {"file":"Cheese_fondue.jpg","author":"Flickr user AMagill","license":"CC BY 2.0","license_url":"https://creativecommons.org/licenses/by/2.0/","alt":"Swiss cheese fondue served with bread"},
+            "continents/regions/western-europe/countries/switzerland/ZurcherGeschnetzeltes.html": {"file":"Zürcher Geschnetzeltes.jpg","author":"Xocolatl","license":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0/","alt":"Zürcher Geschnetzeltes veal in creamy sauce"},
+            "continents/regions/western-europe/countries/switzerland/Roesti.html": {"file":"Roesti.jpg","author":"Mussklprozz","license":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0/","alt":"Swiss rösti crisp grated potato cake"},
+            "continents/regions/western-europe/countries/switzerland/Raclette.html": {"file":"Raclette Dish.jpg","author":"Alex Toulemonde","license":"CC BY 2.0","license_url":"https://creativecommons.org/licenses/by/2.0/","alt":"Swiss raclette melted cheese served with boiled potatoes"},
+            "continents/regions/western-europe/countries/switzerland/Birchermuesli.html": {"file":"Birchermuesli_TLodico.jpg","author":"Bricetofly","license":"CC0","license_url":"https://creativecommons.org/publicdomain/zero/1.0/","alt":"Swiss Birchermüesli oats, apple and fruit"},
+            "continents/regions/western-europe/countries/switzerland/BaslerLackerli.html": {"file":"Leckerli.jpg","author":"Velq1958","license":"CC BY 3.0","license_url":"https://creativecommons.org/licenses/by/3.0/","alt":"Basler Läckerli traditional Basel spiced biscuits"}
+          }
+          
+          changed=[]
+          for rel, meta in entries.items():
+              p=Path(rel)
+              if not p.exists():
+                  raise SystemExit("Missing expected recipe page: "+rel)
+              html=p.read_text(encoding="utf-8")
+              m=re.search(r"<img\\b[^>]*>",html,re.I|re.S)
+              if not m:
+                  raise SystemExit("No image tag found: "+rel)
+              tag=m.group(0)
+              sm=re.search(r"\\bsrc\\s*=\\s*['\"]([^'\"]+)",tag,re.I)
+              if not sm:
+                  raise SystemExit("No image src found: "+rel)
+              old=sm.group(1)
+              if "remove" in meta:
+                  html=html.replace(tag,'<div class="note"><p>'+meta["remove"]+'</p></div>',1)
+                  html=re.sub(r'<meta\\b[^>]*og:image[^>]*>','',html,count=1,flags=re.I)
+                  html=re.sub(r'"image"\\s*:\\s*\\[\\s*'+re.escape('"'+old+'"')+r'\\s*\\]\\s*,?','',html,count=1)
+                  html=html.replace("url('"+old+"')","linear-gradient(135deg,#031f18,#315c47)")
+                  html=html.replace('url("'+old+'")',"linear-gradient(135deg,#031f18,#315c47)")
+                  html=re.sub(r'<p\\b[^>]*class=["\'][^"\']*credit[^"\']*["\'][^>]*>.*?</p>','',html,count=1,flags=re.I|re.S)
+              else:
+                  new="https://commons.wikimedia.org/wiki/Special:FilePath/"+quote(meta["file"],safe="")
+                  file_page="https://commons.wikimedia.org/wiki/File:"+quote(meta["file"],safe="")
+                  html=html.replace(old,new)
+                  html=re.sub(r'(<img\\b[^>]*?\\balt=["\'])[^"\']*(["\'])',lambda x:x.group(1)+meta["alt"]+x.group(2),html,count=1,flags=re.I|re.S)
+                  licence=(' · <a href="'+meta["license_url"]+'" target="_blank" rel="license noopener noreferrer">'+meta["license"]+'</a>') if meta["license_url"] else (' · '+meta["license"])
+                  credit='<p class="credit">Photo: <a href="'+file_page+'" target="_blank" rel="license noopener noreferrer">'+meta["author"]+'</a> · Wikimedia Commons'+licence+'. Image reused without modification.</p>'
+                  cr=re.compile(r'<p\\b[^>]*class=["\'][^"\']*credit[^"\']*["\'][^>]*>.*?</p>',re.I|re.S)
+                  if cr.search(html): html=cr.sub(lambda _:credit,html,count=1)
+                  else: html=re.sub(r'<img\\b[^>]*>',lambda x:x.group(0)+credit,html,count=1,flags=re.I|re.S)
+              p.write_text(html,encoding="utf-8")
+              changed.append(rel)
+          
+          print("PHOTO_CREDIT_PAGES_UPDATED",len(changed))
+          for p in changed: print("UPDATED",p)
+          subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
+          subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
+          subprocess.run(["git","add","-A"],check=True)
+          if subprocess.run(["git","diff","--cached","--quiet"]).returncode!=0:
+              subprocess.run(["git","commit","-m","Verify Western Europe recipe image credits"],check=True)
+              subprocess.run(["git","push","origin","HEAD:main"],check=True)
+          PY
+          python /tmp/repair.py
