@@ -2,8 +2,6 @@ name: External image URL audit
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/external-image-audit.yml"
 permissions:
   contents: read
 jobs:
