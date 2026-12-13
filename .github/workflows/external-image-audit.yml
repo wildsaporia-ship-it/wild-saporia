@@ -1,0 +1,52 @@
+name: External image URL audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/external-image-audit.yml"
+permissions:
+  contents: read
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check external recipe image links
+        run: |
+          cat > /tmp/images.py <<'PY'
+          from pathlib import Path
+          import re, urllib.request, urllib.error, concurrent.futures, json
+          
+          urls=set()
+          for file in Path(".").rglob("*.html"):
+              try: s=file.read_text(encoding="utf-8")
+              except Exception: continue
+              for tag in re.findall(r"<img\\b[^>]*>",s,re.I|re.S):
+                  m=re.search(r"""\\bsrc\\s*=\\s*["']([^"']+)["']""",tag,re.I)
+                  if m and m.group(1).startswith(("http://","https://")): urls.add(m.group(1))
+          for file in Path(".").rglob("*.css"):
+              try: s=file.read_text(encoding="utf-8")
+              except Exception: continue
+              for u in re.findall(r"""url\\(["']?(https?://[^)"']+)""",s,re.I):
+                  urls.add(u.strip())
+          
+          def check(url):
+              req=urllib.request.Request(url,method="HEAD",headers={"User-Agent":"Mozilla/5.0 GoldenRecipeSpoonImageAudit/1.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=15) as r: return (url,r.status,r.geturl())
+              except Exception as e:
+                  try:
+                      req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 GoldenRecipeSpoonImageAudit/1.0","Range":"bytes=0-0"})
+                      with urllib.request.urlopen(req,timeout=15) as r: return (url,r.status,r.geturl())
+                  except Exception as e2: return (url,"ERROR",str(e2))
+          
+          print("UNIQUE_IMAGE_URLS",len(urls))
+          bad=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+              for result in pool.map(check,sorted(urls)):
+                  if result[1] not in (200,206,301,302,303,307,308): bad.append(result)
+          print("BROKEN_OR_BLOCKED_IMAGE_URLS",len(bad))
+          for row in bad: print("IMAGE_ISSUE",json.dumps(row,ensure_ascii=False))
+          
+          PY
+          python /tmp/images.py
