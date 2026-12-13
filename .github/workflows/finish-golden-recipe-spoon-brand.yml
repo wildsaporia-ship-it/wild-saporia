@@ -1,0 +1,48 @@
+name: Finish site-wide brand details
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/finish-golden-recipe-spoon-brand.yml"
+permissions:
+  contents: write
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Add favicon to pages and update outdated region copy
+        run: |
+          cat > /tmp/finish.py <<'PY'
+          from pathlib import Path
+          import subprocess
+          updated=[]
+          tag='<link rel="icon" type="image/svg+xml" href="/wild-saporia/favicon.svg">'
+          for file in Path(".").rglob("*.html"):
+              if ".git" in file.parts: continue
+              try: content=file.read_text(encoding="utf-8")
+              except Exception: continue
+              if "</head>" not in content.lower() or 'rel="icon"' in content.lower(): continue
+              i=content.lower().rfind("</head>")
+              content=content[:i]+tag+"\n"+content[i:]
+              file.write_text(content,encoding="utf-8"); updated.append(file.as_posix())
+          p=Path("continents/south-america.html")
+          if p.exists():
+              s=p.read_text(encoding="utf-8")
+              s=s.replace("<h2>More South American Flavours Coming Soon</h2>","<h2>Explore South American Country Guides</h2>")
+              s=s.replace("Country guides, traditional food stories and delicious recipes are on the way.","Choose a country above to discover its food traditions and available recipes. New dish guides are added and improved as the collection grows.")
+              p.write_text(s,encoding="utf-8")
+          print("FAVICON_ADDED",len(updated))
+          print("UPDATED_CONTENT","continents/south-america.html")
+          subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
+          subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
+          subprocess.run(["git","add","-A"],check=True)
+          if subprocess.run(["git","diff","--cached","--quiet"]).returncode!=0:
+              subprocess.run(["git","commit","-m","Apply brand favicon and update South America guide"],check=True)
+              subprocess.run(["git","push","origin","HEAD:main"],check=True)
+          
+          PY
+          python /tmp/finish.py
