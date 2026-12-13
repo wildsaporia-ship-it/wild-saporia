@@ -1,0 +1,51 @@
+name: Apply Golden Recipe Spoon visual identity
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/apply-golden-brand-style.yml"
+permissions:
+  contents: write
+jobs:
+  apply-brand-style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Add shared brand stylesheet to every HTML page
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\\0")
+          updated = []
+          marker = 'href="/wild-saporia/assets/css/golden-recipe-spoon.css"'
+          tag = '<link rel="stylesheet" href="/wild-saporia/assets/css/golden-recipe-spoon.css">'
+          for item in files:
+              if not item:
+                  continue
+              path = Path(item)
+              if path.suffix.lower() not in {".html", ".htm"} or not path.is_file():
+                  continue
+              try:
+                  original = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              if marker in original:
+                  continue
+              if "</head>" not in original.lower():
+                  continue
+              index = original.lower().rfind("</head>")
+              changed = original[:index] + tag + "\\n" + original[index:]
+              path.write_text(changed, encoding="utf-8")
+              updated.append(item)
+          print(f"Added shared Golden Recipe Spoon styling to {len(updated)} HTML pages.")
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "add", "-A"], check=True)
+          if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
+              subprocess.run(["git", "commit", "-m", "Apply Golden Recipe Spoon visual identity across pages"], check=True)
+              subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+          PY

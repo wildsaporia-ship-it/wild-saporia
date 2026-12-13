@@ -1,0 +1,52 @@
+/* Golden Recipe Spoon — shared visual identity */
+:root {
+  --grsp-ink:#2b160b; --grsp-brown:#432412; --grsp-gold:#c58a24;
+  --grsp-gold-light:#f2c45d; --grsp-cream:#fbf7ed; --grsp-paper:#fffdf8;
+  --green:#2b160b; --g:#2b160b; --gold:#c58a24; --y:#c58a24;
+  --cream:#fbf7ed; --c:#fbf7ed;
+}
+html { scroll-behavior:smooth; }
+body { background:var(--grsp-cream)!important; color:var(--grsp-ink)!important; }
+header {
+  background:linear-gradient(105deg,#281307 0%,#4a2a16 55%,#281307 100%)!important;
+  color:#fffaf0!important; border-bottom:1px solid rgba(220,169,73,.48);
+  box-shadow:0 5px 24px rgba(35,19,8,.12);
+}
+header .logo, header .brand, header h1, header h2 { color:#fff7e8!important; }
+header .logo::before, header .brand::before {
+  content:""; display:inline-block; width:34px; height:34px; vertical-align:middle;
+  margin-right:10px; background:url('/wild-saporia/assets/images/brand/golden-recipe-spoon-mark.svg') center/contain no-repeat;
+}
+header a, nav a { color:#fff8eb!important; text-decoration:none; }
+header a:hover, nav a:hover, header a:focus-visible, nav a:focus-visible { color:var(--grsp-gold-light)!important; }
+a { text-underline-offset:3px; }
+button, .btn, .button, input[type="submit"], input[type="button"] {
+  border-radius:999px!important; transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+button:hover, .btn:hover, .button:hover, input[type="submit"]:hover, input[type="button"]:hover {
+  transform:translateY(-2px); box-shadow:0 7px 18px rgba(70,42,15,.16);
+}
+.hero, .banner, .page-hero {
+  isolation:isolate;
+}
+section { scroll-margin-top:24px; }
+h1,h2,h3,h4 { text-wrap:balance; }
+.card, .food-card, .recipe-card, .country-card, .region-card, .continent-card, article {
+  border-radius:14px;
+}
+.card img, .food-card img, .recipe-card img, .country-card img, .region-card img, .continent-card img {
+  border-radius:10px 10px 0 0;
+}
+input, textarea, select {
+  border-radius:9px;
+}
+footer {
+  background:linear-gradient(105deg,#211006,#432412 55%,#211006)!important;
+  color:#fff7e8!important; border-top:2px solid var(--grsp-gold);
+}
+footer a { color:#f3c45c!important; }
+footer span, .gold, .eyebrow, .section-label { color:var(--grsp-gold)!important; }
+hr { border:0; border-top:1px solid rgba(164,119,45,.25); }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+}
