@@ -17,74 +17,65 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           from urllib.parse import urlsplit, unquote
-          import re, sys
+          import posixpath, sys
           
-          ROOT = Path(".")
-          BASE = "/wild-saporia"
-          html_files = sorted([p for p in ROOT.rglob("*.html") if ".git" not in p.parts])
-          known = {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}
-          issues = []
-          totals = {"html": len(html_files), "links": 0, "images": 0, "css_duplicates": 0, "missing_local": 0, "missing_fragments": 0, "missing_meta": 0}
+          BASE="/wild-saporia"
+          html_files=sorted(Path(".").rglob("*.html"))
+          known={p.as_posix() for p in Path(".").rglob("*") if p.is_file()}
+          pages={}; issues=[]
+          totals={"html":len(html_files),"links":0,"images":0,"css_duplicates":0,"missing_local":0,"missing_fragments":0,"missing_meta":0}
           
           class Page(HTMLParser):
               def __init__(self):
-                  super().__init__()
-                  self.ids=set(); self.refs=[]; self.title=False; self.description=False; self.in_title=False
-              def handle_starttag(self, tag, attrs):
+                  super().__init__(); self.ids=set(); self.refs=[]; self.title=False; self.description=False; self.in_title=False
+              def handle_starttag(self,tag,attrs):
                   a=dict(attrs)
                   if a.get("id"): self.ids.add(a["id"])
                   if tag=="title": self.in_title=True
                   if tag=="meta" and a.get("name","").lower()=="description" and a.get("content","").strip(): self.description=True
                   for key in ("href","src"):
                       if a.get(key): self.refs.append((tag,key,a[key]))
-              def handle_endtag(self, tag):
+              def handle_endtag(self,tag):
                   if tag=="title": self.in_title=False
-              def handle_data(self, data):
+              def handle_data(self,data):
                   if self.in_title and data.strip(): self.title=True
           
-          pages={}
           for file in html_files:
+              rel=file.as_posix()
               try: content=file.read_text(encoding="utf-8")
-              except Exception as e:
-                  issues.append((str(file),"READ_ERROR",str(e))); continue
-              p=Page()
-              try: p.feed(content)
-              except Exception as e: issues.append((str(file),"HTML_PARSE",str(e)))
-              pages[file.as_posix()]=p
-              if not p.title or not p.description:
-                  totals["missing_meta"]+=1
-                  issues.append((str(file),"MISSING_META",f"title={p.title}, description={p.description}"))
+              except Exception as e: issues.append((rel,"READ_ERROR",str(e))); continue
+              page=Page()
+              try: page.feed(content)
+              except Exception as e: issues.append((rel,"HTML_PARSE",str(e)))
+              pages[rel]=page
+              if not page.title or not page.description:
+                  totals["missing_meta"]+=1; issues.append((rel,"MISSING_META",f"title={page.title},description={page.description}"))
               if content.count("golden-recipe-spoon.css")>1:
-                  totals["css_duplicates"]+=1
-                  issues.append((str(file),"DUPLICATE_BRAND_CSS",str(content.count("golden-recipe-spoon.css"))))
-              for tag,key,raw in p.refs:
+                  totals["css_duplicates"]+=1; issues.append((rel,"DUPLICATE_BRAND_CSS",str(content.count("golden-recipe-spoon.css"))))
+              for tag,key,raw in page.refs:
                   u=urlsplit(raw.strip())
-                  if u.scheme or raw.startswith("//") or not u.path and not u.fragment: continue
-                  if raw.startswith("#"): target=file.as_posix(); frag=unquote(raw[1:])
+                  if u.scheme or raw.startswith("//"): continue
+                  if not u.path and u.fragment:
+                      target=rel; frag=unquote(u.fragment)
                   else:
                       path=unquote(u.path)
-                      if path.startswith(BASE+"/"): path=path[len(BASE)+1:]
-                      elif path==BASE or path==BASE+"/": path=""
-                      elif path.startswith("/"): 
-                          # GitHub Pages project-site absolute paths must include /wild-saporia/
-                          issues.append((str(file),"ROOT_PATH_WITHOUT_PROJECT_PREFIX",raw))
-                          path=path.lstrip("/")
-                      target=(file.parent / path).as_posix() if path else file.as_posix()
-                      target=str(Path(target))
+                      if path.startswith(BASE+"/"): target=posixpath.normpath(path[len(BASE)+1:])
+                      elif path==BASE or path==BASE+"/": target=rel
+                      elif path.startswith("/"):
+                          issues.append((rel,"ROOT_PATH_WITHOUT_PROJECT_PREFIX",raw)); target=posixpath.normpath(path.lstrip("/"))
+                      else: target=posixpath.normpath(posixpath.join(posixpath.dirname(rel),path)) if path else rel
                       frag=unquote(u.fragment)
-                  if key=="src" and tag=="img": totals["images"]+=1
+                  if tag=="img" and key=="src": totals["images"]+=1
                   else: totals["links"]+=1
-                  if path and target not in known:
-                      totals["missing_local"]+=1
-                      issues.append((str(file),"MISSING_LOCAL_"+key,raw))
+                  if u.path and target not in known:
+                      totals["missing_local"]+=1; issues.append((rel,"MISSING_LOCAL_"+key,raw))
                   elif frag and target in pages and frag not in pages[target].ids:
-                      totals["missing_fragments"]+=1
-                      issues.append((str(file),"MISSING_FRAGMENT",raw))
+                      totals["missing_fragments"]+=1; issues.append((rel,"MISSING_FRAGMENT",raw))
           
-          print("AUDIT_TOTALS", totals)
-          for row in issues[:500]: print("ISSUE", *row, sep=" | ")
+          print("AUDIT_TOTALS",totals)
+          for row in issues: print("ISSUE"," | ".join(row))
           print("ISSUE_COUNT",len(issues))
-          if totals["missing_local"] or totals["missing_fragments"] or totals["css_duplicates"]:
+          if totals["missing_local"] or totals["missing_fragments"] or totals["css_duplicates"] or totals["missing_meta"]:
               sys.exit(1)
           
           PY
