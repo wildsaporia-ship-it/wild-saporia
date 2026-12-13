@@ -1,0 +1,59 @@
+name: Complete Golden Recipe Spoon rebrand
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rebrand-golden-recipespoon.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  rebrand:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Replace old public brand throughout the website
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+
+          extensions = {".html", ".htm", ".css", ".js", ".json", ".xml", ".md", ".svg", ".txt"}
+          paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          changed = []
+          pattern = re.compile(r"\bWild\s+Saporia\b", re.IGNORECASE)
+
+          for raw in paths:
+              if not raw:
+                  continue
+              path = Path(raw)
+              if path.suffix.lower() not in extensions or not path.is_file():
+                  continue
+              try:
+                  original = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              updated = pattern.sub(
+                  lambda m: "GOLDEN RECIPE SPOON" if m.group(0).isupper() else "Golden Recipe Spoon",
+                  original
+              )
+              updated = updated.replace("WILD <span>SAPORIA</span>", "GOLDEN <span>RECIPE SPOON</span>")
+              updated = updated.replace("Wild <span class=\"gold\">Saporia</span>", "Golden <span class=\"gold\">Recipe Spoon</span>")
+              if updated != original:
+                  path.write_text(updated, encoding="utf-8")
+                  changed.append(raw)
+
+          print(f"Updated {len(changed)} files with the new brand.")
+          if changed:
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "-A"], check=True)
+              subprocess.run(["git", "commit", "-m", "Apply Golden Recipe Spoon branding across all pages"], check=True)
+              subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+          PY
