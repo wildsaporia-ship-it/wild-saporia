@@ -1,0 +1,91 @@
+name: Golden Recipe Spoon site audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/golden-recipe-spoon-site-audit.yml"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit all HTML pages and internal links
+        run: |
+          cat > /tmp/audit.py <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          import re, sys
+          
+          ROOT = Path(".")
+          BASE = "/wild-saporia"
+          html_files = sorted([p for p in ROOT.rglob("*.html") if ".git" not in p.parts])
+          known = {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}
+          issues = []
+          totals = {"html": len(html_files), "links": 0, "images": 0, "css_duplicates": 0, "missing_local": 0, "missing_fragments": 0, "missing_meta": 0}
+          
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids=set(); self.refs=[]; self.title=False; self.description=False; self.in_title=False
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if a.get("id"): self.ids.add(a["id"])
+                  if tag=="title": self.in_title=True
+                  if tag=="meta" and a.get("name","").lower()=="description" and a.get("content","").strip(): self.description=True
+                  for key in ("href","src"):
+                      if a.get(key): self.refs.append((tag,key,a[key]))
+              def handle_endtag(self, tag):
+                  if tag=="title": self.in_title=False
+              def handle_data(self, data):
+                  if self.in_title and data.strip(): self.title=True
+          
+          pages={}
+          for file in html_files:
+              try: content=file.read_text(encoding="utf-8")
+              except Exception as e:
+                  issues.append((str(file),"READ_ERROR",str(e))); continue
+              p=Page()
+              try: p.feed(content)
+              except Exception as e: issues.append((str(file),"HTML_PARSE",str(e)))
+              pages[file.as_posix()]=p
+              if not p.title or not p.description:
+                  totals["missing_meta"]+=1
+                  issues.append((str(file),"MISSING_META",f"title={p.title}, description={p.description}"))
+              if content.count("golden-recipe-spoon.css")>1:
+                  totals["css_duplicates"]+=1
+                  issues.append((str(file),"DUPLICATE_BRAND_CSS",str(content.count("golden-recipe-spoon.css"))))
+              for tag,key,raw in p.refs:
+                  u=urlsplit(raw.strip())
+                  if u.scheme or raw.startswith("//") or not u.path and not u.fragment: continue
+                  if raw.startswith("#"): target=file.as_posix(); frag=unquote(raw[1:])
+                  else:
+                      path=unquote(u.path)
+                      if path.startswith(BASE+"/"): path=path[len(BASE)+1:]
+                      elif path==BASE or path==BASE+"/": path=""
+                      elif path.startswith("/"): 
+                          # GitHub Pages project-site absolute paths must include /wild-saporia/
+                          issues.append((str(file),"ROOT_PATH_WITHOUT_PROJECT_PREFIX",raw))
+                          path=path.lstrip("/")
+                      target=(file.parent / path).as_posix() if path else file.as_posix()
+                      target=str(Path(target))
+                      frag=unquote(u.fragment)
+                  if key=="src" and tag=="img": totals["images"]+=1
+                  else: totals["links"]+=1
+                  if path and target not in known:
+                      totals["missing_local"]+=1
+                      issues.append((str(file),"MISSING_LOCAL_"+key,raw))
+                  elif frag and target in pages and frag not in pages[target].ids:
+                      totals["missing_fragments"]+=1
+                      issues.append((str(file),"MISSING_FRAGMENT",raw))
+          
+          print("AUDIT_TOTALS", totals)
+          for row in issues[:500]: print("ISSUE", *row, sep=" | ")
+          print("ISSUE_COUNT",len(issues))
+          if totals["missing_local"] or totals["missing_fragments"] or totals["css_duplicates"]:
+              sys.exit(1)
+          
+          PY
+          python /tmp/audit.py
