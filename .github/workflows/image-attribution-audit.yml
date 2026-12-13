@@ -41,7 +41,7 @@ jobs:
                   cm=re.search(r"<p[^>]*class=['\"][^'\"]*credit[^'\"]*['\"][^>]*>(.*?)</p>",tail,re.I|re.S)
                   if not cm:
                       cm=re.search(r"<p[^>]*>(?:(?!<p).){0,700}(?:Image source:|Photo:|Photo credit:|Wikimedia Commons).{0,700}?</p>",tail,re.I|re.S)
-                  credit=cm.group(1) if cm else ""
+                  credit=(cm.group(1) if cm and cm.lastindex else (cm.group(0) if cm else ""))
                   file_title=""
                   host=urlparse(src).netloc.lower()
                   path=urlparse(src).path
