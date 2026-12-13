@@ -1,0 +1,122 @@
+name: Image attribution and licence audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/image-attribution-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit recipe image credits against Wikimedia Commons metadata
+        run: |
+          cat > /tmp/audit.py <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote, urlencode
+          from urllib.request import Request, urlopen
+          from html import unescape
+          import re, json, csv, time
+          
+          def plain(s):
+              return unescape(re.sub(r"<[^>]+>", " ", s or "")).replace("\\xa0"," ").strip()
+          
+          records=[]
+          titles=set()
+          for p in Path(".").rglob("*.html"):
+              try: html=p.read_text(encoding="utf-8")
+              except Exception: continue
+              for m in re.finditer(r"<img\\b[^>]*>", html, re.I|re.S):
+                  tag=m.group(0)
+                  sm=re.search(r"\\bsrc\\s*=\\s*['\"]([^'\"]+)",tag,re.I)
+                  if not sm: continue
+                  src=unescape(sm.group(1))
+                  if not src.startswith(("http://","https://")): continue
+                  am=re.search(r"\\balt\\s*=\\s*['\"]([^'\"]*)",tag,re.I)
+                  alt=unescape(am.group(1)) if am else ""
+                  tail=html[m.end():m.end()+1800]
+                  cm=re.search(r"<p[^>]*class=['\"][^'\"]*credit[^'\"]*['\"][^>]*>(.*?)</p>",tail,re.I|re.S)
+                  if not cm:
+                      cm=re.search(r"<p[^>]*>(?:(?!<p).){0,700}(?:Image source:|Photo:|Photo credit:|Wikimedia Commons).{0,700}?</p>",tail,re.I|re.S)
+                  credit=cm.group(1) if cm else ""
+                  file_title=""
+                  host=urlparse(src).netloc.lower()
+                  path=urlparse(src).path
+                  if "commons.wikimedia.org" in host:
+                      if "/wiki/Special:FilePath/" in path:
+                          file_title="File:"+unquote(path.split("/wiki/Special:FilePath/",1)[1])
+                      elif "/wiki/File:" in path:
+                          file_title=unquote(path.split("/wiki/",1)[1])
+                  elif "upload.wikimedia.org" in host and "/wikipedia/commons/" in path:
+                      file_title="File:"+unquote(path.rsplit("/",1)[-1])
+                  if file_title: titles.add(file_title)
+                  records.append({"page":p.as_posix(),"src":src,"alt":alt,"file_title":file_title,"credit_html":credit})
+          
+          metadata={}
+          title_list=sorted(titles)
+          for start in range(0,len(title_list),20):
+              batch=title_list[start:start+20]
+              params={"action":"query","format":"json","prop":"imageinfo","iiprop":"extmetadata","titles":"|".join(batch)}
+              url="https://commons.wikimedia.org/w/api.php?"+urlencode(params)
+              req=Request(url,headers={"User-Agent":"GoldenRecipeSpoonImageAudit/1.0 (recipe photo credit review)"})
+              try:
+                  with urlopen(req,timeout=30) as resp: data=json.load(resp)
+                  for page in data.get("query",{}).get("pages",{}).values():
+                      info=(page.get("imageinfo") or [{}])[0]
+                      metadata[page.get("title","")]=info.get("extmetadata",{})
+              except Exception as e:
+                  print("COMMONS_API_BATCH_ERROR",str(e))
+              time.sleep(1)
+          
+          output=[]
+          for r in records:
+              credit=plain(r["credit_html"])
+              status=[]
+              if not r["credit_html"]: status.append("MISSING_CREDIT_LINE")
+              if not r["file_title"]:
+                  status.append("NON_COMMONS_OR_UNRESOLVED_SOURCE_REQUIRES_MANUAL_REVIEW")
+              else:
+                  md=metadata.get(r["file_title"],{})
+                  if not md:
+                      status.append("COMMONS_METADATA_NOT_FOUND")
+                  else:
+                      attr=plain((md.get("Attribution") or {}).get("value") or (md.get("Artist") or {}).get("value"))
+                      lic=(md.get("LicenseUrl") or {}).get("value","")
+                      short=plain((md.get("LicenseShortName") or {}).get("value",""))
+                      if not attr:
+                          status.append("AUTHOR_METADATA_MISSING")
+                      elif attr.lower() not in credit.lower() and not any(x.lower() in credit.lower() for x in re.findall(r"[A-Za-z][A-Za-z0-9 ._-]{2,}",attr)[:4]):
+                          status.append("AUTHOR_NOT_CREDITED")
+                      if lic and lic not in r["credit_html"]:
+                          status.append("LICENSE_LINK_MISSING_OR_MISMATCHED")
+                      if not short:
+                          status.append("LICENCE_METADATA_MISSING")
+                      if "commons.wikimedia.org/wiki/File:" not in r["credit_html"]:
+                          status.append("SOURCE_FILE_PAGE_LINK_MISSING")
+              output.append({**{k:r[k] for k in ("page","src","alt","file_title")}, "credit_text":credit, "status":";".join(status) if status else "PASS"})
+          
+          Path("image-attribution-audit.json").write_text(json.dumps(output,indent=2,ensure_ascii=False),encoding="utf-8")
+          with open("image-attribution-audit.csv","w",newline="",encoding="utf-8-sig") as f:
+              w=csv.DictWriter(f,fieldnames=["page","src","alt","file_title","credit_text","status"])
+              w.writeheader(); w.writerows(output)
+          counts={}
+          for row in output:
+              key=row["status"] if row["status"]=="PASS" else "NEEDS_REVIEW"
+              counts[key]=counts.get(key,0)+1
+          print("IMAGE_TAGS_AUDITED",len(output))
+          print("UNIQUE_COMMONS_FILES",len(titles))
+          print("ATTRIBUTION_AUDIT_COUNTS",json.dumps(counts,ensure_ascii=False))
+          print("REPORT_FILES image-attribution-audit.csv image-attribution-audit.json")
+          PY
+          python /tmp/audit.py
+      - name: Upload attribution audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-attribution-audit
+          path: |
+            image-attribution-audit.csv
+            image-attribution-audit.json
+          if-no-files-found: error
