@@ -50,3 +50,29 @@ hr { border:0; border-top:1px solid rgba(164,119,45,.25); }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
 }
+
+
+/* Photo attribution: keep required author/source/licence available without cluttering cards */
+.photo-credit,
+.image-credit {
+  margin: 8px 0 14px;
+  padding: 7px 10px;
+  border: 1px solid rgba(164,119,45,.22);
+  border-radius: 8px;
+  background: rgba(255,253,248,.92);
+  color: #667067;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.photo-credit summary,
+.image-credit summary {
+  cursor: pointer;
+  color: #6f571e;
+  font-weight: 600;
+  list-style-position: inside;
+}
+.photo-credit[open],
+.image-credit[open] { background: #fffdf8; }
+.photo-credit-details { padding: 7px 2px 2px; overflow-wrap: anywhere; }
+.photo-credit a,
+.image-credit a { color: #75591a!important; text-decoration: underline; }
