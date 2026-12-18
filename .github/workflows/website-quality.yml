@@ -1,0 +1,107 @@
+name: Website quality checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "sitemap.xml"
+      - "robots.txt"
+      - ".github/workflows/website-quality.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check internal links, page metadata and sitemap coverage
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlparse, unquote
+          import re, xml.etree.ElementTree as ET
+
+          BASE = "https://wildsaporia-ship-it.github.io/wild-saporia/"
+          ROOT = Path(".")
+          html_files = sorted(ROOT.rglob("*.html"))
+          errors, warnings = [], []
+          sitemap_urls = set()
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links, self.images = [], []
+                  self.title_seen = False
+                  self.in_title = False
+                  self.description = False
+                  self.canonical = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "a" and a.get("href"): self.links.append(a["href"])
+                  if tag == "img":
+                      if not a.get("alt", "").strip():
+                          self.images.append("IMG_WITHOUT_ALT")
+                  if tag == "title": self.in_title = True
+                  if tag == "meta" and a.get("name", "").lower() == "description":
+                      self.description = bool(a.get("content", "").strip())
+                  if tag == "link" and "canonical" in a.get("rel", "").lower():
+                      self.canonical = bool(a.get("href", "").strip())
+              def handle_endtag(self, tag):
+                  if tag == "title": self.in_title = False
+              def handle_data(self, data):
+                  if self.in_title and data.strip(): self.title_seen = True
+
+          for file in html_files:
+              try: source = file.read_text(encoding="utf-8")
+              except Exception as exc:
+                  errors.append(f"{file}: cannot read UTF-8 ({exc})"); continue
+              page = Page()
+              try: page.feed(source)
+              except Exception as exc: warnings.append(f"{file}: HTML parse warning ({exc})")
+              if not page.title_seen: warnings.append(f"{file}: missing/empty title")
+              if not page.description: warnings.append(f"{file}: missing meta description")
+              if not page.canonical and file.name != "404.html": warnings.append(f"{file}: missing canonical")
+              if page.images: warnings.append(f"{file}: {len(page.images)} image(s) missing alt text")
+              for href in page.links:
+                  href = href.strip()
+                  if not href or href.startswith(("#","mailto:","tel:","javascript:","data:")): continue
+                  target = urljoin(BASE + file.as_posix(), href)
+                  parsed = urlparse(target)
+                  if parsed.netloc and parsed.netloc != urlparse(BASE).netloc: continue
+                  path = unquote(parsed.path)
+                  if path.startswith("/wild-saporia/"): path = path[len("/wild-saporia/"):]
+                  elif path.startswith("/"): path = path.lstrip("/")
+                  else: continue
+                  if not path: path = "index.html"
+                  candidate = ROOT / path
+                  if candidate.is_dir(): candidate = candidate / "index.html"
+                  if not candidate.exists():
+                      errors.append(f"{file}: broken internal link {href}")
+
+          sm = ROOT / "sitemap.xml"
+          try:
+              tree = ET.parse(sm)
+              ns = {"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+              sitemap_urls = {e.text.strip() for e in tree.findall(".//s:loc", ns) if e.text}
+              if len(sitemap_urls) != len(tree.findall(".//s:loc", ns)):
+                  errors.append("sitemap.xml: duplicate or empty URL entries")
+              if BASE not in sitemap_urls: errors.append("sitemap.xml: homepage URL is missing")
+              for url in sitemap_urls:
+                  if not url.startswith(BASE): errors.append(f"sitemap.xml: URL outside canonical site {url}")
+              for file in html_files:
+                  if file.name in ("404.html", "login.html"): continue
+                  url = BASE + ("" if file.as_posix() == "index.html" else file.as_posix())
+                  if url not in sitemap_urls: errors.append(f"sitemap.xml: missing indexable page {file}")
+          except Exception as exc:
+              errors.append(f"sitemap.xml: invalid XML or unreadable ({exc})")
+
+          print(f"HTML_PAGES_CHECKED={len(html_files)}")
+          print(f"SITEMAP_URLS={len(sitemap_urls)}")
+          print(f"QUALITY_ERRORS={len(errors)}")
+          print(f"QUALITY_WARNINGS={len(warnings)}")
+          for item in errors[:200]: print("ERROR:", item)
+          for item in warnings[:100]: print("WARNING:", item)
+          if errors: raise SystemExit(1)
+          PY
