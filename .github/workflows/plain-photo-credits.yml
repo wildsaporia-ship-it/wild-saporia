@@ -23,10 +23,10 @@ jobs:
 
           changed=[]
           containers=re.compile(
-              r'(<(details|p|div|figcaption)\b[^>]*class\s*=\s*["\'][^"\']*(?:image-credit|photo-credit|photo-credit-details|credit)[^"\']*["\'][^>]*>)(.*?)(</\2\s*>)',
+              r"""(<(details|p|div|figcaption)\b[^>]*class\s*=\s*["'][^"']*(?:image-credit|photo-credit|photo-credit-details|credit)[^"']*["'][^>]*>)(.*?)(</\2\s*>)""",
               re.I|re.S
           )
-          anchors=re.compile(r'<a\b[^>]*>(.*?)</a\s*>',re.I|re.S)
+          anchors=re.compile(r"""<a\b[^>]*>(.*?)</a\s*>""",re.I|re.S)
           for path in Path('.').rglob('*.html'):
               original=path.read_text(encoding='utf-8')
               def clean_container(match):
@@ -41,7 +41,7 @@ jobs:
           if changed:
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
               subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
-              subprocess.run(['git','add','--','*.html'],check=True)
+              subprocess.run(['git','add','-A'],check=True)
               subprocess.run(['git','commit','-m','Remove clickable links from photo credits'],check=True)
               subprocess.run(['git','push'],check=True)
           else:
