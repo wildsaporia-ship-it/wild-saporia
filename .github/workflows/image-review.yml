@@ -1,0 +1,50 @@
+name: Image and photo-link review
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '.github/workflows/image-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Review image references
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
+          from collections import Counter
+          import json
+          class Scan(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.images=[]; self.links=[]; self.credit=0; self.stack=[]
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag=='img': self.images.append((a.get('src',''),a.get('alt','')))
+                  if tag=='a' and self.credit: self.links.append(a.get('href',''))
+                  if tag in ('div','p','details','figcaption'):
+                      iscredit=any(x in a.get('class','').lower().split() for x in ('credit','image-credit','photo-credit','photo-credit-details'))
+                      self.stack.append((tag,iscredit)); self.credit+=int(iscredit)
+              def handle_endtag(self, tag):
+                  for i in range(len(self.stack)-1,-1,-1):
+                      if self.stack[i][0]==tag:
+                          self.credit-=sum(int(x[1]) for x in self.stack[i:]); del self.stack[i:]; break
+          report=[]; hosts=Counter()
+          for p in Path('.').rglob('*.html'):
+              if '.git' in p.parts: continue
+              s=Scan(); s.feed(p.read_text(encoding='utf-8'))
+              for src,alt in s.images:
+                  u=urlparse(src)
+                  if u.scheme in ('http','https'): hosts[u.netloc]+=1
+                  if not src or not alt.strip(): report.append([str(p),'missing src or alt',src])
+                  if not u.scheme and src and not src.startswith(('/', '#', 'data:')):
+                      if not (p.parent/unquote(u.path)).is_file(): report.append([str(p),'missing local image',src])
+              for link in s.links: report.append([str(p),'clickable credit',link])
+          print('EXTERNAL_IMAGE_HOSTS',json.dumps(hosts))
+          print('REVIEW_ITEMS',len(report))
+          for item in report: print(json.dumps(item))
+          PY
